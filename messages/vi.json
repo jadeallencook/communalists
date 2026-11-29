@@ -736,7 +736,9 @@
         "attribution": "Địa điểm từ GeoNames."
     },
     "FocusAreaPills": {
-        "label": "Lĩnh vực hoạt động"
+        "label": "Lĩnh vực hoạt động",
+        "more": "{count} nữa",
+        "fewer": "Ẩn bớt"
     },
     "Unclaimed": {
         "title": "Trang này chưa được ai nhận",

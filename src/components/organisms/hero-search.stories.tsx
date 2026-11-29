@@ -24,7 +24,20 @@ const focusArea = {
         { value: 'legal', label: 'Legal' },
         { value: 'clothing', label: 'Clothing' },
         { value: 'hygiene', label: 'Hygiene' },
+        { value: 'faith', label: 'Faith' },
+        { value: 'labor', label: 'Labor' },
+        { value: 'childcare', label: 'Childcare' },
+        { value: 'arts', label: 'Arts' },
+        { value: 'transportation', label: 'Transportation' },
+        { value: 'environment', label: 'Environment' },
+        { value: 'animals', label: 'Animals' },
+        { value: 'lending', label: 'Lending' },
+        { value: 'hobbies', label: 'Hobbies' },
+        { value: 'technology', label: 'Technology' },
+        { value: 'disasterRelief', label: 'Disaster relief' },
+        { value: 'other', label: 'Other' },
     ],
+    shown: 8,
     selected: null,
     onSelect: fn(),
 };
@@ -81,6 +94,10 @@ export const Filled: Story = {
             },
         },
     },
+};
+/** "+ 12 more" clicked: every focus area wraps beside the city box. */
+export const ShowMore: Story = {
+    args: { focusArea: { ...focusArea, defaultExpanded: true } },
 };
 /** While the session is checked: a panel-sized skeleton. */
 export const Loading: Story = { render: () => <HeroSearchPlaceholder /> };

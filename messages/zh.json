@@ -736,7 +736,9 @@
         "attribution": "地点数据来自 GeoNames。"
     },
     "FocusAreaPills": {
-        "label": "工作领域"
+        "label": "工作领域",
+        "more": "另外 {count} 个",
+        "fewer": "收起"
     },
     "Unclaimed": {
         "title": "这个页面还没有人认领",

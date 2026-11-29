@@ -736,7 +736,9 @@
         "attribution": "Places from GeoNames."
     },
     "FocusAreaPills": {
-        "label": "Focus area"
+        "label": "Focus area",
+        "more": "{count} more",
+        "fewer": "Show fewer"
     },
     "Unclaimed": {
         "title": "This page hasn't been claimed yet",

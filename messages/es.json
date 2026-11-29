@@ -736,7 +736,9 @@
         "attribution": "Lugares de GeoNames."
     },
     "FocusAreaPills": {
-        "label": "Área de trabajo"
+        "label": "Área de trabajo",
+        "more": "{count} más",
+        "fewer": "Mostrar menos"
     },
     "Unclaimed": {
         "title": "Nadie ha reclamado esta página todavía",
