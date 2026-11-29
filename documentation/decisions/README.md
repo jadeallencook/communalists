@@ -30,6 +30,7 @@ File names are `NNN-what-it-is-about.md`: a three-digit number (so `ls` lists th
 
 | #                                                                                       | Decision                                                                                           | Date       |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
+| [077](077-homepage-focus-area-section-with-descriptions.md)                             | Homepage section explaining each focus area, descriptions stored by key                            | 2026-11-28 |
 | [076](076-graphics-steps-and-layout-specs.md)                                           | Graphics: an editor in steps, layouts as specs, pickers with pictures                              | 2026-11-28 |
 | [075](075-graphics-tool-templates-drawn-in-the-browser.md)                              | Graphics: templates drawn in the browser, at /graphics ("Make some propaganda")                    | 2026-11-28 |
 | [074](074-comrades-and-a-shared-notifications-inbox.md)                                 | Comrades, and a shared notifications inbox                                                         | 2026-11-28 |

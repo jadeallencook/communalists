@@ -148,6 +148,14 @@ export function directoryHref(
 }
 
 /**
+ * A search for one focus area (the homepage's focus area section). No city:
+ * /find/organizations sends it on to the visitor's starting city with the
+ * filter kept, so the homepage stays static.
+ */
+export const focusAreaHref = (area: FocusArea, placeSlug?: string) =>
+    directoryHref({ ...DEFAULT_FILTERS, focusAreas: [area] }, placeSlug);
+
+/**
  * How many filters narrow the search, beyond the city: a non-default
  * distance, fewer than all kinds of groups, and each focus area and language.
  * Shown on the mobile "Filters" button.

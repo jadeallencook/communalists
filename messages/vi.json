@@ -54,6 +54,13 @@
             "body": "Communalists là nền tảng miễn phí để hàng xóm cùng nhau tổ chức. Hãy lập một <org>tổ chức</org> cho nhóm <mutualAid>tương trợ</mutualAid>, <toolLibrary>thư viện dụng cụ</toolLibrary> hay câu lạc bộ cộng đồng của bạn, tìm các nhóm gần bạn và vận hành chúng bằng những công cụ được tạo ra cho cách tương trợ thực sự diễn ra.",
             "languages": "Có sẵn bằng English, Español, Tiếng Việt và 中文."
         },
+        "focusAreas": {
+            "title": "Các nhóm làm gì",
+            "intro": "Mỗi nhóm chọn tối đa ba lĩnh vực. Đây là những gì bạn có thể tìm thấy trong từng lĩnh vực. Mỗi nhóm tự quyết định việc mình làm, nên đây chỉ là ví dụ.",
+            "find": "Tìm tổ chức về {area}",
+            "showAll": "Hiện tất cả {count}",
+            "showFewer": "Ẩn bớt"
+        },
         "features": {
             "organizations": {
                 "title": "Tổ chức",
@@ -305,6 +312,27 @@
             "animals": "Động vật",
             "environment": "Môi trường",
             "other": "Khác"
+        },
+        "focusAreaDescriptions": {
+            "food": "Thực phẩm miễn phí, tủ lạnh miễn phí, bữa ăn chung và vườn rau chia sẻ những gì họ trồng",
+            "housing": "Hội người thuê nhà, hỗ trợ khi bị đuổi nhà và tiền thuê, chỗ ở và sửa chữa nhà",
+            "health": "Phòng khám miễn phí, giảm tác hại, nhóm đồng hành về sức khỏe tâm thần và vật tư y tế",
+            "general": "Các nhóm chia sẻ bất cứ thứ gì người xung quanh cần, thường qua mẫu yêu cầu hoặc nhóm chat",
+            "education": "Dạy kèm, lớp học miễn phí, đồ dùng học tập, và lớp ngôn ngữ và máy tính",
+            "legal": "Phòng tư vấn pháp lý miễn phí, buổi hướng dẫn về quyền của bạn, và luật sư di trú và nhà ở",
+            "clothing": "Trao đổi quần áo, cửa hàng miễn phí, áo khoác và giày, và đồ đi làm",
+            "hygiene": "Tắm, giặt đồ, cắt tóc và bộ đồ vệ sinh cá nhân",
+            "faith": "Các hội đoàn và nhóm tín ngưỡng tổ chức bữa ăn, nơi trú ẩn và các dự án khác",
+            "labor": "Trung tâm người lao động, công đoàn, quỹ đình công và đào tạo nghề",
+            "childcare": "Trông trẻ chung, tã và đồ dùng cho em bé, và nhóm cha mẹ",
+            "arts": "Lớp nghệ thuật miễn phí, xưởng dùng chung, và nhóm âm nhạc và kịch",
+            "transportation": "Đưa đón đến các cuộc hẹn, sửa xe đạp, câu lạc bộ xe hơi và vé đi xe công cộng",
+            "environment": "Dọn dẹp, vườn chung, trồng cây và nhóm về khí hậu",
+            "animals": "Thức ăn cho thú cưng, chăm sóc thú y, cứu hộ và nhà nuôi tạm",
+            "lending": "Thư viện dụng cụ, thư viện sách nhỏ miễn phí, và đồ dùng, thiết bị để mượn",
+            "hobbies": "Câu lạc bộ thủ công, trò chơi, thể thao và các sở thích khác",
+            "technology": "Thiết bị miễn phí, sửa chữa, truy cập internet và lớp kỹ năng số",
+            "disasterRelief": "Vật tư, chỗ ở và dọn dẹp sau cháy, lũ lụt và các thảm họa khác"
         },
         "roles": {
             "owner": "Chủ sở hữu",

@@ -35,6 +35,7 @@ General · Food · Housing · Transportation · Technology · Health · Childcar
 - **Hygiene** (showers, laundry, hygiene kits, haircuts) was added on 2026-11-24 ([decision #34](../decisions/034-hygiene-focus-area.md)): showers had nowhere to go, and they were a big part of the prototype's listings.
 - **Up to 3**, so a group can say what it does without ticking everything to appear in every search. The form disables the other boxes at 3; the server enforces it too.
 - **Stored as permanent keys** (`food`, `transportation`, `disasterRelief`). Labels live in `messages/*.json` and can be reworded any time. Never rename or reuse a key. To retire one, list it in `RETIRED_FOCUS_AREAS`: it's hidden from the form and still shown on groups that have it. A test locks the key list.
+- **Each has a one-sentence description** (`Organizations.focusAreaDescriptions.*`, by key), saying what a visitor **might** find, since each group decides what it does. Other has none (`UNDESCRIBED_FOCUS_AREAS`). The homepage's "What groups work on" section shows them today; `/find` and the create and edit forms are next ([decision #77](../decisions/077-homepage-focus-area-section-with-descriptions.md)). Reword them any time, like labels.
 
 ## People and roles
 
