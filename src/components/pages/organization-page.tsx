@@ -25,6 +25,7 @@ import {
 } from '@/components/atoms/dialog';
 import { Skeleton } from '@/components/atoms/skeleton';
 import { UnclaimedNotice } from '@/components/organisms/unclaimed-notice';
+import { organizationPath } from '@/lib/paths';
 
 export interface OrganizationPageProps {
     profile: OrganizationProfileProps;
@@ -32,6 +33,8 @@ export interface OrganizationPageProps {
     role: 'owner' | 'moderator' | 'member' | null;
     /** The join area (JoinPanel, wired by a container). */
     join: ReactNode;
+    /** The Endorse card (EndorsePanel, wired by a container), for members and visitors alike. */
+    endorse?: ReactNode;
     members: MemberListProps;
     /** Owners and moderators: open requests, shown on the Manage members link. */
     pendingRequests?: number;
@@ -47,6 +50,13 @@ export interface OrganizationPageProps {
      */
     /** Other organizations nearby (NearbyOrganizations), at the end of the page. */
     nearby?: ReactNode;
+    /**
+     * The public discussion (listed organizations only), after the members
+     * and before nearby groups. Streams in on its own.
+     */
+    discussion?: ReactNode;
+    /** Super users on a claimed organization: remove the logo (moderation). */
+    moderation?: ReactNode;
     makeUnclaimed?: {
         orgId: string;
         locale: string;
@@ -60,16 +70,19 @@ const roleKey = {
     member: 'roleMember',
 } as const;
 
-/** /org/{handle}: the public profile, plus a members' space for members. */
+/** /organization/{handle}: the public profile, plus a members' space for members. */
 export function OrganizationPage({
     profile,
     role,
     join,
+    endorse,
     members,
     pendingRequests = 0,
     unclaimed,
     makeUnclaimed,
     nearby,
+    discussion,
+    moderation,
 }: OrganizationPageProps) {
     const t = useTranslations('Organizations');
     const tm = useTranslations('Membership');
@@ -78,7 +91,7 @@ export function OrganizationPage({
     if (unclaimed) {
         return (
             <section className="mx-auto w-full max-w-5xl px-4 py-12">
-                <OrganizationProfile {...profile} unclaimed>
+                <OrganizationProfile {...profile} unclaimed endorse={endorse}>
                     <UnclaimedNotice
                         name={profile.name}
                         handle={profile.handle}
@@ -94,7 +107,12 @@ export function OrganizationPage({
                             </p>
                             <div className="mt-2 flex flex-wrap gap-2">
                                 <Button asChild variant="outline">
-                                    <Link href={`/org/${profile.handle}/edit`}>
+                                    <Link
+                                        href={organizationPath(
+                                            profile.handle,
+                                            'edit'
+                                        )}
+                                    >
                                         <PencilIcon aria-hidden />
                                         {tm('editOrganization')}
                                     </Link>
@@ -105,6 +123,7 @@ export function OrganizationPage({
                             </div>
                         </section>
                     )}
+                    {discussion}
                     {nearby}
                 </OrganizationProfile>
             </section>
@@ -114,7 +133,11 @@ export function OrganizationPage({
         <section className="mx-auto w-full max-w-5xl px-4 py-12">
             {/* Visitors: Join / Ask to join, in the header. Members: Leave,
                 inside their space. */}
-            <OrganizationProfile {...profile} action={!role && join}>
+            <OrganizationProfile
+                {...profile}
+                action={!role && join}
+                endorse={endorse}
+            >
                 {role && (
                     <section className="flex flex-col gap-2 rounded-lg border p-5">
                         <h2 className="flex items-center gap-2 font-heading text-lg font-semibold">
@@ -129,14 +152,22 @@ export function OrganizationPage({
                         {staff && (
                             <div className="mt-2 flex flex-wrap gap-2">
                                 <Button asChild variant="outline">
-                                    <Link href={`/org/${profile.handle}/edit`}>
+                                    <Link
+                                        href={organizationPath(
+                                            profile.handle,
+                                            'edit'
+                                        )}
+                                    >
                                         <PencilIcon aria-hidden />
                                         {tm('editOrganization')}
                                     </Link>
                                 </Button>
                                 <Button asChild variant="outline">
                                     <Link
-                                        href={`/org/${profile.handle}/members`}
+                                        href={organizationPath(
+                                            profile.handle,
+                                            'members'
+                                        )}
                                     >
                                         <UsersIcon aria-hidden />
                                         {tm('manage')}
@@ -219,6 +250,8 @@ export function OrganizationPage({
                     </section>
                 )}
                 <MemberList {...members} />
+                {moderation}
+                {discussion}
                 {nearby}
             </OrganizationProfile>
         </section>

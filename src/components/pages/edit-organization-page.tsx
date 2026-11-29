@@ -5,21 +5,25 @@ import type { ReactNode } from 'react';
 import { Button } from '@/components/atoms/button';
 import { Skeleton } from '@/components/atoms/skeleton';
 import { Link } from '@/i18n/navigation';
+import { organizationPath } from '@/lib/paths';
 
 export interface EditOrganizationPageProps {
     name: string;
     handle: string;
     /** The app passes a container wired to the action; Storybook passes <CreateOrganizationForm mode="edit">. */
     form: ReactNode;
+    /** Upload, crop and remove the logo (saved on its own, before the form). */
+    logo?: ReactNode;
     /** Owners only: the delete section (DeleteOrganizationSection, wired by a container). */
     deleteSection?: ReactNode;
 }
 
-/** /org/{handle}/edit: back to the group, a title, and the form filled in. */
+/** /organization/{handle}/edit: back to the group, a title, and the form filled in. */
 export function EditOrganizationPage({
     name,
     handle,
     form,
+    logo,
     deleteSection,
 }: EditOrganizationPageProps) {
     const t = useTranslations('Organizations');
@@ -32,7 +36,7 @@ export function EditOrganizationPage({
                     size="sm"
                     className="self-start"
                 >
-                    <Link href={`/org/${handle}`}>
+                    <Link href={organizationPath(handle)}>
                         <ArrowLeftIcon aria-hidden />
                         {name}
                     </Link>
@@ -42,6 +46,7 @@ export function EditOrganizationPage({
                 </h1>
                 <p className="text-muted-foreground">{t('edit.description')}</p>
             </header>
+            {logo}
             {form}
             {deleteSection}
         </section>

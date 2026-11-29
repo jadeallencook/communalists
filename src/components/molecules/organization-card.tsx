@@ -2,26 +2,30 @@ import { ChevronRightIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
-import { initials } from '@/lib/initials';
+import { Avatar } from '@/components/molecules/avatar';
 import type { FocusArea } from '@/lib/organizations/options';
 import { track } from '@/lib/analytics';
+import { organizationPath } from '@/lib/paths';
 
 export interface OrganizationCardProps {
     name: string;
     handle: string;
+    /** The logo's small link, if it has one. */
+    photo?: string;
     focusAreas: FocusArea[];
     /** The viewer's role, when they're a member. */
     role?: 'owner' | 'moderator' | 'member';
-    /** Replaces the `/org/{handle}` after the focus areas, e.g. "3 mi away · Santa Clara, California". */
+    /** Replaces the `/organization/{handle}` after the focus areas, e.g. "3 mi away · Santa Clara, California". */
     detail?: string;
     /** Added by a super user and not claimed yet: shows "Unclaimed". */
     unclaimed?: boolean;
 }
 
-/** What an organization card shows: initials, name, label, and what it works on. */
+/** What an organization card shows: logo or initials, name, label, and what it works on. */
 export function OrganizationCardSummary({
     name,
     handle,
+    photo,
     focusAreas,
     role,
     detail,
@@ -39,16 +43,11 @@ export function OrganizationCardSummary({
     // between these, not inside them.
     const parts = [
         ...(areas ? [areas] : []),
-        ...(detail ?? `/org/${handle}`).split(' · '),
+        ...(detail ?? organizationPath(handle)).split(' · '),
     ];
     return (
         <>
-            <span
-                aria-hidden
-                className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-muted font-medium"
-            >
-                {initials(name)}
-            </span>
+            <Avatar name={name} photo={photo} shape="square" size={44} />
             {/* Names and details wrap rather than being cut off; the label
                 sits beside the name when there's room, under it when not. */}
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -84,11 +83,11 @@ export function OrganizationCardSummary({
     );
 }
 
-/** A link to one organization: initials, name, what it works on, and your role. */
+/** A link to one organization: logo, name, what it works on, and your role. */
 export function OrganizationCard(props: OrganizationCardProps) {
     return (
         <Link
-            href={`/org/${props.handle}`}
+            href={organizationPath(props.handle)}
             {...track('org-open', { org: props.handle, from: 'card' })}
             className="flex items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >

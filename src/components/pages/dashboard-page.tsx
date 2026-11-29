@@ -1,5 +1,6 @@
 import { ArrowRightIcon, PlusIcon, ShieldIcon, UsersIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { Button } from '@/components/atoms/button';
 import { Skeleton } from '@/components/atoms/skeleton';
@@ -9,6 +10,7 @@ import {
 } from '@/components/molecules/organization-card';
 import { Link } from '@/i18n/navigation';
 import { track } from '@/lib/analytics';
+import { NEW_ORGANIZATION_PATH, findPath } from '@/lib/paths';
 
 export interface DashboardPageProps {
     name: string;
@@ -24,11 +26,13 @@ export interface DashboardPageProps {
     nearbyRadiusMiles: number;
     /** Super users: a link to /admin with the number of requests waiting. */
     admin?: { pendingClaims: number };
+    /** Comrade requests waiting for an answer (ComradeRequestList); it hides itself when empty. */
+    comradeRequests?: ReactNode;
 }
 
 /**
  * The signed-in home: your organizations, creating one, and a few
- * organizations near you (all of them on /find). A user can't do much until
+ * organizations near you (all of them on /find/organizations). A user can't do much until
  * they're in an organization.
  */
 export function DashboardPage({
@@ -39,12 +43,13 @@ export function DashboardPage({
     nearby,
     nearbyRadiusMiles,
     admin,
+    comradeRequests,
 }: DashboardPageProps) {
     const t = useTranslations('Dashboard');
     const createButton = canCreate ? (
         <Button asChild>
             <Link
-                href="/org/new"
+                href={NEW_ORGANIZATION_PATH}
                 {...track('create-organization', { from: 'dashboard' })}
             >
                 <PlusIcon aria-hidden />
@@ -65,6 +70,8 @@ export function DashboardPage({
                     </p>
                 )}
             </header>
+
+            {comradeRequests}
 
             {admin && (
                 <div className="flex flex-col items-start gap-2 rounded-lg border p-4">
@@ -140,7 +147,7 @@ export function DashboardPage({
                 )}
                 <Button asChild variant="outline" className="self-start">
                     <Link
-                        href="/find"
+                        href={findPath('organizations')}
                         {...track('browse-organizations', {
                             from: 'dashboard',
                         })}

@@ -28,7 +28,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#f4a261", "#e76f51"]
         },
         {
             "uid": "seed-luis",
@@ -51,7 +52,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#8ecae6", "#219ebc"]
         },
         {
             "uid": "seed-sam",
@@ -90,7 +92,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#cdb4db", "#9d4edd"]
         },
         {
             "uid": "seed-wei",
@@ -111,7 +114,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#b5e48c", "#52b69a"]
         },
         {
             "uid": "seed-aisha",
@@ -221,7 +225,9 @@
                 ["seed-aisha", "member"]
             ],
             "requests": ["seed-marcus", "seed-priya"],
-            "banned": []
+            "banned": [],
+            "photo": ["#264653", "#e9c46a"],
+            "endorsedBy": ["seed-aisha", "seed-priya"]
         },
         {
             "id": "seed-oakland-auto",
@@ -252,7 +258,9 @@
                     "seed-thanh",
                     "Kept posting ads for a paid repair shop after two warnings."
                 ]
-            ]
+            ],
+            "photo": ["#3d405b", "#f2cc8f"],
+            "endorsedBy": ["seed-maya", "seed-aisha"]
         },
         {
             "id": "seed-alum-rock",
@@ -328,7 +336,8 @@
                 ["seed-luis", "member"]
             ],
             "requests": [],
-            "banned": []
+            "banned": [],
+            "endorsedBy": ["seed-maya", "seed-luis", "seed-thanh"]
         },
         {
             "id": "seed-childcare",
@@ -377,7 +386,8 @@
                 ["seed-linh", "member"]
             ],
             "requests": [],
-            "banned": []
+            "banned": [],
+            "endorsedBy": ["seed-maya"]
         },
         {
             "id": "seed-pantry",
@@ -461,6 +471,162 @@
             "requests": [],
             "banned": [],
             "claims": []
+        }
+    ],
+    "comments": [
+        {
+            "id": "seed-c1",
+            "slug": "mutual-aid",
+            "uid": "seed-maya",
+            "lang": "en",
+            "daysAgo": 6,
+            "text": "I’d add that mutual aid is about doing it together, not charity from above. The people giving help today may need it tomorrow.\n\nMaybe the short definition could say “neighbors” instead of “people”?",
+            "voters": ["seed-luis", "seed-sam", "seed-thanh", "seed-wei"]
+        },
+        {
+            "id": "seed-c2",
+            "slug": "mutual-aid",
+            "uid": "seed-luis",
+            "lang": "es",
+            "daysAgo": 4,
+            "text": "En español también se dice “apoyo mutuo”. Podría estar en la explicación.",
+            "voters": ["seed-maya"]
+        },
+        {
+            "id": "seed-c3",
+            "slug": "mutual-aid",
+            "uid": "seed-thanh",
+            "lang": "vi",
+            "daysAgo": 2,
+            "text": "Có thể thêm ví dụ như tủ lạnh miễn phí hoặc chở nhau đi khám bệnh.",
+            "voters": []
+        },
+        {
+            "id": "seed-c4",
+            "slug": "mutual-aid",
+            "uid": "seed-marcus",
+            "lang": "en",
+            "daysAgo": 1,
+            "text": "Great deals on watches at example.com!!!",
+            "voters": [],
+            "reports": [
+                {
+                    "uid": "seed-maya",
+                    "reason": "spam"
+                },
+                {
+                    "uid": "seed-luis",
+                    "reason": "spam"
+                }
+            ]
+        },
+        {
+            "id": "seed-c5",
+            "slug": "solidarity",
+            "uid": "seed-aisha",
+            "lang": "en",
+            "daysAgo": 3,
+            "text": "Solidarity is also showing up when it isn’t your fight. That could be in the longer part.",
+            "voters": ["seed-maya", "seed-priya"]
+        },
+        {
+            "id": "seed-oc1",
+            "org": "seed-sbma",
+            "uid": "seed-wei",
+            "lang": "en",
+            "daysAgo": 9,
+            "text": "They delivered groceries to my building every Saturday while I was recovering from surgery. Friendly, on time, and nobody asked me to prove anything.",
+            "voters": ["seed-sam", "seed-luis", "seed-linh"]
+        },
+        {
+            "id": "seed-oc2",
+            "org": "seed-sbma",
+            "uid": "seed-marcus",
+            "lang": "en",
+            "daysAgo": 5,
+            "text": "Good people, but the sign-up form for the grocery boxes is only in English. My neighbor only reads Vietnamese and couldn't use it.",
+            "voters": ["seed-linh"],
+            "reply": {
+                "uid": "seed-maya",
+                "lang": "en",
+                "daysAgo": 4,
+                "text": "Thank you, you're right. We're translating the form into Vietnamese and Spanish this month. Until then, call us and we'll fill it in together.",
+                "reports": [
+                    {
+                        "uid": "seed-priya",
+                        "reason": "misinformation"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "seed-oc3",
+            "org": "seed-sbma",
+            "uid": "seed-rosa",
+            "lang": "es",
+            "daysAgo": 2,
+            "text": "El refrigerador comunitario siempre está limpio y lleno. ¡Gracias a todos los voluntarios!",
+            "voters": []
+        },
+        {
+            "id": "seed-oc4",
+            "org": "seed-eastside-showers",
+            "uid": "seed-aisha",
+            "lang": "en",
+            "daysAgo": 3,
+            "text": "Is the shower day still every Sunday? The flyer at the library says Saturday.",
+            "voters": ["seed-daniel"],
+            "reply": {
+                "uid": "seed-jordan",
+                "lang": "en",
+                "daysAgo": 1,
+                "byTeam": true,
+                "text": "Thanks for asking. We've contacted the organizers and will update this page when we hear back."
+            }
+        }
+    ],
+    "comradeships": [
+        {
+            "from": "seed-maya",
+            "to": "seed-luis",
+            "status": "accepted",
+            "daysAgo": 20
+        },
+        {
+            "from": "seed-wei",
+            "to": "seed-maya",
+            "status": "accepted",
+            "daysAgo": 12
+        },
+        {
+            "from": "seed-luis",
+            "to": "seed-thanh",
+            "status": "accepted",
+            "daysAgo": 8
+        },
+        {
+            "from": "seed-aisha",
+            "to": "seed-maya",
+            "status": "accepted",
+            "daysAgo": 3
+        },
+        {
+            "from": "seed-thanh",
+            "to": "seed-maya",
+            "status": "pending",
+            "daysAgo": 1
+        },
+        {
+            "from": "seed-priya",
+            "to": "seed-maya",
+            "status": "pending",
+            "daysAgo": 0
+        },
+        {
+            "from": "seed-maya",
+            "to": "seed-rosa",
+            "status": "pending",
+            "daysAgo": 2
         }
     ]
 }

@@ -13,14 +13,18 @@ import {
 import { Input } from '@/components/atoms/input';
 import { Textarea } from '@/components/atoms/textarea';
 import { ChoiceGroup } from '@/components/molecules/choice-group';
+import { Link } from '@/i18n/navigation';
+import { organizationPath } from '@/lib/paths';
 import {
     SocialLinksField,
     type SocialLink,
 } from '@/components/molecules/social-links-field';
 import {
     BIO_MAX,
+    COMRADE_REQUEST_SETTINGS,
     PRONOUNS_MAX,
     PROFILE_VISIBILITIES,
+    type ComradeRequestSetting,
     type ProfileVisibility,
 } from '@/lib/profiles';
 import type {
@@ -40,6 +44,12 @@ export interface ProfileFormValue {
     groupsShow: boolean;
     /** Organization ids ticked "show on my profile". */
     shownGroups: string[];
+    /** Show the organizations they endorse. */
+    endorsementsShow: boolean;
+    /** Show their comrades. */
+    comradesShow: boolean;
+    /** Who may send them comrade requests. */
+    comradeRequests: ComradeRequestSetting;
 }
 
 export interface ProfileSettingsFormProps {
@@ -53,6 +63,11 @@ export interface ProfileSettingsFormProps {
     areaLabel: string;
     /** Groups they're in, for choosing which to show. */
     groups: { orgId: string; name: string }[];
+    /**
+     * Organizations they endorse, linked to each page (where they can take
+     * it back). Null when they couldn't be loaded.
+     */
+    endorsements: { orgId: string; name: string; handle: string }[] | null;
     /** Languages, already named in the UI language. */
     languageOptions: { value: string; label: string }[];
 }
@@ -72,6 +87,7 @@ export function ProfileSettingsForm({
     pending = false,
     areaLabel,
     groups,
+    endorsements,
     languageOptions,
 }: ProfileSettingsFormProps) {
     const t = useTranslations('Profile');
@@ -252,6 +268,88 @@ export function ProfileSettingsForm({
                         ))}
                     </div>
                 )}
+            </FieldSet>
+
+            <FieldSet>
+                <FieldLegend className="font-heading text-lg font-semibold">
+                    {t('form.endorsementsTitle')}
+                </FieldLegend>
+                <FieldDescription>
+                    {t('form.endorsementsHint')}
+                </FieldDescription>
+                <label className={checkboxRow}>
+                    <input
+                        type="checkbox"
+                        name="endorsementsShow"
+                        checked={value.endorsementsShow}
+                        onChange={(e) =>
+                            set({ endorsementsShow: e.target.checked })
+                        }
+                        className="mt-0.5 accent-primary"
+                    />
+                    <span>{t('form.endorsementsShow')}</span>
+                </label>
+                {endorsements === null ? (
+                    <p role="alert" className="text-sm text-destructive">
+                        {t('endorsementsFailed')}
+                    </p>
+                ) : endorsements.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                        {t('form.endorsementsNone')}
+                    </p>
+                ) : (
+                    <ul
+                        aria-label={t('form.endorsementsList')}
+                        className="flex flex-col gap-1 ps-6 text-sm"
+                    >
+                        {endorsements.map((org) => (
+                            <li key={org.orgId}>
+                                <Link
+                                    href={organizationPath(org.handle)}
+                                    className="break-words underline underline-offset-4 hover:decoration-2"
+                                >
+                                    {org.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </FieldSet>
+
+            <FieldSet>
+                <FieldLegend className="font-heading text-lg font-semibold">
+                    {t('form.comradesTitle')}
+                </FieldLegend>
+                <FieldDescription>{t('form.comradesHint')}</FieldDescription>
+                <label className={checkboxRow}>
+                    <input
+                        type="checkbox"
+                        name="comradesShow"
+                        checked={value.comradesShow}
+                        onChange={(e) =>
+                            set({ comradesShow: e.target.checked })
+                        }
+                        className="mt-0.5 accent-primary"
+                    />
+                    <span>{t('form.comradesShow')}</span>
+                </label>
+                <ChoiceGroup
+                    kind="radio"
+                    name="comradeRequests"
+                    legend={t('form.comradeRequests')}
+                    value={value.comradeRequests}
+                    onChange={(v) =>
+                        set({ comradeRequests: v as ComradeRequestSetting })
+                    }
+                    options={COMRADE_REQUEST_SETTINGS.map((option) => ({
+                        value: option,
+                        label: t(`comradeRequestOptions.${option}.label`),
+                        description: t(
+                            `comradeRequestOptions.${option}.description`
+                        ),
+                    }))}
+                    hint={t('form.comradeRequestsHint')}
+                />
             </FieldSet>
 
             {state.formError && (

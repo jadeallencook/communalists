@@ -5,6 +5,8 @@ import { cacheLife, cacheTag } from 'next/cache';
 
 import { getAdminDb } from '@/lib/firebase/admin';
 import { logRead } from '@/lib/firebase/read-log';
+import { photoOf } from '@/lib/photos';
+import { profileSettingsOf } from '@/lib/profiles';
 
 import {
     claimDecisionProblem,
@@ -15,7 +17,7 @@ import {
     type ClaimRequestInput,
     type ClaimStatus,
 } from './claims';
-import { DIRECTORY_TAG, type MemberCopy } from './index';
+import { memberCopyOf, type MemberCopy } from './index';
 import { MAX_OWNED_ORGANIZATIONS, type FocusArea } from './options';
 
 // Unclaimed organizations and requests to claim them, in Firestore
@@ -146,42 +148,6 @@ export async function getPendingClaims(): Promise<ClaimRequest[]> {
         .sort((a, b) => (a.requestedAt ?? 0) - (b.requestedAt ?? 0));
 }
 
-export interface UnclaimedOrganization {
-    id: string;
-    name: string;
-    handle: string;
-    focusAreas: FocusArea[];
-    place: string;
-}
-
-/** Active unclaimed organizations, by name, cached. Super users only. */
-export async function getUnclaimedOrganizations(): Promise<
-    UnclaimedOrganization[]
-> {
-    'use cache';
-    // Creating, editing and claiming all clear the directory.
-    cacheTag(DIRECTORY_TAG);
-    cacheLife('hours');
-    const snapshot = await db()
-        .collection('organizations')
-        .where('claimStatus', '==', 'unclaimed')
-        .where('status', '==', 'active')
-        .get();
-    logRead('organizations', Math.max(snapshot.size, 1));
-    return snapshot.docs
-        .map((doc) => {
-            const d = doc.data();
-            return {
-                id: doc.id,
-                name: d.name,
-                handle: d.handle,
-                focusAreas: d.focusAreas ?? [],
-                place: d.location?.label ?? '',
-            };
-        })
-        .sort((a, b) => a.name.localeCompare(b.name));
-}
-
 export interface AdminLogEntry {
     id: string;
     action: AdminAction;
@@ -189,31 +155,11 @@ export interface AdminLogEntry {
     actorUid: string;
     /** The person a claim decision was about. */
     targetName?: string;
+    /** A dictionary word's English name, for createDefinition, editDefinition and deleteDefinition. */
+    word?: string;
+    /** How many organizations, for backfillDetails. */
+    count?: number;
     at?: number;
-}
-
-/** The latest super-user actions, newest first, cached. Super users only. */
-export async function getAdminLog(limit = 30): Promise<AdminLogEntry[]> {
-    'use cache';
-    cacheTag(ADMIN_LOG_TAG);
-    cacheLife('hours');
-    const snapshot = await db()
-        .collection('adminLog')
-        .orderBy('createdAt', 'desc')
-        .limit(limit)
-        .get();
-    logRead('adminLog', Math.max(snapshot.size, 1));
-    return snapshot.docs.map((doc) => {
-        const d = doc.data();
-        return {
-            id: doc.id,
-            action: d.action,
-            orgName: d.orgName ?? '',
-            actorUid: d.actorUid,
-            targetName: d.target?.displayName,
-            at: millis(d.createdAt),
-        };
-    });
 }
 
 export type DecideClaimResult =
@@ -298,6 +244,23 @@ export async function decideClaim(
         });
         if (problem) return { ok: false, error: problem } as const;
 
+        // The new owner's copy comes from their profile now (it may have a
+        // photo since they asked); the request's copy if that can't be read.
+        let claimantCopy: MemberCopy = request!.claimant;
+        if (decision === 'approve' && request!.intent === 'claim') {
+            logRead('users (claimant)');
+            const p = (await tx.get(db().collection('users').doc(uid))).data();
+            if (p?.displayName)
+                claimantCopy = memberCopyOf({
+                    displayName: p.displayName,
+                    username: p.username,
+                    photo: photoOf(p.photo),
+                    profile: {
+                        visibility: profileSettingsOf(p.profile).visibility,
+                    },
+                });
+        }
+
         const now = FieldValue.serverTimestamp();
         const target = {
             uid,
@@ -322,8 +285,11 @@ export async function decideClaim(
                     name: orgData!.name,
                     handle: orgData!.handle,
                     focusAreas: (orgData!.focusAreas ?? []) as FocusArea[],
+                    ...(photoOf(orgData!.photo)
+                        ? { photo: photoOf(orgData!.photo)!.small }
+                        : {}),
                 },
-                member: JSON.parse(JSON.stringify(request!.claimant)),
+                member: JSON.parse(JSON.stringify(claimantCopy)),
                 joinedAt: now,
             });
             tx.create(orgRef.collection('moderationLog').doc(), {

@@ -42,7 +42,7 @@ While `pnpm dev` runs, every Firestore read is printed as `[firestore read #N] c
 
 ### Test data
 
-`pnpm dev` adds these whenever any are missing. To put them back the way they started, use **Reset test data** in the dev toolbar, or run `pnpm seed` with the emulators running. The password for all of them is `password123`.
+`pnpm dev` adds these whenever any are missing, along with dictionary words from any CSVs in `research/definitions/` (git-ignored, so only if you have the file; otherwise import one at `/admin/definitions/import`, see [features/19](features/19-dictionary.md#starter-words)). To put them back the way they started, use **Reset test data** in the dev toolbar, or run `pnpm seed` with the emulators running. The password for all of them is `password123`. A few test comments go on words that exist locally (mostly **Mutual Aid**), with up votes and one reported comment for `/admin/comments`, and on organizations: three on **South Bay Mutual Aid** (one answered by Maya for the organization, and that reply reported) and one on the unclaimed **Eastside Shower Day**, answered by Jordan as the Communalists team ([features/20](features/20-comments.md)). Maya (profile public), Luis and Thanh (people in their groups) and Wei (just his name) have abstract photos, and **South Bay Mutual Aid** and **Oakland Auto Club** have logos, so each photo visibility rule has something to check ([features/17 → Photo](features/17-profiles.md#photo)).
 
 The toolbar lists these four first:
 
@@ -51,24 +51,24 @@ The toolbar lists these four first:
 | `maya.thompson@example.com`  | Maya Thompson, San Jose, English | Owns South Bay Mutual Aid and Alum Rock Tenants Union; moderates Oakland Auto Club; member of Fremont Childcare Co-op                       |
 | `luis.hernandez@example.com` | Luis Hernández, Oakland, Spanish | Owns Oakland Auto Club and Mutual Aid Disaster Network; member of South Bay Mutual Aid, East Bay Tool Library and Little Saigon Food Pantry |
 | `sam.rivera@example.com`     | None: signs in to account setup  | None                                                                                                                                        |
-| `jordan.lee@example.com`     | Jordan Lee, San Jose, English    | **Super user** (locally only): `/admin`, adds and edits unclaimed organizations, decides claims. Member of nothing                          |
+| `jordan.lee@example.com`     | Jordan Lee, San Jose, English    | **Super user** (locally only): `/admin`, adds and edits unclaimed organizations and dictionary words, decides claims. Member of nothing     |
 
 Under **More accounts** (collapsed) are eight more: Thanh Nguyễn, Wei Chen, Aisha Bello, Daniel Park, Rosa Martínez, Priya Patel, Marcus Johnson and Linh Trần. Between them they cover all four UI languages, own the four newer groups, and fill out member lists, so groups have between 3 and 8 members. Mark an account `"featured": true` in `seed-data.json` to list it at the top, and `"platformAdmin": true` to make it a super user locally (on top of any UIDs in `PLATFORM_ADMIN_UIDS`). To make your own local account a super user, add its UID to `PLATFORM_ADMIN_UIDS` in `.env.local` and restart. Emails use `example.com` and `example.net`, which are reserved and can never reach a real person.
 
-Everyone except Sam has a username (`/comrade/maya-thompson`, or `/@maya-thompson`), and a few profiles cover each privacy level: Maya and Aisha are public (Aisha hides her groups), Luis and Thanh share with their groups, and Wei shows just her name. Sam's account setup asks for a username, suggested from the name.
+Everyone except Sam has a username (`/comrade/maya-thompson`, or `/@maya-thompson`), and a few profiles cover each privacy level: Maya and Aisha are public (Aisha hides her groups), Luis and Thanh share with their groups and comrades, and Wei shares only with her comrades. Comrades ([features/21](features/21-comrades.md)): Maya's are Luis, Wei and Aisha, and Luis and Thanh are comrades too, so signed in as Maya you can see Wei's private profile, and as Luis you see Maya's list without Wei. Thanh and Priya have asked Maya (her dashboard and bell show them), and Maya has asked Rosa. Sam's account setup asks for a username, suggested from the name.
 
-| Organization                                              | Shows off                                                                                                                         |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| South Bay Mutual Aid (`/org/sbma`)                        | Local 25 mi, request to join, website, email, Instagram; 2 pending requests (Marcus, Priya) for Maya to approve; long description |
-| Oakland Auto Club (`/org/oakland-auto-club`)              | Local 50 mi, open joining, two moderators, public member list; Thanh is banned (with a reason in the log)                         |
-| Alum Rock Tenants Union (`/org/alum-rock-tenants`)        | Unlisted, invite only, member list shows just the count                                                                           |
-| Mutual Aid Disaster Network (`/org/disaster-network`)     | International reach; Maya has a pending request; long description                                                                 |
-| East Bay Tool Library (`/org/east-bay-tools`)             | Lending, Berkeley, open joining, English only                                                                                     |
-| Fremont Childcare Co-op (`/org/fremont-childcare`)        | Childcare, contact email only                                                                                                     |
-| Santa Clara Community Garden (`/org/sc-community-garden`) | Small radius (5 mi), English and Chinese                                                                                          |
-| Little Saigon Food Pantry (`/org/little-saigon-pantry`)   | One focus area, Vietnamese first                                                                                                  |
-| Eastside Shower Day (`/org/eastside-shower-day`)          | **Unclaimed** (added by Jordan); Priya has a pending claim for Jordan to approve or deny; long description                        |
-| Westside Community Meal (`/org/westside-community-meal`)  | **Unclaimed**, no requests: try claiming it                                                                                       |
+| Organization                                                       | Shows off                                                                                                                         |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| South Bay Mutual Aid (`/organization/sbma`)                        | Local 25 mi, request to join, website, email, Instagram; 2 pending requests (Marcus, Priya) for Maya to approve; long description |
+| Oakland Auto Club (`/organization/oakland-auto-club`)              | Local 50 mi, open joining, two moderators, public member list; Thanh is banned (with a reason in the log)                         |
+| Alum Rock Tenants Union (`/organization/alum-rock-tenants`)        | Unlisted, invite only, member list shows just the count                                                                           |
+| Mutual Aid Disaster Network (`/organization/disaster-network`)     | International reach; Maya has a pending request; long description                                                                 |
+| East Bay Tool Library (`/organization/east-bay-tools`)             | Lending, Berkeley, open joining, English only                                                                                     |
+| Fremont Childcare Co-op (`/organization/fremont-childcare`)        | Childcare, contact email only                                                                                                     |
+| Santa Clara Community Garden (`/organization/sc-community-garden`) | Small radius (5 mi), English and Chinese                                                                                          |
+| Little Saigon Food Pantry (`/organization/little-saigon-pantry`)   | One focus area, Vietnamese first                                                                                                  |
+| Eastside Shower Day (`/organization/eastside-shower-day`)          | **Unclaimed** (added by Jordan); Priya has a pending claim for Jordan to approve or deny; long description                        |
+| Westside Community Meal (`/organization/westside-community-meal`)  | **Unclaimed**, no requests: try claiming it                                                                                       |
 
 The three long descriptions are there to test the four-line cut and **Read more** in the find page's details drawer.
 
@@ -129,19 +129,20 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm format:check
 
 ## Troubleshooting
 
-| Symptom                                               | Fix                                                                                                                                                                                     |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `[dev] The Firebase emulators need Java 21 or newer.` | Install Java 21+ (above), open a new terminal, run `pnpm dev` again                                                                                                                     |
-| `[dev] Node X is running; .nvmrc asks for Y.`         | `nvm use`. It usually still works, but some packages need at least 24.15                                                                                                                |
-| Sign-in says "Something went wrong" locally           | You ran `next dev` (or `pnpm dev:next`) without the emulators. Use `pnpm dev`                                                                                                           |
-| `[seed] The emulators aren't running.`                | Start `pnpm dev` (or `pnpm emulators`) first, then `pnpm seed` in another terminal                                                                                                      |
-| Your communalists.com account doesn't work locally    | Expected. Local uses its own emulator accounts: use a test account (`maya.thompson@example.com` / `password123`) or sign up locally                                                     |
-| Test accounts disappeared                             | `pnpm seed` brings the built-in ones back. Stop with Ctrl-C (not `kill`) so the save finishes. Saves only happen through `pnpm dev` or `pnpm emulators`, not `firebase emulators:start` |
-| `[dev] These emulator ports are in use…`              | Leftover emulators from a run that was killed. Run the `kill …` command it prints                                                                                                       |
-| Port 3000 already in use                              | Another Next dev server is running. Stop it, or `pnpm dev --port 3001`                                                                                                                  |
-| `pnpm` not found, or the wrong version                | `corepack enable`, then open a new terminal                                                                                                                                             |
-| `pnpm install` refuses a package's build script       | pnpm 12 asks for each one. Allow or deny it in `pnpm-workspace.yaml` with a comment ([tooling-and-ci](technical/tooling-and-ci.md))                                                     |
-| Works locally, fails on Vercel                        | Check `vercel logs`. Reproduce Vercel's module loading with `NODE_OPTIONS=--no-experimental-require-module` ([tooling-and-ci](technical/tooling-and-ci.md))                             |
+| Symptom                                                      | Fix                                                                                                                                                                                     |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[dev] The Firebase emulators need Java 21 or newer.`        | Install Java 21+ (above), open a new terminal, run `pnpm dev` again                                                                                                                     |
+| `[dev] Node X is running; .nvmrc asks for Y.`                | `nvm use`. It usually still works, but some packages need at least 24.15                                                                                                                |
+| Sign-in says "Something went wrong" locally                  | You ran `next dev` (or `pnpm dev:next`) without the emulators. Use `pnpm dev`                                                                                                           |
+| `[seed] Skipped photos: the Storage emulator isn't running.` | Your emulators started before Storage was added. Stop `pnpm dev` with Ctrl-C, start it again, then **Reset test data**                                                                  |
+| `[seed] The emulators aren't running.`                       | Start `pnpm dev` (or `pnpm emulators`) first, then `pnpm seed` in another terminal                                                                                                      |
+| Your communalists.com account doesn't work locally           | Expected. Local uses its own emulator accounts: use a test account (`maya.thompson@example.com` / `password123`) or sign up locally                                                     |
+| Test accounts disappeared                                    | `pnpm seed` brings the built-in ones back. Stop with Ctrl-C (not `kill`) so the save finishes. Saves only happen through `pnpm dev` or `pnpm emulators`, not `firebase emulators:start` |
+| `[dev] These emulator ports are in use…`                     | Leftover emulators from a run that was killed. Run the `kill …` command it prints                                                                                                       |
+| Port 3000 already in use                                     | Another Next dev server is running. Stop it, or `pnpm dev --port 3001`                                                                                                                  |
+| `pnpm` not found, or the wrong version                       | `corepack enable`, then open a new terminal                                                                                                                                             |
+| `pnpm install` refuses a package's build script              | pnpm 12 asks for each one. Allow or deny it in `pnpm-workspace.yaml` with a comment ([tooling-and-ci](technical/tooling-and-ci.md))                                                     |
+| Works locally, fails on Vercel                               | Check `vercel logs`. Reproduce Vercel's module loading with `NODE_OPTIONS=--no-experimental-require-module` ([tooling-and-ci](technical/tooling-and-ci.md))                             |
 
 ## Next
 
