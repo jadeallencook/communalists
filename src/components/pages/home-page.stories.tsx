@@ -67,3 +67,9 @@ export const SignedIn: Story = {
         ),
     ],
 };
+
+/** Vietnamese has the longest copy: the "What is mutual aid?" points and buttons wrap. */
+export const LongTranslations: Story = {
+    globals: { locale: 'vi' },
+    decorators: SignedOut.decorators,
+};

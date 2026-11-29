@@ -47,11 +47,30 @@
             "subtitle": "Communalists mang đến cho các <network>mạng lưới tương trợ</network> những công cụ để tổ chức, chia sẻ và chăm sóc lẫn nhau.",
             "imageAlt": "Một tình nguyện viên trao đĩa thức ăn nóng cho người hàng xóm tại bữa ăn cộng đồng"
         },
+        "whatIs": {
+            "title": "Tương trợ là gì?",
+            "body": "Tương trợ là mọi người chia sẻ với nhau một cách bình đẳng. Ai có thức ăn dư, một chiếc xe hay một buổi chiều rảnh thì chia sẻ với người đang cần, và lần sau có thể sẽ ngược lại.",
+            "points": {
+                "everyone": {
+                    "title": "Ai cũng cho và nhận.",
+                    "body": "Bạn không cần có nhiều mới tham gia được. Ai cũng có thứ để chia sẻ, và ai cũng có lúc cần điều gì đó."
+                },
+                "members": {
+                    "title": "Do chính các thành viên điều hành.",
+                    "body": "Các nhóm do thành viên của mình điều hành, không phải một cơ quan hay một công ty."
+                },
+                "local": {
+                    "title": "Gần nhà.",
+                    "body": "Phần lớn các nhóm hoạt động trong một khu phố hoặc một thành phố, nên những người bạn gặp đều sống gần bạn."
+                }
+            },
+            "readMore": "Đọc thêm về tương trợ"
+        },
         "cta": "Tạo tài khoản",
         "dashboard": "Đến bảng điều khiển",
         "about": {
             "title": "Được xây dựng cho tương trợ",
-            "body": "Communalists là nền tảng miễn phí để hàng xóm cùng nhau tổ chức. Hãy lập một <org>tổ chức</org> cho nhóm <mutualAid>tương trợ</mutualAid>, <toolLibrary>thư viện dụng cụ</toolLibrary> hay câu lạc bộ cộng đồng của bạn, tìm các nhóm gần bạn và vận hành chúng bằng những công cụ được tạo ra cho cách tương trợ thực sự diễn ra.",
+            "body": "Communalists là nền tảng miễn phí để hàng xóm cùng nhau tổ chức. Hãy lập một <org>tổ chức</org> cho nhóm tương trợ, <toolLibrary>thư viện dụng cụ</toolLibrary> hay câu lạc bộ cộng đồng của bạn, tìm các nhóm gần bạn và vận hành chúng bằng những công cụ được tạo ra cho cách tương trợ thực sự diễn ra.",
             "languages": "Có sẵn bằng English, Español, Tiếng Việt và 中文."
         },
         "features": {
