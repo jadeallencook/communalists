@@ -12,6 +12,7 @@
     "Nav": {
         "organizations": "组织",
         "dictionary": "词典",
+        "graphics": "设计",
         "dashboard": "控制台",
         "menu": "菜单",
         "closeMenu": "关闭菜单",
@@ -504,7 +505,8 @@
         },
         "metaTitle": "{name}（{place}）",
         "metaDescription": "{name}是位于{place}的小组。在 Communalists 上了解他们的工作以及如何参与。",
-        "metaKeywords": "{city}互助, {city}社区组织"
+        "metaKeywords": "{city}互助, {city}社区组织",
+        "cardAlt": "{name}（{place}）的卡片"
     },
     "Membership": {
         "signInToJoin": "登录后加入",
@@ -633,7 +635,8 @@
             "memberListVisibility": "成员名单设置",
             "streetAddress": "街道地址",
             "phone": "电话",
-            "foundedYear": "成立年份"
+            "foundedYear": "成立年份",
+            "logo": "标志"
         },
         "teamActor": "Communalists 团队"
     },
@@ -669,12 +672,12 @@
                 "description": "任何人，包括未登录的人"
             },
             "groups": {
-                "label": "我所在团体的成员",
-                "description": "与你至少同属一个团体的已登录用户"
+                "label": "我的团体成员和伙伴",
+                "description": "与你至少同属一个团体的已登录用户，以及你的伙伴"
             },
             "name": {
-                "label": "仅显示我的名字",
-                "description": "其他人只能看到你的名字"
+                "label": "仅我的伙伴",
+                "description": "你的伙伴可以看到你的个人资料。其他人只能看到你的名字"
             }
         },
         "form": {
@@ -696,7 +699,17 @@
             "groupsShow": "在个人资料中显示我的团体",
             "save": "保存个人资料",
             "saving": "正在保存…",
-            "saved": "已保存。"
+            "saved": "已保存。",
+            "endorsementsTitle": "你认可的组织",
+            "endorsementsHint": "在任何公开组织的页面上点“认可”，它就会显示在这里。你不需要是成员。它们遵循你的个人资料可见范围。要取消认可，请打开该组织的页面。",
+            "endorsementsShow": "在我的个人资料上显示我认可的组织",
+            "endorsementsNone": "你还没有认可任何组织。",
+            "endorsementsList": "你认可的组织",
+            "comradesTitle": "伙伴",
+            "comradesHint": "你的伙伴始终能看到你完整的个人资料。在你的个人资料上，每位伙伴只会显示给本来就能看到其个人资料的人。",
+            "comradesShow": "在我的个人资料上显示我的伙伴",
+            "comradeRequests": "谁可以向你发送伙伴请求",
+            "comradeRequestsHint": "如果你拒绝请求，发送者不会收到通知。"
         },
         "preview": {
             "title": "预览",
@@ -704,12 +717,14 @@
             "audiences": {
                 "public": "任何人",
                 "groupmate": "你团体中的人",
-                "signedIn": "其他成员"
+                "signedIn": "其他成员",
+                "comrade": "一位伙伴"
             },
             "notes": {
                 "public": "未登录的人。",
-                "groupmate": "与你同属一个团体的人。他们还会看到你们共同所在的团体。",
-                "signedIn": "与你不属于任何共同团体的已登录成员。"
+                "groupmate": "与你同属一个团体的人。他们还会看到你们共同所在的团体。伙伴的个人资料公开时才会列出。",
+                "signedIn": "与你不属于任何共同团体的已登录成员。",
+                "comrade": "你的一位伙伴。无论你在上面如何选择，他们都能看到你完整的个人资料。"
             }
         },
         "errors": {
@@ -721,6 +736,47 @@
             "socialMismatch": "有一个链接不是所选平台上的主页。请只输入用户名。",
             "socialDuplicate": "每个平台只能添加一次。",
             "generic": "出了点问题，请重试。"
+        },
+        "metaDescription": "{name} 在 Communalists 上，这是一个面向互助网络的免费平台。",
+        "cardAlt": "{name} 的个人资料卡片",
+        "endorsements": "认可的组织",
+        "endorsementsFailed": "暂时无法加载认可的组织，请稍后再试。",
+        "comradeRequestOptions": {
+            "anyone": {
+                "label": "任何已登录的人",
+                "description": "任何有账户的人都可以发送请求"
+            },
+            "groups": {
+                "label": "我所在团体的成员",
+                "description": "仅限与你至少同属一个团体的人"
+            },
+            "nobody": {
+                "label": "任何人都不可以",
+                "description": "没有人能向你发送请求。你仍然可以向别人发送"
+            }
+        },
+        "comrades": "伙伴",
+        "comradesCount": "{count, plural, other {# 位伙伴}}",
+        "comradesSeeAll": "查看所有伙伴",
+        "comradesFailed": "暂时无法加载伙伴。请稍后再试。"
+    },
+    "Endorsements": {
+        "title": "认可",
+        "count": "{count, plural, other {# 人认可}}",
+        "none": "还没有人认可。",
+        "hint": "在你的个人资料上展示这个组织。你不需要是成员。",
+        "youEndorse": "你认可了这个组织，它显示在你的个人资料上。",
+        "endorse": "认可",
+        "remove": "取消认可",
+        "signIn": "登录后认可",
+        "loadFailed": "暂时无法确认你的认可，请稍后再试。",
+        "done": {
+            "endorsed": "已认可，现在显示在你的个人资料上。",
+            "removed": "已取消认可。"
+        },
+        "errors": {
+            "notFound": "这个组织已不能被认可。",
+            "generic": "出了点问题，请再试一次。"
         }
     },
     "LocationField": {
@@ -857,7 +913,9 @@
             "replyComment": "{actor}代表团队回复了{word}上的一条评论",
             "hideReply": "{actor}隐藏了{word}上的一条回复",
             "unhideReply": "{actor}重新显示了{word}上一条被隐藏的回复",
-            "deleteReply": "{actor}删除了{word}上的一条回复"
+            "deleteReply": "{actor}删除了{word}上的一条回复",
+            "removePhoto": "{actor} 移除了 {target} 的照片",
+            "removeLogo": "{actor} 移除了 {org} 的标志"
         },
         "unknownActor": "一位超级用户",
         "errors": {
@@ -1121,7 +1179,8 @@
             "lifecycle": "删除、恢复或设为未认领",
             "words": "添加、编辑或删除的词条",
             "exports": "组织列表的下载",
-            "comments": "隐藏或删除的评论、驳回的举报"
+            "comments": "隐藏或删除的评论、驳回的举报",
+            "photos": "已移除的照片和标志"
         },
         "gapNames": {
             "phone": "电话",
@@ -1586,5 +1645,340 @@
             "body": "用户可以更改用户名，旧用户名会失效。请检查拼写，或通过他们所在的组织找到他们。",
             "find": "查找组织"
         }
+    },
+    "Photo": {
+        "title": "{kind, select, users {头像} other {标志}}",
+        "hint": "{kind, select, users {选填。只有能看到你个人资料的人才能看到，所以“仅显示我的名字”也会隐藏头像。} other {选填。会显示在你的组织出现的地方：组织页面、搜索结果和成员的控制面板。}}",
+        "upload": "{kind, select, users {上传照片} other {上传标志}}",
+        "change": "{kind, select, users {更换照片} other {更换标志}}",
+        "remove": "{kind, select, users {移除照片} other {移除标志}}",
+        "removing": "正在移除…",
+        "formats": "支持 JPEG、PNG 或 WebP。保存前你会把它裁剪成正方形，保存尺寸为 500 × 500 像素。",
+        "done": {
+            "uploaded": "{kind, select, users {照片已保存。} other {标志已保存。}}",
+            "removed": "{kind, select, users {照片已移除。} other {标志已移除。}}"
+        },
+        "crop": {
+            "title": "{kind, select, users {裁剪你的照片} other {裁剪标志}}",
+            "description": "拖动图片选择要显示的部分，或选中图片后使用方向键（按住 Shift 可小步移动）。使用滑块或 − 和 + 按钮缩放。",
+            "area": "图片位置",
+            "zoom": "缩放",
+            "zoomValue": "{percent}%",
+            "zoomIn": "放大",
+            "zoomOut": "缩小",
+            "save": "保存",
+            "saving": "正在保存…",
+            "cancel": "取消"
+        },
+        "errors": {
+            "notImage": "该文件不是图片。请选择 JPEG、PNG 或 WebP 图片。",
+            "tooLarge": "图片太大。请选择小于 25 MB 的图片。",
+            "decodeFailed": "无法打开该图片。请试试 JPEG 或 PNG 图片。",
+            "missing": "请先选择一张图片。",
+            "wrongType": "只能保存 JPEG、PNG 或 WebP 图片。",
+            "unreadable": "无法读取该图片。请换一张试试。",
+            "notSquare": "图片没有裁剪。请重试。",
+            "notAllowed": "你不能更改这张图片。",
+            "reasonRequired": "请填写原因。",
+            "generic": "出了点问题。请重试。"
+        },
+        "moderation": {
+            "trigger": "{kind, select, users {移除照片} other {移除标志}}",
+            "triggerFor": "{kind, select, users {移除 {name} 的照片} other {移除 {name} 的标志}}",
+            "title": "{kind, select, users {移除这张照片？} other {移除这个标志？}}",
+            "description": "将对所有人删除，且无法撤销。原因会记录在管理日志中。",
+            "confirm": "移除",
+            "reasonHint": "必填。会保存在管理日志中，只有超级用户能看到。",
+            "done": "{kind, select, users {照片已移除。} other {标志已移除。}}"
+        }
+    },
+    "Comrades": {
+        "add": "添加伙伴",
+        "signIn": "登录以添加为伙伴",
+        "sent": "请求已发送",
+        "cancel": "取消请求",
+        "received": "{name} 想成为你的伙伴。",
+        "accept": "接受",
+        "decline": "拒绝",
+        "comrades": "伙伴",
+        "remove": "移除伙伴",
+        "removeConfirm": "对方不会收到通知。如需再次成为伙伴，你们中的一人需要重新发送请求。",
+        "removeYes": "移除",
+        "removeNo": "保留",
+        "loadFailed": "暂时无法确认你们是否是伙伴。请稍后再试。",
+        "done": {
+            "request": "请求已发送。",
+            "cancel": "请求已取消。",
+            "accept": "你们现在是伙伴了。",
+            "decline": "已拒绝请求。对方不会收到通知。",
+            "remove": "已移除伙伴。"
+        },
+        "errors": {
+            "notFound": "暂时无法添加此人。",
+            "closed": "{name} 不接受伙伴请求。",
+            "limit": "你有 50 个请求正在等待回复。请先取消一些或等待回复，再发送更多。",
+            "generic": "出了点问题。请重试。"
+        },
+        "requestsTitle": "伙伴请求",
+        "requestsCount": "{count, plural, other {# 个请求等待回复}}",
+        "requestsFailed": "暂时无法加载伙伴请求。请稍后再试。",
+        "requestedAt": "发送于 {when}",
+        "listTitle": "{name} 的伙伴",
+        "listMetaTitle": "{name} 的伙伴",
+        "listEmpty": "没有可显示的伙伴。",
+        "listPrivate": "{name} 的伙伴不公开。",
+        "backToProfile": "返回 {name} 的个人资料",
+        "removeTitle": "要将 {name} 从伙伴中移除吗？"
+    },
+    "Notifications": {
+        "metaTitle": "通知",
+        "title": "通知",
+        "bell": "{count, plural, =0 {通知} other {通知，# 条新通知}}",
+        "empty": "这里还没有内容。伙伴请求和你所在团体的消息会显示在这里。",
+        "loadFailed": "暂时无法加载你的通知。请稍后再试。",
+        "new": "新",
+        "kinds": {
+            "comradeRequest": "<person>{name}</person> 想成为你的伙伴。",
+            "comradeAccepted": "<person>{name}</person> 接受了你的伙伴请求。"
+        },
+        "someone": "某人",
+        "olderHidden": "仅显示你最新的 50 条通知。"
+    },
+    "Graphics": {
+        "metaTitle": "免费传单制作：抗议与互助",
+        "metaDescription": "免费为免费商店、换衣活动、抗议、ICE 监察或社区活动制作传单或社交帖子。不需要账户，所有内容都不会离开你的设备。",
+        "title": "来做点宣传",
+        "intro": "选一个模板，填上活动信息，然后保存图片，发到社交媒体或打印出来。免费，不需要账户。",
+        "privacy": "一切都在你的设备上完成。你输入或添加的内容不会发送给我们。",
+        "templates": {
+            "free-store": {
+                "label": "免费商店",
+                "description": "免费的衣服、书和家居用品"
+            },
+            "clothing-swap": {
+                "label": "换衣活动",
+                "description": "带来衣服，带走衣服"
+            },
+            "protest": {
+                "label": "抗议或集会",
+                "description": "号召大家到场"
+            },
+            "ice-watch": {
+                "label": "ICE 监察",
+                "description": "快速响应和权利培训"
+            },
+            "garden": {
+                "label": "园艺日",
+                "description": "一起种植食物"
+            },
+            "event": {
+                "label": "其他活动",
+                "description": "会议、聚餐、技能分享等"
+            }
+        },
+        "detailsHint": "填你需要的，其他留空。文字会自动缩放到合适大小。",
+        "fields": {
+            "title": "标题",
+            "tagline": "标题上方的短句",
+            "date": "日期",
+            "startTime": "开始",
+            "endTime": "结束",
+            "place": "地点",
+            "placeHint": "一个地址或大家熟悉的地方。不要把任何人的住址放在公开图片上。",
+            "details": "更多详情",
+            "host": "主办",
+            "hostHint": "你的组织或团体名称。",
+            "link": "二维码链接",
+            "linkHint": "大家扫码就能打开，链接也会印在二维码下方。不需要二维码就留空。",
+            "linkError": "这看起来不像网址。试试 example.org/event 这样的格式。"
+        },
+        "overflowFields": {
+            "tagline": "短句",
+            "title": "标题",
+            "when": "日期和时间",
+            "place": "地点",
+            "details": "更多详情",
+            "host": "主办",
+            "link": "链接"
+        },
+        "photo": {
+            "legend": "照片",
+            "pick": "添加照片",
+            "change": "更换照片",
+            "remove": "移除照片",
+            "hint": "在带照片的布局中显示。照片只留在你的设备上。",
+            "notShown": "这个布局不显示照片。",
+            "error": "无法打开这张图片。请试试 JPEG 或 PNG。",
+            "focus": "保留照片的哪个部分",
+            "focusOptions": {
+                "top": "上部",
+                "center": "中间",
+                "bottom": "下部"
+            },
+            "added": "已添加照片。",
+            "removed": "已移除照片。",
+            "useLayout": "使用带照片的布局"
+        },
+        "logo": {
+            "legend": "标志",
+            "pick": "添加标志",
+            "change": "更换标志",
+            "remove": "移除标志",
+            "hint": "显示在“主办”旁边。",
+            "added": "已添加标志。",
+            "removed": "已移除标志。"
+        },
+        "fill": {
+            "label": "用你的组织信息填写",
+            "button": "填写",
+            "hint": "加入它的名称、标志、地址，以及指向它页面的二维码。之后可以修改。",
+            "done": "已用 {name} 的信息填写。",
+            "error": "无法加载这个组织。请重试，或自己填写。",
+            "signIn": "登录",
+            "signInHint": "后可以用你所在组织的信息填写。"
+        },
+        "format": {
+            "legend": "尺寸",
+            "options": {
+                "square": {
+                    "label": "方形帖子",
+                    "description": "1080 × 1080，适合 Instagram 和 Facebook 帖子"
+                },
+                "portrait": {
+                    "label": "竖版帖子",
+                    "description": "1080 × 1350，在信息流中更显眼"
+                },
+                "story": {
+                    "label": "快拍",
+                    "description": "1080 × 1920，适合快拍和状态"
+                },
+                "letter": {
+                    "label": "打印：Letter",
+                    "description": "8.5 × 11 英寸，美国和加拿大使用"
+                },
+                "a4": {
+                    "label": "打印：A4",
+                    "description": "210 × 297 毫米，大多数其他国家使用"
+                }
+            }
+        },
+        "layout": {
+            "legend": "布局",
+            "options": {
+                "bold": "大字",
+                "stripe": "色带",
+                "centered": "居中",
+                "frame": "边框",
+                "reverse": "反色",
+                "block": "图片在上",
+                "photo-below": "图片在下"
+            },
+            "groups": {
+                "suggested": "推荐给{template}",
+                "type": "纯文字",
+                "photo": "带照片"
+            }
+        },
+        "palette": {
+            "legend": "颜色",
+            "hint": "每一组都清晰易读，视力不好的人也能看清。",
+            "options": {
+                "paper": "纸白和红",
+                "night": "黑和黄",
+                "garden": "绿和金",
+                "sky": "天蓝",
+                "rose": "玫瑰",
+                "sun": "阳光",
+                "mint": "薄荷",
+                "clay": "陶土",
+                "grape": "葡萄紫和橙",
+                "ocean": "海洋",
+                "forest": "森林和青柠",
+                "punk": "亮粉"
+            },
+            "groups": {
+                "suggested": "推荐给{template}",
+                "more": "更多颜色"
+            }
+        },
+        "language": {
+            "label": "图片上的语言",
+            "hint": "会改变模板替你填的文字和日期的写法。"
+        },
+        "previewHeading": "预览",
+        "previewLabel": "你的图片预览",
+        "loading": "正在准备预览…",
+        "overflow": "有些文字放不下，已被截短：{fields}。请缩短文字，或选择更大的尺寸。",
+        "save": "保存图片",
+        "share": "分享",
+        "saved": "已保存 {file}。",
+        "shared": "已分享。",
+        "saveError": "无法保存图片，请重试。",
+        "altHeading": "替代文字",
+        "altHint": "发帖时把这段文字粘贴为图片描述，让使用读屏软件的人知道图片上写了什么。",
+        "copyAlt": "复制替代文字",
+        "copied": "已复制替代文字。",
+        "copyFailed": "无法复制。请选中文字自己复制。",
+        "copy": {
+            "hostedBy": "主办：{name}",
+            "qr": "指向 {link} 的二维码",
+            "alt": "{template}图片",
+            "templates": {
+                "free-store": {
+                    "name": "免费商店",
+                    "title": "免费商店",
+                    "tagline": "需要什么就拿什么，能留什么就留什么。",
+                    "details": "衣服、书、厨房用品等等。全部免费。"
+                },
+                "clothing-swap": {
+                    "name": "换衣活动",
+                    "title": "换衣活动",
+                    "tagline": "带来不穿的，带走喜欢的。",
+                    "details": "欢迎所有尺码和款式。剩下的衣服会捐出去。"
+                },
+                "protest": {
+                    "name": "抗议",
+                    "title": "站出来",
+                    "tagline": "与我们的邻居站在一起",
+                    "details": "带上水、标语和一位朋友。穿舒适的鞋。"
+                },
+                "ice-watch": {
+                    "name": "ICE 监察",
+                    "title": "ICE 监察",
+                    "tagline": "了解你的权利，保护你的邻居。",
+                    "details": "学习如何安全地观察、记录和报告。免费培训，欢迎所有人。"
+                },
+                "garden": {
+                    "name": "园艺日",
+                    "title": "园艺日",
+                    "tagline": "一起种植食物",
+                    "details": "不需要经验。提供种子和工具。有手套的话请带上。"
+                },
+                "event": {
+                    "name": "活动",
+                    "title": "社区活动",
+                    "tagline": "欢迎所有人",
+                    "details": "有美食、音乐和好伙伴。"
+                }
+            }
+        },
+        "steps": {
+            "label": "步骤",
+            "template": "用途",
+            "words": "文字",
+            "pictures": "照片和标志",
+            "look": "样式",
+            "back": "上一步",
+            "next": "下一步：{step}",
+            "current": "第 {number} 步，共 {total} 步：{step}"
+        },
+        "more": "更多：详情、主办和二维码",
+        "picturesHint": "可选。图片只留在你的设备上。",
+        "lookHint": "选择尺寸、布局和颜色。适合你模板的建议排在前面。",
+        "doneHint": "满意了吗？保存图片，发帖时粘贴替代文字。",
+        "altSummary": "帖子的替代文字",
+        "shareSubtitle": "为你的下一个活动免费制作传单和帖子",
+        "shareImageAlt": "用 Communalists 制作的三张示例传单：免费商店、集会和 ICE 监察",
+        "metaKeywords": "免费传单制作, 传单模板, 抗议传单, 互助传单, 免费商店, 社交媒体帖子"
     }
 }

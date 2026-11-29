@@ -16,11 +16,14 @@ import { languageName } from '@/lib/organizations/client';
 import { ORG_LANGUAGES, type OrgLanguage } from '@/lib/organizations/options';
 import {
     profileView,
+    type ProfileComrade,
+    type ProfileEndorsement,
     type ProfileGroup,
     type ProfileSettings,
 } from '@/lib/profiles';
 import type { ProfileSettingsState } from '@/lib/validation/profile';
 
+import { PhotoEditorContainer } from '../../_photos/photo-editor-container';
 import { saveProfileSettingsAction } from './actions';
 
 /**
@@ -31,14 +34,23 @@ export function ProfileSettingsContainer({
     name,
     username,
     areaLabel,
+    photo,
     settings,
     groups,
+    endorsements,
+    comrades,
 }: {
     name: string;
     username: string;
     areaLabel: string;
+    /** The current photo's large link. */
+    photo?: string;
     settings: ProfileSettings;
     groups: ProfileGroup[];
+    /** Organizations they endorse, newest first; null if they couldn't be loaded. */
+    endorsements: ProfileEndorsement[] | null;
+    /** Their comrades, for the preview; empty if they couldn't be loaded. */
+    comrades: ProfileComrade[];
 }) {
     const locale = useLocale();
     const [state, formAction, pending] = useActionState<
@@ -57,6 +69,9 @@ export function ProfileSettingsContainer({
         shownGroups: groups
             .map((g) => g.orgId)
             .filter((id) => !settings.groups.hidden.includes(id)),
+        endorsementsShow: settings.endorsements.show,
+        comradesShow: settings.comrades.show,
+        comradeRequests: settings.comrades.requests,
     });
     const [audience, setAudience] = useState<PreviewAudience>('groupmate');
 
@@ -75,13 +90,28 @@ export function ProfileSettingsContainer({
                 .map((g) => g.orgId)
                 .filter((id) => !value.shownGroups.includes(id)),
         },
+        endorsements: { show: value.endorsementsShow },
+        comrades: { show: value.comradesShow, requests: value.comradeRequests },
     };
-    const person = { name, username, areaLabel, settings: draft, groups };
+    const person = {
+        name,
+        username,
+        areaLabel,
+        photo,
+        settings: draft,
+        groups,
+        endorsements: endorsements ?? [],
+        comrades,
+    };
     const none = new Set<string>();
+    // How each comrade relates to an imagined viewer isn't known, so the
+    // preview lists only comrades with public profiles (the page may list
+    // more, to people who can see them).
 
     return (
         <ProfileSettingsPage
             username={username}
+            photo={<PhotoEditorContainer name={name} photo={photo} />}
             form={
                 <ProfileSettingsForm
                     value={value}
@@ -94,6 +124,15 @@ export function ProfileSettingsContainer({
                         orgId,
                         name: groupName,
                     }))}
+                    endorsements={
+                        endorsements?.map(
+                            ({ orgId, name: orgName, handle }) => ({
+                                orgId,
+                                name: orgName,
+                                handle,
+                            })
+                        ) ?? null
+                    }
                     languageOptions={ORG_LANGUAGES.map((code) => ({
                         value: code,
                         label: languageName(code, locale),
@@ -106,6 +145,7 @@ export function ProfileSettingsContainer({
                     onAudienceChange={setAudience}
                     views={{
                         public: profileView(person, 'public', none),
+                        comrade: profileView(person, 'comrade', none),
                         groupmate: profileView(person, 'groupmate', none),
                         signedIn: profileView(person, 'signedIn', none),
                     }}

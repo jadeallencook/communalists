@@ -4,7 +4,9 @@
 // src/app/[locale]/analytics.tsx. Design: documentation/technical/analytics.md.
 
 import type { CommentTargetKind } from '../comments';
+import type { FormatKey, LayoutKey, TemplateKey } from '../graphics';
 import type { NavKey } from '../navigation';
+import type { PhotoKind } from '../photos';
 
 /** Umami Cloud website id for communalists.com. Public: it's in the page source. */
 export const UMAMI_WEBSITE_ID = 'a1687831-6fc3-4e0b-9c0c-7448fad2d67d';
@@ -36,6 +38,23 @@ export interface AnalyticsEvents {
     'org-join-sign-in': { org: string };
     'org-cancel-request': { org: string };
     'org-leave': { org: string };
+    /** Endorse or Remove endorsement was pressed (decision #73). */
+    'org-endorse': { org: string };
+    'org-unendorse': { org: string };
+    /** Signed out, "Sign in to endorse" was pressed. */
+    'org-endorse-sign-in': { org: string };
+    /**
+     * The comrade buttons (decision #74): pressed (an attempt; the server
+     * may refuse). Only where, never who.
+     */
+    'comrade-request': { from: 'profile' };
+    'comrade-cancel': { from: 'profile' };
+    'comrade-accept': { from: 'profile' | 'dashboard' | 'notifications' };
+    'comrade-decline': { from: 'profile' | 'dashboard' | 'notifications' };
+    /** "Yes, remove" after Remove comrade. */
+    'comrade-remove': { from: 'profile' };
+    /** Signed out, "Sign in to add as a comrade" was pressed. */
+    'comrade-sign-in': { from: 'profile' };
     /** "Claim this organization" on an unclaimed one. */
     'org-claim': { org: string };
     'org-claim-submit': { org: string };
@@ -78,6 +97,24 @@ export interface AnalyticsEvents {
     'comment-post': { on: CommentTargetKind; id: string };
     /** An organization's owner or moderator pressed Post reply (never the text). */
     'comment-reply': { on: CommentTargetKind; id: string };
+    /** Save in the photo crop dialog (an attempt). Only whose kind of photo, never whose. */
+    'photo-save': { kind: PhotoKind };
+    /** Remove photo or Remove logo, by the person or an organization's staff. */
+    'photo-remove': { kind: PhotoKind };
+    /**
+     * Graphics (decision #75): which template was picked, and how a graphic
+     * left the page. Never what it says, who made it or for which organization.
+     */
+    'graphic-template': { template: TemplateKey };
+    'graphic-save': {
+        template: TemplateKey;
+        format: FormatKey;
+        layout: LayoutKey;
+        via: 'download' | 'share';
+    };
+    /** "Fill in" from an organization was pressed (not which one). */
+    'graphic-fill': Record<string, never>;
+    'graphic-copy-alt': Record<string, never>;
 }
 
 export type AnalyticsEvent = keyof AnalyticsEvents;

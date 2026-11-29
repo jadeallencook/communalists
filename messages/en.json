@@ -12,6 +12,7 @@
     "Nav": {
         "organizations": "Organizations",
         "dictionary": "Dictionary",
+        "graphics": "Graphics",
         "dashboard": "Dashboard",
         "menu": "Menu",
         "closeMenu": "Close menu",
@@ -504,7 +505,8 @@
         },
         "metaTitle": "{name} in {place}",
         "metaDescription": "{name} is a group based in {place}. See what they work on and how to get involved on Communalists.",
-        "metaKeywords": "mutual aid {city}, community organizations {city}"
+        "metaKeywords": "mutual aid {city}, community organizations {city}",
+        "cardAlt": "Card for {name}, {place}"
     },
     "Membership": {
         "signInToJoin": "Sign in to join",
@@ -633,7 +635,8 @@
             "memberListVisibility": "the member list setting",
             "streetAddress": "the street address",
             "phone": "the phone number",
-            "foundedYear": "the year founded"
+            "foundedYear": "the year founded",
+            "logo": "the logo"
         },
         "teamActor": "The Communalists team"
     },
@@ -669,12 +672,12 @@
                 "description": "Anyone, even people who aren't signed in"
             },
             "groups": {
-                "label": "People in my groups",
-                "description": "Signed-in people who share at least one group with you"
+                "label": "My groups and comrades",
+                "description": "Signed-in people who share at least one group with you, and your comrades"
             },
             "name": {
-                "label": "Just my name",
-                "description": "Everyone else sees only your name"
+                "label": "Only my comrades",
+                "description": "Your comrades see your profile. Everyone else sees only your name"
             }
         },
         "form": {
@@ -696,7 +699,17 @@
             "groupsShow": "Show my groups on my profile",
             "save": "Save profile",
             "saving": "Saving…",
-            "saved": "Saved."
+            "saved": "Saved.",
+            "endorsementsTitle": "Organizations you endorse",
+            "endorsementsHint": "Endorse any listed group from its page to show it off here. You don't need to be a member. They follow your profile visibility. To take one back, open the group's page.",
+            "endorsementsShow": "Show the organizations I endorse on my profile",
+            "endorsementsNone": "You haven't endorsed any organizations yet.",
+            "endorsementsList": "Organizations you endorse",
+            "comradesTitle": "Comrades",
+            "comradesHint": "Your comrades always see your whole profile. On your profile, each comrade is only listed to people who could already see their profile.",
+            "comradesShow": "Show my comrades on my profile",
+            "comradeRequests": "Who can send you comrade requests",
+            "comradeRequestsHint": "If you decline a request, the sender isn't told."
         },
         "preview": {
             "title": "Preview",
@@ -704,12 +717,14 @@
             "audiences": {
                 "public": "Anyone",
                 "groupmate": "Someone in your groups",
-                "signedIn": "Other members"
+                "signedIn": "Other members",
+                "comrade": "A comrade"
             },
             "notes": {
                 "public": "Someone who isn't signed in.",
-                "groupmate": "Someone who shares a group with you. They'd also see groups you share with them.",
-                "signedIn": "A signed-in member who doesn't share a group with you."
+                "groupmate": "Someone who shares a group with you. They'd also see groups you share with them. Comrades are listed if their own profile is public.",
+                "signedIn": "A signed-in member who doesn't share a group with you.",
+                "comrade": "One of your comrades. They see your whole profile, whatever you choose above."
             }
         },
         "errors": {
@@ -721,6 +736,47 @@
             "socialMismatch": "One of the links isn't a profile on the platform chosen for it. Type just the username instead.",
             "socialDuplicate": "Add each platform only once.",
             "generic": "Something went wrong. Please try again."
+        },
+        "metaDescription": "{name} is on Communalists, a free platform for mutual aid networks.",
+        "cardAlt": "Profile card for {name}",
+        "endorsements": "Endorses",
+        "endorsementsFailed": "Couldn't load endorsements right now. Try again later.",
+        "comradeRequestOptions": {
+            "anyone": {
+                "label": "Anyone signed in",
+                "description": "Anyone with an account can ask"
+            },
+            "groups": {
+                "label": "People in my groups",
+                "description": "Only people who share at least one group with you"
+            },
+            "nobody": {
+                "label": "Nobody",
+                "description": "No one can send you a request. You can still send them"
+            }
+        },
+        "comrades": "Comrades",
+        "comradesCount": "{count, plural, one {# comrade} other {# comrades}}",
+        "comradesSeeAll": "See all comrades",
+        "comradesFailed": "Couldn't load comrades right now. Try again later."
+    },
+    "Endorsements": {
+        "title": "Endorsements",
+        "count": "{count, plural, one {Endorsed by # person} other {Endorsed by # people}}",
+        "none": "No endorsements yet.",
+        "hint": "Show this group on your profile. You don't need to be a member.",
+        "youEndorse": "You endorse this group. It's on your profile.",
+        "endorse": "Endorse",
+        "remove": "Remove endorsement",
+        "signIn": "Sign in to endorse",
+        "loadFailed": "Couldn't check your endorsement right now. Try again later.",
+        "done": {
+            "endorsed": "Endorsed. It's on your profile now.",
+            "removed": "Endorsement removed."
+        },
+        "errors": {
+            "notFound": "This group can no longer be endorsed.",
+            "generic": "Something went wrong. Try again."
         }
     },
     "LocationField": {
@@ -857,7 +913,9 @@
             "replyComment": "{actor} replied to a comment on {word} for the team",
             "hideReply": "{actor} hid a reply on {word}",
             "unhideReply": "{actor} showed a hidden reply on {word} again",
-            "deleteReply": "{actor} deleted a reply on {word}"
+            "deleteReply": "{actor} deleted a reply on {word}",
+            "removePhoto": "{actor} removed {target}’s photo",
+            "removeLogo": "{actor} removed the logo of {org}"
         },
         "unknownActor": "A super user",
         "errors": {
@@ -1121,7 +1179,8 @@
             "lifecycle": "Deleted, restored or made unclaimed",
             "words": "Words added, edited or removed",
             "exports": "Downloads of the organization list",
-            "comments": "Comments hidden, deleted or reports dismissed"
+            "comments": "Comments hidden, deleted or reports dismissed",
+            "photos": "Photos and logos removed"
         },
         "gapNames": {
             "phone": "phone",
@@ -1586,5 +1645,340 @@
             "body": "People can change their username, and the old one stops working. Check the spelling, or find them through an organization they’re in.",
             "find": "Find organizations"
         }
+    },
+    "Photo": {
+        "title": "{kind, select, users {Profile photo} other {Logo}}",
+        "hint": "{kind, select, users {Optional. Only people who can see your profile see it, so “Just my name” hides it too.} other {Optional. Shown wherever your organization appears: its page, search results and members’ dashboards.}}",
+        "upload": "{kind, select, users {Upload a photo} other {Upload a logo}}",
+        "change": "{kind, select, users {Change photo} other {Change logo}}",
+        "remove": "{kind, select, users {Remove photo} other {Remove logo}}",
+        "removing": "Removing…",
+        "formats": "JPEG, PNG or WebP. You’ll crop it to a square before it’s saved, at 500 × 500 pixels.",
+        "done": {
+            "uploaded": "{kind, select, users {Photo saved.} other {Logo saved.}}",
+            "removed": "{kind, select, users {Photo removed.} other {Logo removed.}}"
+        },
+        "crop": {
+            "title": "{kind, select, users {Crop your photo} other {Crop the logo}}",
+            "description": "Drag the picture to choose what’s shown, or focus it and use the arrow keys (hold Shift for small steps). Zoom with the slider or the − and + buttons.",
+            "area": "Picture position",
+            "zoom": "Zoom",
+            "zoomValue": "{percent}%",
+            "zoomIn": "Zoom in",
+            "zoomOut": "Zoom out",
+            "save": "Save",
+            "saving": "Saving…",
+            "cancel": "Cancel"
+        },
+        "errors": {
+            "notImage": "That file isn’t a picture. Choose a JPEG, PNG or WebP image.",
+            "tooLarge": "That picture is too large. Choose one under 25 MB.",
+            "decodeFailed": "We couldn’t open that picture. Try a JPEG or PNG.",
+            "missing": "Choose a picture first.",
+            "wrongType": "Only JPEG, PNG or WebP pictures can be saved.",
+            "unreadable": "We couldn’t read that picture. Try another one.",
+            "notSquare": "The picture wasn’t cropped. Try again.",
+            "notAllowed": "You can’t change this picture.",
+            "reasonRequired": "Write a reason.",
+            "generic": "Something went wrong. Try again."
+        },
+        "moderation": {
+            "trigger": "{kind, select, users {Remove photo} other {Remove logo}}",
+            "triggerFor": "{kind, select, users {Remove {name}’s photo} other {Remove the logo of {name}}}",
+            "title": "{kind, select, users {Remove this photo?} other {Remove this logo?}}",
+            "description": "It’s deleted for everyone and can’t be undone. The reason goes in the admin log.",
+            "confirm": "Remove",
+            "reasonHint": "Required. Kept in the admin log, which only super users see.",
+            "done": "{kind, select, users {Photo removed.} other {Logo removed.}}"
+        }
+    },
+    "Comrades": {
+        "add": "Add comrade",
+        "signIn": "Sign in to add as a comrade",
+        "sent": "Request sent",
+        "cancel": "Cancel request",
+        "received": "{name} wants to be your comrade.",
+        "accept": "Accept",
+        "decline": "Decline",
+        "comrades": "Comrades",
+        "remove": "Remove comrade",
+        "removeConfirm": "They aren't told. To be comrades again, one of you sends a new request.",
+        "removeYes": "Remove",
+        "removeNo": "Keep",
+        "loadFailed": "Couldn't check whether you're comrades right now. Try again later.",
+        "done": {
+            "request": "Request sent.",
+            "cancel": "Request cancelled.",
+            "accept": "You're comrades now.",
+            "decline": "Request declined. They aren't told.",
+            "remove": "Comrade removed."
+        },
+        "errors": {
+            "notFound": "This person can't be added right now.",
+            "closed": "{name} isn't taking comrade requests.",
+            "limit": "You have 50 requests waiting for an answer. Cancel some, or wait for answers, before sending more.",
+            "generic": "Something went wrong. Try again."
+        },
+        "requestsTitle": "Comrade requests",
+        "requestsCount": "{count, plural, one {# request waiting} other {# requests waiting}}",
+        "requestsFailed": "Couldn't load comrade requests right now. Try again later.",
+        "requestedAt": "Sent {when}",
+        "listTitle": "{name}'s comrades",
+        "listMetaTitle": "Comrades of {name}",
+        "listEmpty": "No comrades to show.",
+        "listPrivate": "{name}'s comrades are private.",
+        "backToProfile": "Back to {name}'s profile",
+        "removeTitle": "Remove {name} as a comrade?"
+    },
+    "Notifications": {
+        "metaTitle": "Notifications",
+        "title": "Notifications",
+        "bell": "{count, plural, =0 {Notifications} one {Notifications, # new} other {Notifications, # new}}",
+        "empty": "Nothing here yet. Comrade requests and news from your groups will show up here.",
+        "loadFailed": "Couldn't load your notifications right now. Try again later.",
+        "new": "New",
+        "kinds": {
+            "comradeRequest": "<person>{name}</person> wants to be your comrade.",
+            "comradeAccepted": "<person>{name}</person> accepted your comrade request."
+        },
+        "someone": "Someone",
+        "olderHidden": "Only your 50 newest notifications are shown."
+    },
+    "Graphics": {
+        "metaTitle": "Free Flyer Maker for Protests and Mutual Aid",
+        "metaDescription": "Make a free flyer or social post for a free store, clothing swap, protest, ICE watch or community event. No account needed. Nothing leaves your device.",
+        "title": "Make some propaganda",
+        "intro": "Pick a template, fill in your event and save a graphic for social media or to print. It's free, and you don't need an account.",
+        "privacy": "Everything happens on your device. Nothing you type or add is sent to us.",
+        "templates": {
+            "free-store": {
+                "label": "Free store",
+                "description": "Free clothes, books and things for the home"
+            },
+            "clothing-swap": {
+                "label": "Clothing swap",
+                "description": "Bring clothes, take clothes"
+            },
+            "protest": {
+                "label": "Protest or rally",
+                "description": "Get people to show up"
+            },
+            "ice-watch": {
+                "label": "ICE watch",
+                "description": "Rapid response and know-your-rights trainings"
+            },
+            "garden": {
+                "label": "Garden day",
+                "description": "Grow food together"
+            },
+            "event": {
+                "label": "Any event",
+                "description": "Meetings, potlucks, skill shares and more"
+            }
+        },
+        "detailsHint": "Fill in what you need and leave the rest empty. Text shrinks to fit by itself.",
+        "fields": {
+            "title": "Headline",
+            "tagline": "Short line above the headline",
+            "date": "Date",
+            "startTime": "Starts",
+            "endTime": "Ends",
+            "place": "Where",
+            "placeHint": "An address or a place people know. Don't put anyone's home address on a public graphic.",
+            "details": "More details",
+            "host": "Hosted by",
+            "hostHint": "Your organization's or group's name.",
+            "link": "Link for a QR code",
+            "linkHint": "People scan the code to open it, and it's printed under the code too. Leave it empty for no code.",
+            "linkError": "That doesn't look like a web address. Try something like example.org/event."
+        },
+        "overflowFields": {
+            "tagline": "short line",
+            "title": "headline",
+            "when": "date and time",
+            "place": "where",
+            "details": "more details",
+            "host": "hosted by",
+            "link": "link"
+        },
+        "photo": {
+            "legend": "Photo",
+            "pick": "Add a photo",
+            "change": "Change photo",
+            "remove": "Remove photo",
+            "hint": "Shown with the layouts that have a photo. It stays on your device.",
+            "notShown": "This layout doesn't show photos.",
+            "error": "We couldn't open that picture. Try a JPEG or PNG.",
+            "focus": "Which part of the photo to keep",
+            "focusOptions": {
+                "top": "Top",
+                "center": "Middle",
+                "bottom": "Bottom"
+            },
+            "added": "Photo added.",
+            "removed": "Photo removed.",
+            "useLayout": "Use a layout with a photo"
+        },
+        "logo": {
+            "legend": "Logo",
+            "pick": "Add a logo",
+            "change": "Change logo",
+            "remove": "Remove logo",
+            "hint": "Shown next to “Hosted by”.",
+            "added": "Logo added.",
+            "removed": "Logo removed."
+        },
+        "fill": {
+            "label": "Fill in from your organization",
+            "button": "Fill in",
+            "hint": "Adds its name, logo, address and a QR code to its page. You can change them after.",
+            "done": "Filled in from {name}.",
+            "error": "We couldn't load that organization. Try again, or fill it in yourself.",
+            "signIn": "Sign in",
+            "signInHint": "to fill this in from an organization you belong to."
+        },
+        "format": {
+            "legend": "Size",
+            "options": {
+                "square": {
+                    "label": "Square post",
+                    "description": "1080 × 1080, for Instagram and Facebook posts"
+                },
+                "portrait": {
+                    "label": "Tall post",
+                    "description": "1080 × 1350, fills more of the feed"
+                },
+                "story": {
+                    "label": "Story",
+                    "description": "1080 × 1920, for stories and status updates"
+                },
+                "letter": {
+                    "label": "Print: Letter",
+                    "description": "8.5 × 11 in, used in the US and Canada"
+                },
+                "a4": {
+                    "label": "Print: A4",
+                    "description": "210 × 297 mm, used in most other countries"
+                }
+            }
+        },
+        "layout": {
+            "legend": "Layout",
+            "options": {
+                "bold": "Big words",
+                "stripe": "Stripe",
+                "centered": "Centered",
+                "frame": "Framed",
+                "reverse": "Reverse",
+                "block": "Picture on top",
+                "photo-below": "Picture below"
+            },
+            "groups": {
+                "suggested": "Suggested for {template}",
+                "type": "Words only",
+                "photo": "With a photo"
+            }
+        },
+        "palette": {
+            "legend": "Colors",
+            "hint": "Every set is easy to read, including for people with low vision.",
+            "options": {
+                "paper": "Paper and red",
+                "night": "Black and yellow",
+                "garden": "Green and gold",
+                "sky": "Sky blue",
+                "rose": "Rose",
+                "sun": "Sunshine",
+                "mint": "Mint",
+                "clay": "Clay",
+                "grape": "Grape and orange",
+                "ocean": "Ocean",
+                "forest": "Forest and lime",
+                "punk": "Hot pink"
+            },
+            "groups": {
+                "suggested": "Suggested for {template}",
+                "more": "More colors"
+            }
+        },
+        "language": {
+            "label": "Language on the graphic",
+            "hint": "Changes the words the template filled in for you, and how the date is written."
+        },
+        "previewHeading": "Preview",
+        "previewLabel": "Preview of your graphic",
+        "loading": "Getting the preview ready…",
+        "overflow": "Some text didn't fit and was cut short: {fields}. Shorten it, or pick a bigger size.",
+        "save": "Save image",
+        "share": "Share",
+        "saved": "Saved {file}.",
+        "shared": "Shared.",
+        "saveError": "We couldn't save the image. Try again.",
+        "altHeading": "Alt text",
+        "altHint": "Paste this in as the image description when you post, so people using screen readers know what it says.",
+        "copyAlt": "Copy alt text",
+        "copied": "Alt text copied.",
+        "copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+        "copy": {
+            "hostedBy": "Hosted by {name}",
+            "qr": "QR code to {link}",
+            "alt": "{template} graphic",
+            "templates": {
+                "free-store": {
+                    "name": "Free store",
+                    "title": "Free Store",
+                    "tagline": "Take what you need. Leave what you can.",
+                    "details": "Clothes, books, kitchen things and more. Everything is free."
+                },
+                "clothing-swap": {
+                    "name": "Clothing swap",
+                    "title": "Clothing Swap",
+                    "tagline": "Bring what you don't wear. Take what you love.",
+                    "details": "All sizes and styles welcome. What's left over is donated."
+                },
+                "protest": {
+                    "name": "Protest",
+                    "title": "Show Up",
+                    "tagline": "Stand with our neighbors",
+                    "details": "Bring water, a sign and a friend. Wear comfortable shoes."
+                },
+                "ice-watch": {
+                    "name": "ICE watch",
+                    "title": "ICE Watch",
+                    "tagline": "Know your rights. Protect your neighbors.",
+                    "details": "Learn how to observe, record and report safely. Free training, and everyone is welcome."
+                },
+                "garden": {
+                    "name": "Garden day",
+                    "title": "Garden Day",
+                    "tagline": "Grow food together",
+                    "details": "No experience needed. Seeds and tools provided. Bring gloves if you have them."
+                },
+                "event": {
+                    "name": "Event",
+                    "title": "Community Event",
+                    "tagline": "Everyone is welcome",
+                    "details": "Food, music and good company."
+                }
+            }
+        },
+        "steps": {
+            "label": "Steps",
+            "template": "What's it for",
+            "words": "Words",
+            "pictures": "Photo and logo",
+            "look": "Look",
+            "back": "Back",
+            "next": "Next: {step}",
+            "current": "Step {number} of {total}: {step}"
+        },
+        "more": "More: details, host and QR code",
+        "picturesHint": "Optional. Pictures stay on your device.",
+        "lookHint": "Pick a size, layout and colors. Suggestions for your template come first.",
+        "doneHint": "Happy with it? Save it, then paste the alt text with your post.",
+        "altSummary": "Alt text for your post",
+        "shareSubtitle": "Free flyers and social posts for your next event",
+        "shareImageAlt": "Three sample flyers made with Communalists: a free store, a rally and an ICE watch",
+        "metaKeywords": "free flyer maker, flyer template, protest flyer, mutual aid flyer, free store flyer, social media post maker"
     }
 }

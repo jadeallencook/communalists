@@ -12,6 +12,8 @@ import {
 } from '@/components/pages/organization-page';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { getSessionUser } from '@/lib/auth/session';
+import { canBeEndorsed, endorseState } from '@/lib/endorsements';
+import { getEndorsedOrgIds } from '@/lib/endorsements/store';
 import {
     getDirectoryLocal,
     getMembershipFresh,
@@ -37,9 +39,12 @@ import { getPlace } from '@/lib/places';
 import { isSupportedCountry } from '@/lib/places/types';
 import { makeUnclaimedProblem } from '@/lib/organizations/lifecycle';
 import { phoneForDisplay } from '@/lib/phone';
+import { getComradeUids } from '@/lib/comrades/store';
+import { profileViewer, visiblePhoto } from '@/lib/profiles';
 import { redirect } from '@/i18n/navigation';
 import { organizationPath } from '@/lib/paths';
 import { keywordList, snippet } from '@/lib/seo';
+import { shareCardPath, shareCardVersion } from '@/lib/share-cards';
 import { getSiteUrl } from '@/lib/site';
 import { socialUrl } from '@/lib/socials';
 
@@ -50,6 +55,8 @@ import type { Locale } from '@/i18n/routing';
 import { DiscussionContainer } from '../../_discussion/discussion-container';
 import { pageMetadata } from '../../page-metadata';
 import { TrackEvent } from '../../track-event';
+import { RemovePhotoContainer } from '../../_photos/remove-photo-container';
+import { EndorsePanelContainer } from './endorse-panel-container';
 import { JoinPanelContainer } from './join-panel-container';
 
 type Props = PageProps<'/[locale]/organization/[handle]'>;
@@ -92,6 +99,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             // The city's name alone: a label's comma would split a keyword.
             t('metaKeywords', { city: org.location.label.split(',')[0] })
         ),
+        // Its logo or initials, name and city (decision #72).
+        image: {
+            url: shareCardPath(
+                'organization',
+                org.handle,
+                shareCardVersion(org.name, org.location.label, org.photo?.id)
+            ),
+            alt: t('cardAlt', names),
+        },
     });
     // Unlisted groups don't want to be found, and archived ones are gone:
     // keep both out of search engines.
@@ -152,6 +168,7 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
         reach: org.reach,
         languages: org.languages,
         memberCount: org.memberCount,
+        photo: org.photo?.large,
         streetAddress: org.streetAddress,
         website: org.website,
         contactEmail: org.contactEmail,
@@ -164,6 +181,32 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
         getSessionUser(),
         nearbySection(org),
     ]);
+
+    // Endorsing (decision #73): anyone, member or not, on listed groups.
+    let endorsed = false;
+    let endorseLoadFailed = false;
+    if (user) {
+        try {
+            endorsed = (await getEndorsedOrgIds(user.uid)).includes(org.id);
+        } catch (error) {
+            console.error(
+                '[endorsements] viewer read failed',
+                (error as Error).message
+            );
+            endorseLoadFailed = true;
+        }
+    }
+    const endorsable = canBeEndorsed(org);
+    const state = endorseState({ signedIn: !!user, endorsed, endorsable });
+    const endorse = state ? (
+        <EndorsePanelContainer
+            state={state}
+            count={org.endorsementCount}
+            orgId={org.id}
+            handle={org.handle}
+            loadFailed={endorseLoadFailed}
+        />
+    ) : null;
 
     const locale = await getLocale();
     const view = (
@@ -207,6 +250,7 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
                 <OrganizationPage
                     role={null}
                     join={null}
+                    endorse={endorse}
                     members={{
                         people: [],
                         total: 0,
@@ -223,9 +267,13 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
     }
 
     // Members-only content is an access decision: always a fresh read.
-    const [membership, people] = await Promise.all([
+    const [membership, people, comrades] = await Promise.all([
         user ? getMembershipFresh(org.id, user.uid) : null,
         getOrgPeople(org.id),
+        // Only for photos: if it fails, comrades just see initials.
+        user
+            ? getComradeUids(user.uid).catch(() => new Set<string>())
+            : new Set<string>(),
     ]);
     const role = membership?.status === 'active' ? membership.role : null;
 
@@ -244,6 +292,7 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
             {view}
             <OrganizationPage
                 role={role}
+                endorse={endorse}
                 join={
                     <JoinPanelContainer
                         state={joinState(!!user, org.joinPolicy, membership)}
@@ -254,11 +303,30 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
                 }
                 members={{
                     people: named.map(
-                        ({ uid, displayName, username, role }) => ({
+                        ({
                             uid,
                             displayName,
                             username,
                             role,
+                            photo,
+                            visibility,
+                        }) => ({
+                            uid,
+                            displayName,
+                            username,
+                            role,
+                            // Each person's photo follows their own profile
+                            // visibility; old copies without one show none.
+                            photo: visiblePhoto(
+                                photo,
+                                visibility ?? 'name',
+                                profileViewer({
+                                    isSelf: uid === user?.uid,
+                                    signedIn: !!user,
+                                    sharesGroup: !!role,
+                                    isComrade: comrades.has(uid),
+                                })
+                            ),
                         })
                     ),
                     total: active.length,
@@ -267,6 +335,16 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
                 }}
                 nearby={nearby}
                 discussion={discussion(isStaff(role))}
+                moderation={
+                    isPlatformAdmin(user?.uid) ? (
+                        <RemovePhotoContainer
+                            kind="organizations"
+                            id={org.id}
+                            name={org.name}
+                            hasPhoto={!!org.photo}
+                        />
+                    ) : undefined
+                }
                 makeUnclaimed={
                     // Shown only when it would work; the action checks again.
                     makeUnclaimedProblem({
@@ -329,6 +407,7 @@ async function nearbySection(org: {
             organizations={nearby.map(({ org: other, distanceMiles }) => ({
                 name: other.name,
                 handle: other.handle,
+                photo: other.photo,
                 focusAreas: other.focusAreas,
                 unclaimed: other.unclaimed,
                 detail:

@@ -9,8 +9,14 @@
 //   /organization/{handle}/{page}           its pages and, later, its tools
 //                                           (/organization/{handle}/events/{slug})
 //   /comrade/{username}                     one person
+//   /comrade/{username}/comrades            their comrades
+//   /notifications                          the signed-in person's inbox
+//   /graphics                               making a flyer or social post
 //
 // Old addresses (/org/…, /find/us/…) redirect here (next.config.ts).
+
+/** Making graphics ("Make some propaganda", decision #75). */
+export const GRAPHICS_PATH = '/graphics';
 
 /** What /find can search. Each has its own route under /find/{kind}. */
 export const FIND_KINDS = ['organizations'] as const;
@@ -21,6 +27,16 @@ export const findPath = (kind: FindKind) => `/find/${kind}`;
 
 /** Creating an organization. */
 export const NEW_ORGANIZATION_PATH = '/organization/new';
+
+/** A person's profile. */
+export const profilePath = (username: string) => `/comrade/${username}`;
+
+/** A person's comrades, in full (decision #74). */
+export const comradesPath = (username: string) =>
+    `/comrade/${username}/comrades`;
+
+/** The signed-in person's notifications. */
+export const NOTIFICATIONS_PATH = '/notifications';
 
 /** An organization's pages that live under its address. */
 export type OrganizationPage = 'edit' | 'members' | 'claim';

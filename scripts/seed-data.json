@@ -28,7 +28,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#f4a261", "#e76f51"]
         },
         {
             "uid": "seed-luis",
@@ -51,7 +52,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#8ecae6", "#219ebc"]
         },
         {
             "uid": "seed-sam",
@@ -90,7 +92,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#cdb4db", "#9d4edd"]
         },
         {
             "uid": "seed-wei",
@@ -111,7 +114,8 @@
                         "hidden": []
                     }
                 }
-            }
+            },
+            "photo": ["#b5e48c", "#52b69a"]
         },
         {
             "uid": "seed-aisha",
@@ -221,7 +225,9 @@
                 ["seed-aisha", "member"]
             ],
             "requests": ["seed-marcus", "seed-priya"],
-            "banned": []
+            "banned": [],
+            "photo": ["#264653", "#e9c46a"],
+            "endorsedBy": ["seed-aisha", "seed-priya"]
         },
         {
             "id": "seed-oakland-auto",
@@ -252,7 +258,9 @@
                     "seed-thanh",
                     "Kept posting ads for a paid repair shop after two warnings."
                 ]
-            ]
+            ],
+            "photo": ["#3d405b", "#f2cc8f"],
+            "endorsedBy": ["seed-maya", "seed-aisha"]
         },
         {
             "id": "seed-alum-rock",
@@ -328,7 +336,8 @@
                 ["seed-luis", "member"]
             ],
             "requests": [],
-            "banned": []
+            "banned": [],
+            "endorsedBy": ["seed-maya", "seed-luis", "seed-thanh"]
         },
         {
             "id": "seed-childcare",
@@ -377,7 +386,8 @@
                 ["seed-linh", "member"]
             ],
             "requests": [],
-            "banned": []
+            "banned": [],
+            "endorsedBy": ["seed-maya"]
         },
         {
             "id": "seed-pantry",
@@ -573,6 +583,50 @@
                 "byTeam": true,
                 "text": "Thanks for asking. We've contacted the organizers and will update this page when we hear back."
             }
+        }
+    ],
+    "comradeships": [
+        {
+            "from": "seed-maya",
+            "to": "seed-luis",
+            "status": "accepted",
+            "daysAgo": 20
+        },
+        {
+            "from": "seed-wei",
+            "to": "seed-maya",
+            "status": "accepted",
+            "daysAgo": 12
+        },
+        {
+            "from": "seed-luis",
+            "to": "seed-thanh",
+            "status": "accepted",
+            "daysAgo": 8
+        },
+        {
+            "from": "seed-aisha",
+            "to": "seed-maya",
+            "status": "accepted",
+            "daysAgo": 3
+        },
+        {
+            "from": "seed-thanh",
+            "to": "seed-maya",
+            "status": "pending",
+            "daysAgo": 1
+        },
+        {
+            "from": "seed-priya",
+            "to": "seed-maya",
+            "status": "pending",
+            "daysAgo": 0
+        },
+        {
+            "from": "seed-maya",
+            "to": "seed-rosa",
+            "status": "pending",
+            "daysAgo": 2
         }
     ]
 }

@@ -82,7 +82,7 @@ export const FEATURED_FOCUS_AREAS = 8;
 /**
  * The homepage search offers every focus area as pills, in FOCUS_AREAS_BY_USE
  * order: the first HOME_FOCUS_AREAS_SHOWN, then "+ N more" for the rest,
- * like /find. Decision #71.
+ * like /find. Decision #77.
  */
 export const HOME_FOCUS_AREAS_SHOWN = FEATURED_FOCUS_AREAS;
 

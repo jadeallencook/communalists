@@ -22,15 +22,24 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { FieldValue, getFirestore, Timestamp } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 import { geohashForLocation } from 'geofire-common';
+import sharp from 'sharp';
 
 // Plain TypeScript with no imports: Node strips the types.
 import { parseCsv } from '../src/lib/csv.ts';
 import { missingDetails } from '../src/lib/organizations/details.ts';
+import {
+    downloadUrl,
+    PHOTO_SIZES,
+    photoPath,
+} from '../src/lib/photos/index.ts';
 
 const PROJECT = 'demo-communalists';
 process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
 process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
+process.env.FIREBASE_STORAGE_EMULATOR_HOST = '127.0.0.1:9199';
+const BUCKET = `${PROJECT}.firebasestorage.app`;
 // Off the cloud there's no metadata server; don't wait seconds looking for one.
 process.env.METADATA_SERVER_DETECTION = 'none';
 
@@ -50,6 +59,7 @@ const {
     users,
     organizations,
     comments = [],
+    comradeships = [],
 } = readJson('./seed-data.json');
 
 // --- Dictionary words: every CSV in research/definitions/, in the import's
@@ -138,10 +148,71 @@ setTimeout(
     30_000
 ).unref();
 
-const app = initializeApp({ projectId: PROJECT });
+const app = initializeApp({ projectId: PROJECT, storageBucket: BUCKET });
 const auth = getAuth(app);
 const db = getFirestore(app);
 const now = FieldValue.serverTimestamp();
+
+// --- Photos: abstract pictures (two colours, never real people) saved like
+// the app saves uploads (src/lib/photos/store.ts), in the Storage emulator.
+// If Storage isn't running (emulators started before it was added), the
+// seed goes on without photos.
+let photosSkipped = false;
+// Asked once, quickly: the Storage client retries for a long time otherwise.
+const storageUp = fetch(
+    `http://${process.env.FIREBASE_STORAGE_EMULATOR_HOST}/`,
+    {
+        signal: AbortSignal.timeout(2000),
+    }
+).then(
+    () => true,
+    () => false
+);
+async function seedPhoto(kind, ownerId, [from, to]) {
+    if (!photosSkipped && !(await storageUp)) {
+        photosSkipped = true;
+        say(
+            "Skipped photos: the Storage emulator isn't running. Restart `pnpm dev` to start it, then run `pnpm seed`."
+        );
+    }
+    if (photosSkipped) return undefined;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="500" height="500" fill="url(#g)"/><circle cx="250" cy="210" r="90" fill="#ffffff" fill-opacity="0.55"/><ellipse cx="250" cy="480" rx="170" ry="140" fill="#ffffff" fill-opacity="0.35"/></svg>`;
+    const id = 'seed';
+    const token = `seed-${ownerId}`;
+    try {
+        const links = {};
+        for (const [size, side] of Object.entries(PHOTO_SIZES)) {
+            const path = photoPath(kind, ownerId, id, size);
+            const file = await sharp(Buffer.from(svg))
+                .resize(side, side)
+                .webp({ quality: 80 })
+                .toBuffer();
+            await getStorage(app)
+                .bucket()
+                .file(path)
+                .save(file, {
+                    resumable: false,
+                    contentType: 'image/webp',
+                    metadata: {
+                        metadata: { firebaseStorageDownloadTokens: token },
+                    },
+                });
+            links[size] = downloadUrl(
+                `http://${process.env.FIREBASE_STORAGE_EMULATOR_HOST}`,
+                BUCKET,
+                path,
+                token
+            );
+        }
+        return { id, ...links };
+    } catch (error) {
+        photosSkipped = true;
+        say(
+            `Skipped photos: the Storage emulator didn't answer (${error.message}). Restart \`pnpm dev\` to start it, then run \`pnpm seed\`.`
+        );
+        return undefined;
+    }
+}
 
 if (ifMissing) {
     const checks = await Promise.all([
@@ -197,7 +268,8 @@ async function hasSeedPassword(email) {
 }
 
 // --- Accounts. Existing ones are updated in place, so their sessions survive.
-for (const { uid, email, profile } of users) {
+const photoOf = {};
+for (const { uid, email, profile, photo } of users) {
     // Someone may have signed up with this email by hand.
     const byEmail = await auth.getUserByEmail(email).catch(() => null);
     if (byEmail && byEmail.uid !== uid) await auth.deleteUser(byEmail.uid);
@@ -223,11 +295,13 @@ for (const { uid, email, profile } of users) {
     );
     if (profile) {
         const { placeId, publicProfile, ...rest } = profile;
+        photoOf[uid] = photo ? await seedPhoto('users', uid, photo) : undefined;
         await ref.set({
             ...rest,
             location: area(placeId),
             // What they share on their profile (src/lib/profiles.ts).
             ...(publicProfile ? { profile: publicProfile } : {}),
+            ...(photoOf[uid] ? { photo: photoOf[uid] } : {}),
             createdAt: now,
             updatedAt: now,
         });
@@ -248,11 +322,13 @@ for (const { uid, email, profile } of users) {
 const userIds = new Set(users.map((u) => u.uid));
 const orgIds = new Set(organizations.map((o) => o.id));
 const deleteWhere = async (field, value) => {
-    const found = await db
-        .collection('memberships')
-        .where(field, '==', value)
-        .get();
-    await Promise.all(found.docs.map((doc) => doc.ref.delete()));
+    for (const collection of ['memberships', 'endorsements']) {
+        const found = await db
+            .collection(collection)
+            .where(field, '==', value)
+            .get();
+        await Promise.all(found.docs.map((doc) => doc.ref.delete()));
+    }
 };
 let removed = 0;
 for (let page = await auth.listUsers(1000); ;) {
@@ -293,15 +369,20 @@ const nameOf = Object.fromEntries(
 const usernameOf = Object.fromEntries(
     users.map((u) => [u.uid, u.profile?.username])
 );
+const visibilityOf = Object.fromEntries(
+    users.map((u) => [u.uid, u.profile?.publicProfile?.visibility ?? 'groups'])
+);
 for (const {
     members,
     requests = [],
     banned = [],
     claims = [],
+    endorsedBy = [],
     unclaimed = false,
     createdBy,
     placeId,
     reach,
+    photo: logoColors,
     ...org
 } of organizations) {
     const handleRef = db.collection('handles').doc(org.handle);
@@ -316,14 +397,17 @@ for (const {
 
     // Start from a clean member list and moderation log for seeded organizations.
     const orgRef = db.collection('organizations').doc(org.id);
-    const [old, oldLog, oldHandles, oldClaims] = await Promise.all([
-        db.collection('memberships').where('orgId', '==', org.id).get(),
-        orgRef.collection('moderationLog').get(),
-        // Handles it moved to (or holds) since: renaming in the app adds these.
-        db.collection('handles').where('orgId', '==', org.id).get(),
-        db.collection('claimRequests').where('orgId', '==', org.id).get(),
-    ]);
+    const [old, oldLog, oldHandles, oldClaims, oldEndorsements] =
+        await Promise.all([
+            db.collection('memberships').where('orgId', '==', org.id).get(),
+            orgRef.collection('moderationLog').get(),
+            // Handles it moved to (or holds) since: renaming in the app adds these.
+            db.collection('handles').where('orgId', '==', org.id).get(),
+            db.collection('claimRequests').where('orgId', '==', org.id).get(),
+            db.collection('endorsements').where('orgId', '==', org.id).get(),
+        ]);
     const batch = db.batch();
+    oldEndorsements.docs.forEach((doc) => batch.delete(doc.ref));
     old.docs.forEach((doc) => batch.delete(doc.ref));
     oldLog.docs.forEach((doc) => batch.delete(doc.ref));
     oldHandles.docs
@@ -333,13 +417,18 @@ for (const {
 
     // Unclaimed organizations (added by a super user) have no members.
     const owner = members.find(([, role]) => role === 'owner')?.[0];
+    const logo = logoColors
+        ? await seedPhoto('organizations', org.id, logoColors)
+        : undefined;
     batch.set(orgRef, {
+        ...(logo ? { photo: logo } : {}),
         ...org,
         location: area(placeId),
         reach: reachFor(reach),
         status: 'active',
         ...(unclaimed ? { claimStatus: 'unclaimed' } : {}),
         memberCount: members.length,
+        endorsementCount: endorsedBy.length,
         missingDetails: missingDetails(org),
         createdBy: createdBy ?? owner,
         createdAt: now,
@@ -350,22 +439,34 @@ for (const {
         name: org.name,
         handle: org.handle,
         focusAreas: org.focusAreas,
+        ...(logo ? { photo: logo.small } : {}),
     };
     const membership = (uid, fields) =>
         batch.set(db.collection('memberships').doc(`${org.id}_${uid}`), {
             orgId: org.id,
             uid,
             org: copy,
+            // Like memberCopyOf (src/lib/organizations/index.ts).
             member: JSON.parse(
                 JSON.stringify({
                     displayName: nameOf[uid],
                     username: usernameOf[uid],
+                    photo: photoOf[uid]?.small,
+                    visibility: visibilityOf[uid],
                 })
             ),
             ...fields,
         });
     for (const [uid, role] of members) {
         membership(uid, { role, status: 'active', joinedAt: now });
+    }
+    // People showing it off on their profile (src/lib/endorsements).
+    for (const uid of endorsedBy) {
+        batch.set(db.collection('endorsements').doc(`${org.id}_${uid}`), {
+            orgId: org.id,
+            uid,
+            createdAt: now,
+        });
     }
     for (const uid of requests) {
         membership(uid, {
@@ -508,8 +609,59 @@ for (const { uid } of users)
     commentBatch.delete(db.collection('commentLimits').doc(uid));
 await commentBatch.commit();
 
+// --- Comrades (src/lib/comrades/store.ts) and their notifications
+// (src/lib/notifications/store.ts): every pair and notification of a seeded
+// person is reset. Pending requests notify whoever was asked; accepted ones
+// notify whoever asked (already read, except the newest).
+const seededUids = users.map((u) => u.uid);
+const comradeBatch = db.batch();
+for (const uid of seededUids) {
+    const [pairs, inbox] = await Promise.all([
+        db
+            .collection('comradeships')
+            .where('uids', 'array-contains', uid)
+            .get(),
+        db.collection('notifications').where('uid', '==', uid).get(),
+    ]);
+    for (const doc of [...pairs.docs, ...inbox.docs])
+        comradeBatch.delete(doc.ref);
+}
+await comradeBatch.commit();
+const DAY = 24 * 60 * 60 * 1000;
+const pairBatch = db.batch();
+const newest = Math.min(
+    ...comradeships.filter((c) => c.status === 'accepted').map((c) => c.daysAgo)
+);
+for (const { from, to, status, daysAgo } of comradeships) {
+    const [low, high] = [from, to].sort();
+    const id = `${low}_${high}`;
+    const at = Date.now() - daysAgo * DAY;
+    pairBatch.set(db.collection('comradeships').doc(id), {
+        uids: [low, high],
+        from,
+        to,
+        status,
+        createdAt: at - (status === 'accepted' ? DAY : 0),
+        ...(status === 'accepted' ? { respondedAt: at } : {}),
+    });
+    const kind = status === 'pending' ? 'comradeRequest' : 'comradeAccepted';
+    const owner = status === 'pending' ? to : from;
+    pairBatch.set(
+        db.collection('notifications').doc(`${kind}~${id}~${owner}`),
+        {
+            uid: owner,
+            kind,
+            ref: id,
+            actor: status === 'pending' ? from : to,
+            read: status === 'accepted' && daysAgo !== newest,
+            createdAt: Timestamp.fromMillis(at),
+        }
+    );
+}
+await pairBatch.commit();
+
 say(
-    `Seeded ${users.length} accounts, ${organizations.length - skipped} organizations, ${definitions.length} dictionary words and ${seededComments.length} comments. Password for all: ${password}. Main accounts:`
+    `Seeded ${users.length} accounts, ${organizations.length - skipped} organizations, ${definitions.length} dictionary words, ${seededComments.length} comments and ${comradeships.length} comradeships. Password for all: ${password}. Main accounts:`
 );
 for (const { email, profile, platformAdmin } of users.filter(
     (u) => u.featured

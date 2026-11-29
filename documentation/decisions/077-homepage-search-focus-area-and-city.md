@@ -1,7 +1,7 @@
-# 071 · Homepage search: a city, focus-area pills and "Find organizations"
+# 077 · Homepage search: a city, focus-area pills and "Find organizations"
 
 **Date:** 2026-11-26
-**Status:** Accepted (numbered 053 on its branch; renumbered when merging, since main had taken 053 for the dictionary)
+**Status:** Accepted (numbered 053, then 071, on its branch; renumbered when merging main, which had taken 053 for the dictionary and 071 for profile photos)
 **Context:** The homepage banner had **Browse organizations** (to `/find/organizations` on the visitor's starting city, [052](052-find-always-has-a-city-profile-or-default.md)) and a second button: Create account, or **Go to your dashboard** when signed in. The user wanted visitors to be able to narrow the search before they land on `/find/organizations`, and the dashboard button gone, since the header already links there.
 **Decision:**
 
