@@ -1893,7 +1893,27 @@
             },
             "groups": {
                 "suggested": "Gợi ý cho {template}",
-                "more": "Thêm màu"
+                "more": "Thêm màu",
+                "custom": "Màu của bạn"
+            },
+            "custom": {
+                "option": "Màu tự chọn",
+                "legend": "Màu của bạn",
+                "hint": "Chúng tôi kiểm tra để mọi chữ đều dễ đọc. Màu chữ trên màu nhấn được chọn sẵn cho bạn.",
+                "roles": {
+                    "background": "Nền",
+                    "text": "Chữ",
+                    "accent": "Màu nhấn (tiêu đề và dải màu)"
+                },
+                "problems": {
+                    "text": "Màu chữ khó đọc trên nền này.",
+                    "accent": "Màu nhấn khó đọc trên nền này."
+                },
+                "fix": {
+                    "text": "Sửa màu chữ",
+                    "accent": "Sửa màu nhấn"
+                },
+                "blocked": "Một số màu khó đọc. Hãy sửa ở bước Kiểu dáng để lưu."
             }
         },
         "language": {
@@ -1974,6 +1994,16 @@
         "altSummary": "Văn bản thay thế cho bài đăng",
         "shareSubtitle": "Tờ rơi và bài đăng miễn phí cho sự kiện sắp tới",
         "shareImageAlt": "Ba tờ rơi mẫu làm bằng Communalists: cửa hàng miễn phí, tuần hành và theo dõi ICE",
-        "metaKeywords": "tạo tờ rơi miễn phí, mẫu tờ rơi, tờ rơi biểu tình, tờ rơi tương trợ, cửa hàng miễn phí"
+        "metaKeywords": "tạo tờ rơi miễn phí, mẫu tờ rơi, tờ rơi biểu tình, tờ rơi tương trợ, cửa hàng miễn phí",
+        "showMore": {
+            "sizes": "Xem thêm kích thước ({count})",
+            "layouts": "Xem thêm bố cục ({count})",
+            "colors": "Xem thêm màu ({count})"
+        },
+        "showLess": {
+            "sizes": "Ẩn bớt kích thước",
+            "layouts": "Ẩn bớt bố cục",
+            "colors": "Ẩn bớt màu"
+        }
     }
 }

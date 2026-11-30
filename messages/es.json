@@ -1893,7 +1893,27 @@
             },
             "groups": {
                 "suggested": "Sugeridos para {template}",
-                "more": "Más colores"
+                "more": "Más colores",
+                "custom": "Tus colores"
+            },
+            "custom": {
+                "option": "Tus propios colores",
+                "legend": "Tus colores",
+                "hint": "Revisamos que todo el texto se lea bien. El color del texto sobre el color de acento se elige por ti.",
+                "roles": {
+                    "background": "Fondo",
+                    "text": "Texto",
+                    "accent": "Acento (títulos y franjas)"
+                },
+                "problems": {
+                    "text": "El color del texto se lee mal sobre este fondo.",
+                    "accent": "El color de acento se lee mal sobre este fondo."
+                },
+                "fix": {
+                    "text": "Arreglar color del texto",
+                    "accent": "Arreglar color de acento"
+                },
+                "blocked": "Algunos colores se leen mal. Arréglalos en Estilo para guardar."
             }
         },
         "language": {
@@ -1974,6 +1994,16 @@
         "altSummary": "Texto alternativo para tu publicación",
         "shareSubtitle": "Volantes y publicaciones gratis para tu próximo evento",
         "shareImageAlt": "Tres volantes de ejemplo hechos con Communalists: una tienda gratis, una marcha y una vigilancia de ICE",
-        "metaKeywords": "crear volantes gratis, plantilla de volante, volante de protesta, volante de ayuda mutua, tienda gratis"
+        "metaKeywords": "crear volantes gratis, plantilla de volante, volante de protesta, volante de ayuda mutua, tienda gratis",
+        "showMore": {
+            "sizes": "Ver más tamaños ({count})",
+            "layouts": "Ver más diseños ({count})",
+            "colors": "Ver más colores ({count})"
+        },
+        "showLess": {
+            "sizes": "Ver menos tamaños",
+            "layouts": "Ver menos diseños",
+            "colors": "Ver menos colores"
+        }
     }
 }
