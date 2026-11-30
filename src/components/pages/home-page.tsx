@@ -38,9 +38,6 @@ export function HomePage({
     // Words marked in the copy (first use on the page only). Each language
     // tags its own words in messages/*.json.
     const words = {
-        network: (text: ReactNode) => (
-            <Definition slug="mutual-aid-network">{text}</Definition>
-        ),
         mutualAid: (text: ReactNode) => (
             <Definition slug="mutual-aid">{text}</Definition>
         ),

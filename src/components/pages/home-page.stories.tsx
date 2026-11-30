@@ -34,7 +34,7 @@ const meta = {
     component: HomePage,
     args: { heroSearch: search(null) },
     parameters: { layout: 'fullscreen' },
-    // Marked words (mutual aid networks, organization…) get their tooltips.
+    // Marked words (organization, mutual aid…) get their tooltips.
     decorators: [
         (Story) => (
             <WithDefinitions>
