@@ -81,6 +81,7 @@ async function EditServerContainer({ params }: Pick<Props, 'params'>) {
         <EditOrganizationPage
             name={org.name}
             handle={org.handle}
+            backTo={membership?.status === 'active' ? 'dashboard' : 'page'}
             logo={
                 <PhotoEditorContainer
                     name={org.name}

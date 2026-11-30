@@ -37,7 +37,6 @@ import {
 import { handleProblem } from '@/lib/organizations/handle';
 import { getPlace } from '@/lib/places';
 import { isSupportedCountry } from '@/lib/places/types';
-import { makeUnclaimedProblem } from '@/lib/organizations/lifecycle';
 import { phoneForDisplay } from '@/lib/phone';
 import { getComradeUids } from '@/lib/comrades/store';
 import { profileViewer, visiblePhoto } from '@/lib/profiles';
@@ -48,7 +47,6 @@ import { shareCardPath, shareCardVersion } from '@/lib/share-cards';
 import { getSiteUrl } from '@/lib/site';
 import { socialUrl } from '@/lib/socials';
 
-import { makeUnclaimedAction } from './actions';
 import { JsonLd } from '../../json-ld';
 import type { Locale } from '@/i18n/routing';
 
@@ -344,21 +342,6 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
                             hasPhoto={!!org.photo}
                         />
                     ) : undefined
-                }
-                makeUnclaimed={
-                    // Shown only when it would work; the action checks again.
-                    makeUnclaimedProblem({
-                        platformAdmin: isPlatformAdmin(user?.uid),
-                        role,
-                        unclaimed: false,
-                        activeMembers: active.length,
-                    }) === null
-                        ? {
-                              orgId: org.id,
-                              locale,
-                              formAction: makeUnclaimedAction,
-                          }
-                        : undefined
                 }
                 pendingRequests={
                     isStaff(role)
