@@ -23,6 +23,7 @@
         "build-storybook": "storybook build",
         "emulators": "node scripts/dev.mjs --emulators-only",
         "seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed.mjs",
+        "definitions:pull": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pull-definitions.mjs",
         "orgs:area": "tsx --conditions=react-server .claude/skills/find-organizations/area.ts",
         "orgs:known": "tsx .claude/skills/find-organizations/known.ts",
         "orgs:check": "tsx --conditions=react-server .claude/skills/find-organizations/check.ts",
