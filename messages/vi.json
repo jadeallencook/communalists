@@ -791,11 +791,6 @@
         "hint": "Dùng để hiển thị các tổ chức gần bạn. Chúng tôi chỉ lưu thành phố, không bao giờ lưu địa chỉ của bạn.",
         "attribution": "Địa điểm từ GeoNames."
     },
-    "FocusAreaPills": {
-        "label": "Lĩnh vực hoạt động",
-        "more": "{count} nữa",
-        "fewer": "Ẩn bớt"
-    },
     "Unclaimed": {
         "title": "Trang này chưa được ai nhận",
         "body": "Tình nguyện viên Communalists đã thêm {name} để hàng xóm tìm được sự giúp đỡ gần mình. {name} không quản lý trang này, nên thông tin có thể đã cũ. Hãy hỏi lại họ trước khi đến.",

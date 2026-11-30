@@ -791,11 +791,6 @@
         "hint": "Se usa para mostrarte organizaciones cercanas. Guardamos tu ciudad, nunca tu dirección.",
         "attribution": "Lugares de GeoNames."
     },
-    "FocusAreaPills": {
-        "label": "Área de trabajo",
-        "more": "{count} más",
-        "fewer": "Mostrar menos"
-    },
     "Unclaimed": {
         "title": "Nadie ha reclamado esta página todavía",
         "body": "Voluntarios de Communalists agregaron {name} para que los vecinos encuentren ayuda cerca. {name} no administra esta página, así que los datos pueden estar desactualizados. Confírmalos con ellos antes de ir.",

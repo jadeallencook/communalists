@@ -270,35 +270,22 @@ describe('homeSearchHref', () => {
         );
     });
 
-    it('adds the chosen focus area and uses the chosen city', () => {
-        expect(homeSearchHref({ focusArea: 'housing', startingSlug })).toBe(
-            '/find/organizations/us/ca/san-francisco?focusAreas=housing'
-        );
+    it('uses the chosen city', () => {
         expect(
             homeSearchHref({
-                focusArea: 'food',
                 place: { country: 'US', id: '5378538', slug: 'us/ca/oakland' },
                 startingSlug,
             })
-        ).toBe('/find/organizations/us/ca/oakland?focusAreas=food');
-    });
-
-    it('ignores anything that is not a listed focus area', () => {
-        expect(homeSearchHref({ focusArea: 'free text', startingSlug })).toBe(
-            '/find/organizations/us/ca/san-francisco'
-        );
+        ).toBe('/find/organizations/us/ca/oakland');
     });
 
     it('falls back to placeId when the city has no path', () => {
         expect(
             homeSearchHref({
-                focusArea: 'legal',
                 place: { country: 'US', id: '5378538', slug: '' },
                 startingSlug,
             })
-        ).toBe(
-            '/find/organizations?country=US&placeId=5378538&focusAreas=legal'
-        );
+        ).toBe('/find/organizations?country=US&placeId=5378538');
     });
 });
 

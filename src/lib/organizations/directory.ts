@@ -150,27 +150,17 @@ export function directoryHref(
 /**
  * The homepage search's link: /find/organizations from the chosen city, or from
  * `startingSlug` (the profile's city or DEFAULT_PLACE) when none is chosen,
- * with the chosen focus area as a filter. Only a listed focus area counts.
- * A city without a known path uses ?country=&placeId=, which
- * /find/organizations redirects to the path.
+ * with the default filters. A city without a known path uses
+ * ?country=&placeId=, which /find/organizations redirects to the path.
  */
 export function homeSearchHref({
-    focusArea,
     place,
     startingSlug,
 }: {
-    focusArea?: string | null;
     place?: { country: CountryCode; id: string; slug?: string } | null;
     startingSlug: string;
 }): string {
-    const filters: DirectoryFilters = {
-        ...DEFAULT_FILTERS,
-        focusAreas: (OFFERED_FOCUS_AREAS as readonly string[]).includes(
-            focusArea ?? ''
-        )
-            ? [focusArea as FocusArea]
-            : [],
-    };
+    const filters = DEFAULT_FILTERS;
     if (!place) return directoryHref(filters, startingSlug);
     if (place.slug) return directoryHref(filters, place.slug);
     const query = new URLSearchParams({

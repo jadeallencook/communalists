@@ -791,11 +791,6 @@
         "hint": "Used to show organizations near you. We save your city, never your address.",
         "attribution": "Places from GeoNames."
     },
-    "FocusAreaPills": {
-        "label": "Focus area",
-        "more": "{count} more",
-        "fewer": "Show fewer"
-    },
     "Unclaimed": {
         "title": "This page hasn't been claimed yet",
         "body": "Communalists volunteers added {name} so neighbors can find help nearby. {name} doesn't run this page, so details may be out of date. Check with them before you go.",

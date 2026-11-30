@@ -24,33 +24,6 @@ const location = {
 const search = (city: { id: string; label: string } | null) => (
     <HeroSearch
         action="/en/find/organizations"
-        focusArea={{
-            options: [
-                { value: 'food', label: 'Food' },
-                { value: 'housing', label: 'Housing' },
-                { value: 'health', label: 'Health' },
-                { value: 'general', label: 'General' },
-                { value: 'education', label: 'Education' },
-                { value: 'legal', label: 'Legal' },
-                { value: 'clothing', label: 'Clothing' },
-                { value: 'hygiene', label: 'Hygiene' },
-                { value: 'faith', label: 'Faith' },
-                { value: 'labor', label: 'Labor' },
-                { value: 'childcare', label: 'Childcare' },
-                { value: 'arts', label: 'Arts' },
-                { value: 'transportation', label: 'Transportation' },
-                { value: 'environment', label: 'Environment' },
-                { value: 'animals', label: 'Animals' },
-                { value: 'lending', label: 'Lending' },
-                { value: 'hobbies', label: 'Hobbies' },
-                { value: 'technology', label: 'Technology' },
-                { value: 'disasterRelief', label: 'Disaster relief' },
-                { value: 'other', label: 'Other' },
-            ],
-            shown: 8,
-            selected: null,
-            onSelect: fn(),
-        }}
         location={{ ...location, selected: city }}
         onSubmit={(event) => event.preventDefault()}
     />

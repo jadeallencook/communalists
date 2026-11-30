@@ -791,11 +791,6 @@
         "hint": "用于显示你附近的组织。我们只保存你的城市，绝不保存你的地址。",
         "attribution": "地点数据来自 GeoNames。"
     },
-    "FocusAreaPills": {
-        "label": "工作领域",
-        "more": "另外 {count} 个",
-        "fewer": "收起"
-    },
     "Unclaimed": {
         "title": "这个页面还没有人认领",
         "body": "Communalists 志愿者添加了 {name}，方便邻居找到附近的帮助。{name} 并不管理这个页面，所以信息可能已经过时。前往之前请先向他们确认。",

@@ -47,8 +47,8 @@ export interface LocationFieldProps {
     minQueryLength?: number;
     /** Replaces the default hint (which talks about the user's own city); null shows only the GeoNames credit. */
     hint?: string | null;
-    /** Replaces "Choose your city" on the button while no city is chosen. */
-    placeholder?: string;
+    /** Shows the up/down chevron on the city button (default). */
+    chevron?: boolean;
 }
 
 /**
@@ -70,7 +70,7 @@ export function LocationField({
     defaultOpen = false,
     minQueryLength = 2,
     hint,
-    placeholder,
+    chevron = true,
 }: LocationFieldProps) {
     const t = useTranslations('LocationField');
     const [open, setOpen] = useState(defaultOpen);
@@ -126,11 +126,13 @@ export function LocationField({
                                 !selected && 'text-muted-foreground'
                             )}
                         >
-                            {selected?.label ?? placeholder ?? t('choose')}
-                            <ChevronsUpDownIcon
-                                aria-hidden
-                                className="opacity-50"
-                            />
+                            {selected?.label ?? t('choose')}
+                            {chevron && (
+                                <ChevronsUpDownIcon
+                                    aria-hidden
+                                    className="opacity-50"
+                                />
+                            )}
                         </Button>
                     </PopoverTrigger>
                     <PopoverContent

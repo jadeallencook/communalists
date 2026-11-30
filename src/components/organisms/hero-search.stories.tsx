@@ -14,40 +14,11 @@ const location = {
     onSelect: fn(),
 };
 
-const focusArea = {
-    options: [
-        { value: 'food', label: 'Food' },
-        { value: 'housing', label: 'Housing' },
-        { value: 'health', label: 'Health' },
-        { value: 'general', label: 'General' },
-        { value: 'education', label: 'Education' },
-        { value: 'legal', label: 'Legal' },
-        { value: 'clothing', label: 'Clothing' },
-        { value: 'hygiene', label: 'Hygiene' },
-        { value: 'faith', label: 'Faith' },
-        { value: 'labor', label: 'Labor' },
-        { value: 'childcare', label: 'Childcare' },
-        { value: 'arts', label: 'Arts' },
-        { value: 'transportation', label: 'Transportation' },
-        { value: 'environment', label: 'Environment' },
-        { value: 'animals', label: 'Animals' },
-        { value: 'lending', label: 'Lending' },
-        { value: 'hobbies', label: 'Hobbies' },
-        { value: 'technology', label: 'Technology' },
-        { value: 'disasterRelief', label: 'Disaster relief' },
-        { value: 'other', label: 'Other' },
-    ],
-    shown: 8,
-    selected: null,
-    onSelect: fn(),
-};
-
 const meta = {
     title: 'Components/Organisms/Hero Search',
     component: HeroSearch,
     args: {
         action: '/en/find/organizations',
-        focusArea,
         location,
         onSubmit: fn((event) => event.preventDefault()),
     },
@@ -81,23 +52,5 @@ export const ProfileCity: Story = {
         },
     },
 };
-/** A focus area and a city chosen. */
-export const Filled: Story = {
-    args: {
-        focusArea: { ...focusArea, selected: 'housing' },
-        location: {
-            ...location,
-            selected: {
-                id: '5392171',
-                label: 'San Jose, California',
-                slug: 'us/ca/san-jose',
-            },
-        },
-    },
-};
-/** "+ 12 more" clicked: every focus area wraps beside the city box. */
-export const ShowMore: Story = {
-    args: { focusArea: { ...focusArea, defaultExpanded: true } },
-};
-/** While the session is checked: a panel-sized skeleton. */
+/** While the session is checked: a skeleton the same size. */
 export const Loading: Story = { render: () => <HeroSearchPlaceholder /> };
