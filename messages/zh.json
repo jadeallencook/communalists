@@ -1893,7 +1893,27 @@
             },
             "groups": {
                 "suggested": "推荐给{template}",
-                "more": "更多颜色"
+                "more": "更多颜色",
+                "custom": "自选"
+            },
+            "custom": {
+                "option": "自选颜色",
+                "legend": "你的颜色",
+                "hint": "我们会检查每个字是否清晰易读。强调色上的文字颜色会自动为你选好。",
+                "roles": {
+                    "background": "背景",
+                    "text": "文字",
+                    "accent": "强调色（标题和色带）"
+                },
+                "problems": {
+                    "text": "文字颜色在这个背景上不易看清。",
+                    "accent": "强调色在这个背景上不易看清。"
+                },
+                "fix": {
+                    "text": "修正文字颜色",
+                    "accent": "修正强调色"
+                },
+                "blocked": "有些颜色不易看清。请在“样式”中修正后再保存。"
             }
         },
         "language": {
@@ -1974,6 +1994,16 @@
         "altSummary": "帖子的替代文字",
         "shareSubtitle": "为你的下一个活动免费制作传单和帖子",
         "shareImageAlt": "用 Communalists 制作的三张示例传单：免费商店、集会和 ICE 监察",
-        "metaKeywords": "免费传单制作, 传单模板, 抗议传单, 互助传单, 免费商店, 社交媒体帖子"
+        "metaKeywords": "免费传单制作, 传单模板, 抗议传单, 互助传单, 免费商店, 社交媒体帖子",
+        "showMore": {
+            "sizes": "显示更多尺寸（{count}）",
+            "layouts": "显示更多版式（{count}）",
+            "colors": "显示更多配色（{count}）"
+        },
+        "showLess": {
+            "sizes": "收起尺寸",
+            "layouts": "收起版式",
+            "colors": "收起配色"
+        }
     }
 }

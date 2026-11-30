@@ -3,10 +3,12 @@
 import {
     ArrowLeftIcon,
     ArrowRightIcon,
+    ChevronDownIcon,
     DownloadIcon,
     ImageIcon,
     Share2Icon,
     Trash2Icon,
+    TriangleAlertIcon,
     WandSparklesIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -31,6 +33,8 @@ import { Link } from '@/i18n/navigation';
 import { localeNames, routing, type Locale } from '@/i18n/routing';
 import { track } from '@/lib/analytics';
 import {
+    CUSTOM_COLOR_ROLES,
+    CUSTOM_PALETTE,
     CONTENT_LIMITS,
     FORMAT_KEYS,
     GRAPHIC_STEPS,
@@ -39,15 +43,20 @@ import {
     PHOTO_FOCUS,
     TEMPLATE_KEYS,
     usesPhoto,
+    type ColorProblem,
     type ContentField,
+    type CustomColorRole,
+    type CustomColors,
     type FormatKey,
     type GraphicContent,
     type GraphicStep,
     type LayoutKey,
+    type PaletteChoice,
     type PaletteKey,
     type PhotoFocus,
     type TemplateKey,
 } from '@/lib/graphics';
+import { cn } from '@/lib/utils';
 
 export interface GraphicEditorProps {
     step: GraphicStep;
@@ -69,8 +78,15 @@ export interface GraphicEditorProps {
     setFormat: (format: FormatKey) => void;
     layout: LayoutKey;
     setLayout: (layout: LayoutKey) => void;
-    palette: PaletteKey;
-    setPalette: (palette: PaletteKey) => void;
+    palette: PaletteChoice;
+    setPalette: (palette: PaletteChoice) => void;
+    /** "Your own colours": the ones chosen, or the set they start from. */
+    customColors: CustomColors;
+    setCustomColor: (role: CustomColorRole, value: string) => void;
+    /** Moves a hard-to-read colour to the closest shade that reads. */
+    fixColor: (problem: ColorProblem) => void;
+    /** Your own colours that are hard to read (saving waits for a fix). */
+    colorProblems: ColorProblem[];
     graphicLocale: Locale;
     setGraphicLocale: (locale: Locale) => void;
     content: GraphicContent;
@@ -175,7 +191,12 @@ export function GraphicEditor(props: GraphicEditorProps) {
                             <ArrowRightIcon aria-hidden />
                         </Button>
                     ) : (
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap items-center justify-end gap-2">
+                            {props.colorProblems.length > 0 && (
+                                <p className="text-sm">
+                                    {t('palette.custom.blocked')}
+                                </p>
+                            )}
                             {props.share && (
                                 <Button
                                     type="button"
@@ -325,10 +346,14 @@ function WordsStep({
             <details
                 open={moreOpen || linkInvalid}
                 onToggle={(e) => setMoreOpen(e.currentTarget.open)}
-                className="rounded-lg border border-control"
+                className="group rounded-lg border border-control"
             >
-                <summary className="flex min-h-11 cursor-pointer items-center px-4 py-2 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-2 font-medium outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                     {t('more')}
+                    <ChevronDownIcon
+                        aria-hidden
+                        className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                    />
                 </summary>
                 <div className="flex flex-col gap-6 px-4 pb-4">
                     {textField('details', { multiline: true })}
@@ -412,8 +437,50 @@ function PicturesStep(props: GraphicEditorProps) {
     );
 }
 
+/** Sizes for social posts; print sizes wait behind "Show more sizes". */
+const MAIN_FORMATS: FormatKey[] = ['square', 'portrait', 'story'];
+
+/** What a "Show more" list shows: the first options, plus the chosen one if it's further down. */
+const shownWith = <T extends string>(shown: T[], chosen: string): T[] =>
+    shown.includes(chosen as T) ? shown : [...shown, chosen as T];
+
+function ShowMoreButton({
+    open,
+    onToggle,
+    more,
+    less,
+}: {
+    open: boolean;
+    onToggle: () => void;
+    more: string;
+    less: string;
+}) {
+    return (
+        <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-fit"
+            aria-expanded={open}
+            onClick={onToggle}
+        >
+            <ChevronDownIcon
+                aria-hidden
+                className={cn(
+                    'transition-transform motion-reduce:transition-none',
+                    open && 'rotate-180'
+                )}
+            />
+            {open ? less : more}
+        </Button>
+    );
+}
+
 function LookStep(props: GraphicEditorProps) {
     const t = useTranslations('Graphics');
+    const [allFormats, setAllFormats] = useState(false);
+    const [allLayouts, setAllLayouts] = useState(false);
+    const [allPalettes, setAllPalettes] = useState(false);
     const templateName = t(`templates.${props.template}.label`);
     const layoutOption = (key: LayoutKey) => ({
         value: key,
@@ -430,22 +497,45 @@ function LookStep(props: GraphicEditorProps) {
         ],
     });
     const { suggested, rest } = props.layoutChoices;
+    const otherFormats = FORMAT_KEYS.filter(
+        (key) => !MAIN_FORMATS.includes(key)
+    );
+    const formats = allFormats
+        ? FORMAT_KEYS
+        : FORMAT_KEYS.filter((key) =>
+              shownWith(MAIN_FORMATS, props.format).includes(key)
+          );
+    const layouts = allLayouts ? suggested : shownWith(suggested, props.layout);
+    const palettes = allPalettes
+        ? props.paletteChoices.suggested
+        : props.palette === CUSTOM_PALETTE
+          ? props.paletteChoices.suggested
+          : shownWith(props.paletteChoices.suggested, props.palette);
+    const custom = props.customColors;
     return (
         <FieldGroup>
             <p className="text-sm text-muted-foreground">{t('lookHint')}</p>
-            <ChoiceGroup
-                kind="radio"
-                name="format"
-                legend={t('format.legend')}
-                value={props.format}
-                onChange={(value) => props.setFormat(value as FormatKey)}
-                columns
-                options={FORMAT_KEYS.map((key) => ({
-                    value: key,
-                    label: t(`format.options.${key}.label`),
-                    description: t(`format.options.${key}.description`),
-                }))}
-            />
+            <div className="flex flex-col gap-2">
+                <ChoiceGroup
+                    kind="radio"
+                    name="format"
+                    legend={t('format.legend')}
+                    value={props.format}
+                    onChange={(value) => props.setFormat(value as FormatKey)}
+                    columns
+                    options={formats.map((key) => ({
+                        value: key,
+                        label: t(`format.options.${key}.label`),
+                        description: t(`format.options.${key}.description`),
+                    }))}
+                />
+                <ShowMoreButton
+                    open={allFormats}
+                    onToggle={() => setAllFormats(!allFormats)}
+                    more={t('showMore.sizes', { count: otherFormats.length })}
+                    less={t('showLess.sizes')}
+                />
+            </div>
             <ThumbnailChoice
                 name="layout"
                 legend={t('layout.legend')}
@@ -454,9 +544,19 @@ function LookStep(props: GraphicEditorProps) {
                         label: t('layout.groups.suggested', {
                             template: templateName,
                         }),
-                        options: suggested.map(layoutOption),
+                        options: layouts.map(layoutOption),
+                        after: (
+                            <ShowMoreButton
+                                open={allLayouts}
+                                onToggle={() => setAllLayouts(!allLayouts)}
+                                more={t('showMore.layouts', {
+                                    count: rest.length,
+                                })}
+                                less={t('showLess.layouts')}
+                            />
+                        ),
                     },
-                    ...(['type', 'photo'] as const)
+                    ...(allLayouts ? (['type', 'photo'] as const) : [])
                         .map((group) => ({
                             label: t(`layout.groups.${group}`),
                             options: rest
@@ -469,27 +569,71 @@ function LookStep(props: GraphicEditorProps) {
                 onChange={(value) => props.setLayout(value as LayoutKey)}
                 aspect={props.aspect}
             />
-            <ThumbnailChoice
-                name="palette"
-                legend={t('palette.legend')}
-                hint={t('palette.hint')}
-                groups={[
-                    {
-                        label: t('palette.groups.suggested', {
-                            template: templateName,
-                        }),
-                        options:
-                            props.paletteChoices.suggested.map(paletteOption),
-                    },
-                    {
-                        label: t('palette.groups.more'),
-                        options: props.paletteChoices.rest.map(paletteOption),
-                    },
-                ]}
-                value={props.palette}
-                onChange={(value) => props.setPalette(value as PaletteKey)}
-                size="wide"
-            />
+            <div className="flex flex-col gap-4">
+                <ThumbnailChoice
+                    name="palette"
+                    legend={t('palette.legend')}
+                    hint={t('palette.hint')}
+                    groups={[
+                        {
+                            label: t('palette.groups.suggested', {
+                                template: templateName,
+                            }),
+                            options: palettes.map(paletteOption),
+                            after: (
+                                <ShowMoreButton
+                                    open={allPalettes}
+                                    onToggle={() =>
+                                        setAllPalettes(!allPalettes)
+                                    }
+                                    more={t('showMore.colors', {
+                                        count: props.paletteChoices.rest.length,
+                                    })}
+                                    less={t('showLess.colors')}
+                                />
+                            ),
+                        },
+                        ...(allPalettes
+                            ? [
+                                  {
+                                      label: t('palette.groups.more'),
+                                      options:
+                                          props.paletteChoices.rest.map(
+                                              paletteOption
+                                          ),
+                                  },
+                              ]
+                            : []),
+                        {
+                            label: t('palette.groups.custom'),
+                            options: [
+                                {
+                                    value: CUSTOM_PALETTE,
+                                    label: t('palette.custom.option'),
+                                    swatches: [
+                                        custom.background,
+                                        custom.accent,
+                                        custom.text,
+                                    ],
+                                },
+                            ],
+                        },
+                    ]}
+                    value={props.palette}
+                    onChange={(value) =>
+                        props.setPalette(value as PaletteChoice)
+                    }
+                    size="wide"
+                />
+                {props.palette === CUSTOM_PALETTE && (
+                    <CustomColorsField
+                        colors={custom}
+                        setColor={props.setCustomColor}
+                        fixColor={props.fixColor}
+                        problems={props.colorProblems}
+                    />
+                )}
+            </div>
             <ChoiceGroup
                 kind="radio"
                 name="graphic-language"
@@ -504,6 +648,103 @@ function LookStep(props: GraphicEditorProps) {
                 }))}
             />
         </FieldGroup>
+    );
+}
+
+/**
+ * "Your own colours": a colour input per role, and a plain-words warning
+ * with a one-press fix for each colour that's hard to read.
+ */
+function CustomColorsField({
+    colors,
+    setColor,
+    fixColor,
+    problems,
+}: {
+    colors: CustomColors;
+    setColor: (role: CustomColorRole, value: string) => void;
+    fixColor: (problem: ColorProblem) => void;
+    problems: ColorProblem[];
+}) {
+    const t = useTranslations('Graphics.palette.custom');
+    const id = useId();
+    const inputs = useRef<Partial<Record<CustomColorRole, HTMLInputElement>>>(
+        {}
+    );
+    const problemId = (problem: ColorProblem) => `${id}-${problem}-problem`;
+    return (
+        <FieldSet className="rounded-lg border border-control p-4">
+            <FieldLegend variant="label">{t('legend')}</FieldLegend>
+            <FieldDescription>{t('hint')}</FieldDescription>
+            <div className="grid gap-4 sm:grid-cols-3">
+                {CUSTOM_COLOR_ROLES.map((role) => {
+                    const problem = problems.find((p) => p === role);
+                    return (
+                        <Field key={role} data-invalid={!!problem || undefined}>
+                            <FieldLabel htmlFor={`${id}-${role}`}>
+                                {t(`roles.${role}`)}
+                            </FieldLabel>
+                            <div className="flex items-center gap-2">
+                                <input
+                                    ref={(el) => {
+                                        if (el) inputs.current[role] = el;
+                                    }}
+                                    id={`${id}-${role}`}
+                                    type="color"
+                                    value={colors[role].toLowerCase()}
+                                    onChange={(e) =>
+                                        setColor(role, e.target.value)
+                                    }
+                                    aria-invalid={!!problem || undefined}
+                                    aria-describedby={
+                                        problem ? problemId(problem) : undefined
+                                    }
+                                    className="h-11 w-16 shrink-0 cursor-pointer rounded-md border border-control bg-transparent p-1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive"
+                                />
+                                <span
+                                    aria-hidden
+                                    className="font-mono text-sm text-muted-foreground"
+                                >
+                                    {colors[role]}
+                                </span>
+                            </div>
+                        </Field>
+                    );
+                })}
+            </div>
+            {/* Announced as colours change; each warning names its fix. */}
+            <div aria-live="polite" className="flex flex-col gap-2">
+                {problems.map((problem) => (
+                    <div
+                        key={problem}
+                        className="flex flex-col items-start gap-2 rounded-md border border-destructive p-3 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                        <p
+                            id={problemId(problem)}
+                            className="flex items-start gap-2 text-sm"
+                        >
+                            <TriangleAlertIcon
+                                aria-hidden
+                                className="mt-0.5 size-4 shrink-0 text-destructive"
+                            />
+                            {t(`problems.${problem}`)}
+                        </p>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                                fixColor(problem);
+                                // The warning (and this button) goes away: stay on the colour.
+                                inputs.current[problem]?.focus();
+                            }}
+                        >
+                            {t(`fix.${problem}`)}
+                        </Button>
+                    </div>
+                ))}
+            </div>
+        </FieldSet>
     );
 }
 
@@ -549,19 +790,26 @@ export function FillFromOrganization({
             <Field>
                 <FieldLabel htmlFor={`${id}-org`}>{t('fill.label')}</FieldLabel>
                 <div className="flex flex-col gap-2 sm:flex-row">
-                    <select
-                        id={`${id}-org`}
-                        value={handle}
-                        onChange={(e) => setHandle(e.target.value)}
-                        aria-describedby={`${id}-org-hint`}
-                        className="h-9 min-w-0 flex-1 rounded-md border border-control bg-transparent px-3 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
-                    >
-                        {organizations.map((org) => (
-                            <option key={org.handle} value={org.handle}>
-                                {org.name}
-                            </option>
-                        ))}
-                    </select>
+                    {/* The browser's own arrow ignores padding, so draw our own. */}
+                    <div className="relative min-w-0 flex-1">
+                        <select
+                            id={`${id}-org`}
+                            value={handle}
+                            onChange={(e) => setHandle(e.target.value)}
+                            aria-describedby={`${id}-org-hint`}
+                            className="h-9 w-full appearance-none rounded-md border border-control bg-transparent pr-9 pl-3 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
+                        >
+                            {organizations.map((org) => (
+                                <option key={org.handle} value={org.handle}>
+                                    {org.name}
+                                </option>
+                            ))}
+                        </select>
+                        <ChevronDownIcon
+                            aria-hidden
+                            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+                        />
+                    </div>
                     <Button
                         type="button"
                         variant="outline"

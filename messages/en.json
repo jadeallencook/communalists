@@ -1893,7 +1893,27 @@
             },
             "groups": {
                 "suggested": "Suggested for {template}",
-                "more": "More colors"
+                "more": "More colors",
+                "custom": "Your own"
+            },
+            "custom": {
+                "option": "Your own colors",
+                "legend": "Your colors",
+                "hint": "We check that every word stays easy to read. Text on the accent color is picked for you.",
+                "roles": {
+                    "background": "Background",
+                    "text": "Text",
+                    "accent": "Accent (headlines and bands)"
+                },
+                "problems": {
+                    "text": "The text color is hard to read on this background.",
+                    "accent": "The accent color is hard to read on this background."
+                },
+                "fix": {
+                    "text": "Fix text color",
+                    "accent": "Fix accent color"
+                },
+                "blocked": "Some colors are hard to read. Fix them under Look to save."
             }
         },
         "language": {
@@ -1974,6 +1994,16 @@
         "altSummary": "Alt text for your post",
         "shareSubtitle": "Free flyers and social posts for your next event",
         "shareImageAlt": "Three sample flyers made with Communalists: a free store, a rally and an ICE watch",
-        "metaKeywords": "free flyer maker, flyer template, protest flyer, mutual aid flyer, free store flyer, social media post maker"
+        "metaKeywords": "free flyer maker, flyer template, protest flyer, mutual aid flyer, free store flyer, social media post maker",
+        "showMore": {
+            "sizes": "Show more sizes ({count})",
+            "layouts": "Show more layouts ({count})",
+            "colors": "Show more colors ({count})"
+        },
+        "showLess": {
+            "sizes": "Show fewer sizes",
+            "layouts": "Show fewer layouts",
+            "colors": "Show fewer colors"
+        }
     }
 }

@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
     altText,
+    colorProblems,
     contrast,
+    customPalette,
+    MIN_CONTRAST,
+    readableShade,
     FORMAT_KEYS,
     FORMATS,
     fitText,
@@ -195,6 +199,91 @@ describe('links', () => {
         expect(linkLabel('https://communalists.com/organization/sbma/')).toBe(
             'communalists.com/organization/sbma'
         );
+    });
+});
+
+/** The colour pairs `colorProblems` checks for custom colours. */
+const CHECKED_PAIRS = [
+    'text on background',
+    'background on text',
+    'accent on background',
+    'background on accent',
+    'onAccent on accent',
+];
+
+describe('custom colours', () => {
+    // A spread of colours, light, dark and in between.
+    const SAMPLES = [
+        '#000000',
+        '#FFFFFF',
+        '#777777',
+        '#FF0000',
+        '#00FF00',
+        '#0000FF',
+        '#FFFF00',
+        '#FF4FA3',
+        '#1F4D2B',
+        '#F3E2D3',
+        '#5BC0EB',
+        '#8A8A00',
+    ];
+
+    it('every built-in set has no problems', () => {
+        for (const p of Object.values(PALETTES))
+            expect(colorProblems(p)).toEqual([]);
+    });
+
+    it('always picks readable text for accent bands', () => {
+        for (const background of SAMPLES)
+            for (const accent of SAMPLES) {
+                const p = customPalette({
+                    background,
+                    text: '#000000',
+                    accent,
+                });
+                expect(contrast(p.onAccent, p.accent)).toBeGreaterThanOrEqual(
+                    MIN_CONTRAST
+                );
+            }
+    });
+
+    it("prefers the set's own colours for accent bands", () => {
+        expect(
+            customPalette({
+                background: '#1F4D2B',
+                text: '#FFF8E7',
+                accent: '#F2C14E',
+            }).onAccent
+        ).toBe('#1F4D2B');
+    });
+
+    it('finds hard-to-read text and accent colours', () => {
+        expect(
+            colorProblems(
+                customPalette({
+                    background: '#FFFFFF',
+                    text: '#EEEEEE',
+                    accent: '#FFFF00',
+                })
+            )
+        ).toEqual(['text', 'accent']);
+    });
+
+    it('finds the closest readable shade', () => {
+        for (const color of SAMPLES)
+            for (const against of SAMPLES) {
+                const fixed = readableShade(color, against);
+                expect(fixed).toMatch(/^#[0-9A-F]{6}$/);
+                expect(contrast(fixed, against)).toBeGreaterThanOrEqual(
+                    MIN_CONTRAST
+                );
+            }
+        // Already readable: unchanged.
+        expect(readableShade('#000000', '#FFFFFF')).toBe('#000000');
+        // Light grey on white gets darker, not black.
+        const grey = readableShade('#CCCCCC', '#FFFFFF');
+        expect(grey).not.toBe('#000000');
+        expect(parseInt(grey.slice(1, 3), 16)).toBeLessThan(0xcc);
     });
 });
 
@@ -416,6 +505,11 @@ describe('layoutGraphic', () => {
                     'photo'
                 );
                 if (e.background === 'photo') continue;
+                // Custom colours are checked only for these pairs (colorProblems).
+                expect(
+                    CHECKED_PAIRS,
+                    `${e.role}: ${e.color} on ${e.background} isn't checked for custom colours`
+                ).toContain(`${e.color} on ${e.background}`);
                 for (const [name, p] of Object.entries(PALETTES))
                     expect(
                         contrast(p[e.color], p[e.background]),
