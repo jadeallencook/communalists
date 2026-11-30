@@ -29,6 +29,7 @@ src/
     [locale]/account/setup/ Container: required profile questions (name, language, city); returns to ?next=
     [locale]/organization/new/     Create an organization (form container + action)
     [locale]/organization/[handle]/ An organization's page (public profile + members' space)
+    [locale]/organization/[handle]/dashboard/ Its members' dashboard (links, member list; tools later)
     [locale]/auth/action/ Firebase email links (Action URL): verifies the code, renders ResetPasswordPage
     [locale]/dashboard/   Container: requireAccount, renders DashboardPage (streamed); /welcome redirects here
     [locale]/account/settings/ Container: edit profile (setup form in settings mode)

@@ -146,7 +146,9 @@ export function OrganizationMembersPage({
                     size="sm"
                     className="self-start"
                 >
-                    <Link href={organizationPath(handle)}>
+                    {/* Only active owners and moderators reach this page, so
+                        back is the organization's dashboard. */}
+                    <Link href={organizationPath(handle, 'dashboard')}>
                         <ArrowLeftIcon aria-hidden />
                         {name}
                     </Link>

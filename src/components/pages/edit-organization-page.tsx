@@ -16,15 +16,21 @@ export interface EditOrganizationPageProps {
     logo?: ReactNode;
     /** Owners only: the delete section (DeleteOrganizationSection, wired by a container). */
     deleteSection?: ReactNode;
+    /**
+     * Members go back to the organization's dashboard. Super users on an
+     * unclaimed organization aren't members, so they go back to its page.
+     */
+    backTo?: 'dashboard' | 'page';
 }
 
-/** /organization/{handle}/edit: back to the group, a title, and the form filled in. */
+/** /organization/{handle}/edit: back to the group's dashboard, a title, and the form filled in. */
 export function EditOrganizationPage({
     name,
     handle,
     form,
     logo,
     deleteSection,
+    backTo = 'dashboard',
 }: EditOrganizationPageProps) {
     const t = useTranslations('Organizations');
     return (
@@ -36,7 +42,13 @@ export function EditOrganizationPage({
                     size="sm"
                     className="self-start"
                 >
-                    <Link href={organizationPath(handle)}>
+                    <Link
+                        href={
+                            backTo === 'dashboard'
+                                ? organizationPath(handle, 'dashboard')
+                                : organizationPath(handle)
+                        }
+                    >
                         <ArrowLeftIcon aria-hidden />
                         {name}
                     </Link>
