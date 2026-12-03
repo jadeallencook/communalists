@@ -29,7 +29,7 @@ export function ComradesPage({
         <section className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-12">
             <Link
                 href={profilePath(username)}
-                className="flex items-center gap-1.5 self-start text-sm underline-offset-4 hover:underline"
+                className="flex items-center gap-1.5 self-start text-sm underline underline-offset-4"
             >
                 <ArrowLeftIcon aria-hidden className="size-4" />
                 {t('backToProfile', { name })}

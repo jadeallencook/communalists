@@ -19,7 +19,7 @@ The shared shell around every page: top nav, mobile menu, footer, loading states
 
 ## Footer
 
-Translated, four lines: "Developed by Volunteers / **San Francisco Bay Area** / Established 2022 / Open Source" (links to the GitHub repo).
+Translated, four lines: "Developed by [Techletariats](https://techletariats.com) / **San Francisco Bay Area** / Established 2022 / Open Source" (links to the GitHub repo).
 
 ## Feedback patterns
 

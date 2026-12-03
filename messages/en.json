@@ -80,7 +80,7 @@
         "browse": "Browse organizations"
     },
     "Footer": {
-        "developedBy": "Developed by volunteers",
+        "developedBy": "Developed by <link>Techletariats</link>",
         "region": "San Francisco Bay Area",
         "established": "Established 2022",
         "openSource": "Open source",
