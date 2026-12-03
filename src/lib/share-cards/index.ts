@@ -23,6 +23,14 @@ export function shareCardVersion(
     return hash.toString(36);
 }
 
+/**
+ * A translation's plain text, without the rich-text tags our messages use
+ * for marked words (`<network>mutual aid networks</network>`).
+ */
+export function stripMarkup(message: string): string {
+    return message.replace(/<\/?[a-zA-Z][\w-]*>/g, '');
+}
+
 /** Where a card is served. `id` is a username or an organization's handle. */
 export function shareCardPath(
     kind: ShareCardKind,

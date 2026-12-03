@@ -416,3 +416,105 @@ export async function graphicsCard({
         { ...SHARE_CARD_SIZE, fonts, headers: HEADERS }
     );
 }
+
+/** The homepage photo, cropped to the card's right side, read once per server instance. */
+let sitePhoto: Promise<string> | null = null;
+
+function loadSitePhoto() {
+    sitePhoto ??= readFile(
+        path.join(process.cwd(), 'src', 'assets', 'share-image.jpg')
+    )
+        .then((jpg) =>
+            sharp(jpg)
+                .resize(SITE_PHOTO.width, SITE_PHOTO.height, {
+                    fit: 'cover',
+                    position: 'centre',
+                })
+                .jpeg({ quality: 85 })
+                .toBuffer()
+        )
+        .then((jpg) => `data:image/jpeg;base64,${jpg.toString('base64')}`);
+    return sitePhoto;
+}
+
+const SITE_PHOTO = { width: 440, height: 502 };
+
+/**
+ * The site's own link preview (decision #77): the homepage headline and
+ * subtitle in the page's language, the homepage photo, and the address, in
+ * the dark-theme colours the other cards use.
+ */
+export async function siteCard({
+    headline,
+    subtitle,
+}: {
+    headline: string;
+    subtitle: string;
+}) {
+    const address = 'communalists.com';
+    const fonts = await fontsFor(
+        `${headline}${subtitle}Communalists${address}`.normalize('NFC')
+    );
+    const photo = await loadSitePhoto();
+    return new ImageResponse(
+        <div
+            style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                padding: 64,
+                gap: 56,
+                background: '#0a0a0a',
+                color: '#fafafa',
+                fontFamily: fonts.map((f) => f.name).join(', '),
+            }}
+        >
+            <div
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    flexGrow: 1,
+                    flexBasis: 0,
+                }}
+            >
+                <div style={{ fontSize: 34 }}>Communalists</div>
+                <div
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 24,
+                    }}
+                >
+                    <div
+                        style={{
+                            fontSize: headline.length > 40 ? 54 : 64,
+                            lineHeight: 1.06,
+                        }}
+                    >
+                        {headline.normalize('NFC')}
+                    </div>
+                    <div
+                        style={{
+                            fontSize: 28,
+                            lineHeight: 1.35,
+                            color: '#a1a1a1',
+                        }}
+                    >
+                        {subtitle.normalize('NFC')}
+                    </div>
+                </div>
+                <div style={{ fontSize: 26, color: '#a1a1a1' }}>{address}</div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- drawn into a PNG, not a page */}
+            <img
+                src={photo}
+                width={SITE_PHOTO.width}
+                height={SITE_PHOTO.height}
+                alt=""
+                style={{ borderRadius: 24, flexShrink: 0 }}
+            />
+        </div>,
+        { ...SHARE_CARD_SIZE, fonts, headers: HEADERS }
+    );
+}
