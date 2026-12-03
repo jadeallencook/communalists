@@ -82,7 +82,7 @@
         }
     },
     "Footer": {
-        "developedBy": "由志愿者开发",
+        "developedBy": "由 <link>Techletariats</link> 开发",
         "region": "旧金山湾区",
         "established": "成立于 2022 年",
         "openSource": "开源",
