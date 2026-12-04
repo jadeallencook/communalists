@@ -29,20 +29,18 @@ export function DirectionsMenu({
     defaultOpen = false,
     org,
 }: DirectionsMenuProps) {
-    const t = useTranslations('Organizations');
+    const t = useTranslations('Organizations.page');
     return (
         <DropdownMenu defaultOpen={defaultOpen}>
             <DropdownMenuTrigger className="inline-flex w-fit items-center gap-1 rounded-sm underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-                {t('page.directions')}
+                {t('directions')}
                 <span className="sr-only">
-                    {t('page.directionsFor', { address })}
+                    {t('directionsFor', { address })}
                 </span>
                 <ChevronDownIcon aria-hidden className="size-3.5" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
-                <DropdownMenuLabel>
-                    {t('page.directionsWith')}
-                </DropdownMenuLabel>
+                <DropdownMenuLabel>{t('directionsWith')}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {MAP_PROVIDERS.map((provider) => (
                     <DropdownMenuItem key={provider} asChild>
@@ -55,7 +53,7 @@ export function DirectionsMenu({
                                 : {})}
                         >
                             {MAP_PROVIDER_NAMES[provider]}
-                            <span className="sr-only">{t('page.newTab')}</span>
+                            <span className="sr-only">{t('newTab')}</span>
                             <ExternalLinkIcon
                                 aria-hidden
                                 className="ml-auto text-muted-foreground"

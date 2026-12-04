@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 import { ForgotPasswordPage } from '@/components/pages/forgot-password-page';
+import { ClientMessages } from '@/i18n/client-messages';
 
 import { ForgotPasswordFormContainer } from './forgot-password-form-container';
 
@@ -11,5 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-    return <ForgotPasswordPage form={<ForgotPasswordFormContainer />} />;
+    return (
+        <ClientMessages namespaces={['ForgotPassword']}>
+            <ForgotPasswordPage form={<ForgotPasswordFormContainer />} />
+        </ClientMessages>
+    );
 }

@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { OrganizationMembersPageLoading } from '@/components/pages/organization-members-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requireAccount } from '@/lib/auth/require-account';
 import {
     getMembershipFresh,
@@ -36,9 +37,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // Owners and moderators only. Reads the session, so it streams behind <Suspense>.
 export default function Page({ params }: Props) {
     return (
-        <Suspense fallback={<OrganizationMembersPageLoading />}>
-            <MembersServerContainer params={params} />
-        </Suspense>
+        <ClientMessages namespaces={['Membership']}>
+            <Suspense fallback={<OrganizationMembersPageLoading />}>
+                <MembersServerContainer params={params} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { AdminPageLoading } from '@/components/pages/admin-page';
 import type { AdminOrganizationItem } from '@/components/organisms/admin-organizations';
 import type { AdminAnalyticsProps } from '@/components/organisms/admin-analytics';
+import { ClientMessages } from '@/i18n/client-messages';
 import { getUmamiReport, type UmamiReport } from '@/lib/analytics/umami-store';
 import { getOpenReportCount } from '@/lib/comments/store';
 import { requirePlatformAdmin } from '@/lib/auth/platform-admin';
@@ -51,9 +52,11 @@ type Props = PageProps<'/[locale]/admin'>;
 // Super users only; everyone else gets the not-found page. Streams behind <Suspense>.
 export default function Page({ searchParams }: Props) {
     return (
-        <Suspense fallback={<AdminPageLoading />}>
-            <AdminServerContainer searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages namespaces={['Admin']}>
+            <Suspense fallback={<AdminPageLoading />}>
+                <AdminServerContainer searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 
