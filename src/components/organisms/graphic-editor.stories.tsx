@@ -44,6 +44,14 @@ const meta = {
         setLayout: fn(),
         palette: 'rose',
         setPalette: fn(),
+        customColors: {
+            background: '#FFE4EA',
+            text: '#3B0A1A',
+            accent: '#A3123A',
+        },
+        setCustomColor: fn(),
+        fixColor: fn(),
+        colorProblems: [],
         graphicLocale: 'en',
         setGraphicLocale: fn(),
         content: SAMPLE_CONTENT,
@@ -149,6 +157,44 @@ export const PicturesFailed: Story = {
 export const Look: Story = {
     name: 'Step 4: Look',
     args: { step: 'look', share: fn() },
+};
+/** A print size, layout and colour set from further down stay shown while the lists are folded. */
+export const LookChosenFromMore: Story = {
+    name: 'Step 4: Chosen from "Show more"',
+    args: {
+        step: 'look',
+        format: 'letter',
+        layout: 'reverse',
+        palette: 'ocean',
+    },
+};
+/** "Your own colours": a colour input for background, text and accent. */
+export const LookYourOwnColors: Story = {
+    name: 'Step 4: Your own colors',
+    args: {
+        step: 'look',
+        palette: 'custom',
+        customColors: {
+            background: '#FFF4D6',
+            text: '#2B2118',
+            accent: '#0B6E4F',
+        },
+    },
+};
+/** Hard-to-read colours: a warning and a fix for each, and Save waits. */
+export const LookColorsHardToRead: Story = {
+    name: 'Step 4: Colors hard to read',
+    args: {
+        step: 'look',
+        palette: 'custom',
+        customColors: {
+            background: '#FFFFFF',
+            text: '#CCCCCC',
+            accent: '#FFE066',
+        },
+        colorProblems: ['text', 'accent'],
+        ready: false,
+    },
 };
 /** While the pictures are drawn, the pickers show placeholders. */
 export const LookLoading: Story = {

@@ -44,11 +44,10 @@
     "Home": {
         "banner": {
             "title": "这就是社区的样子",
-            "subtitle": "Communalists 为<network>互助网络</network>提供组织、分享和相互照顾的工具。",
+            "subtitle": "找到你的社区，发现有意义的事业。与致力于带来改变的人们和组织建立联系。分享资源，积极参与，共同创造持久的改变。",
             "imageAlt": "一位志愿者在社区聚餐中将一盘热饭递给邻居"
         },
         "cta": "创建账户",
-        "dashboard": "前往控制台",
         "about": {
             "title": "为互助而建",
             "body": "Communalists 是一个免费平台，让邻里组织起来。为你的<mutualAid>互助</mutualAid>小组、<toolLibrary>工具图书馆</toolLibrary>或社区俱乐部创建<org>组织</org>，寻找附近的团体，并用专为互助实际运作方式打造的工具来管理它们。",
@@ -77,10 +76,13 @@
             "title": "准备好组织起来了吗？",
             "body": "完全免费，只需一分钟。"
         },
-        "browse": "浏览组织"
+        "search": {
+            "label": "查找组织",
+            "submit": "查找组织"
+        }
     },
     "Footer": {
-        "developedBy": "由志愿者开发",
+        "developedBy": "由 <link>Techletariats</link> 开发",
         "region": "旧金山湾区",
         "established": "成立于 2022 年",
         "openSource": "开源",
@@ -245,6 +247,19 @@
         "adminTitle": "超级用户",
         "adminBody": "{count, plural, =0 {没有待处理的认领请求。} other {有 # 个待处理的认领请求。}}",
         "adminLink": "打开超级用户工具"
+    },
+    "OrganizationDashboard": {
+        "metaTitle": "组织控制台",
+        "loading": "正在加载组织控制台…",
+        "back": "你的控制台",
+        "eyebrow": "组织控制台",
+        "linksLabel": "组织控制台",
+        "viewPage": "查看组织页面",
+        "viewPageBody": "以其他人看到的样子查看页面。也可以在那里退出组织。",
+        "editBody": "修改名称、地址、详细信息和标志。",
+        "manageBody": "处理加入申请、更改角色，以及移除或封禁成员。",
+        "toolsSoon": "组织的工具会显示在这里。",
+        "membersFailed": "无法加载成员列表。请稍后再试。"
     },
     "Find": {
         "metaTitle": "查找组织",
@@ -443,7 +458,7 @@
             "languages": "语言",
             "links": "链接",
             "membersTitle": "成员空间",
-            "membersBody": "你是{role}。组织的工具会显示在这里。",
+            "membersBody": "你是{role}。组织的工具和设置在它的控制台里。",
             "roleOwner": "所有者",
             "roleModerator": "管理员",
             "roleMember": "成员",
@@ -461,7 +476,8 @@
             "details": "详情",
             "directionsFor": "：前往{address}",
             "directionsWith": "用以下应用打开路线",
-            "newTab": "（在新标签页中打开）"
+            "newTab": "（在新标签页中打开）",
+            "dashboardLink": "打开控制台"
         },
         "memberLists": {
             "public": {
@@ -1891,7 +1907,27 @@
             },
             "groups": {
                 "suggested": "推荐给{template}",
-                "more": "更多颜色"
+                "more": "更多颜色",
+                "custom": "自选"
+            },
+            "custom": {
+                "option": "自选颜色",
+                "legend": "你的颜色",
+                "hint": "我们会检查每个字是否清晰易读。强调色上的文字颜色会自动为你选好。",
+                "roles": {
+                    "background": "背景",
+                    "text": "文字",
+                    "accent": "强调色（标题和色带）"
+                },
+                "problems": {
+                    "text": "文字颜色在这个背景上不易看清。",
+                    "accent": "强调色在这个背景上不易看清。"
+                },
+                "fix": {
+                    "text": "修正文字颜色",
+                    "accent": "修正强调色"
+                },
+                "blocked": "有些颜色不易看清。请在“样式”中修正后再保存。"
             }
         },
         "language": {
@@ -1972,6 +2008,16 @@
         "altSummary": "帖子的替代文字",
         "shareSubtitle": "为你的下一个活动免费制作传单和帖子",
         "shareImageAlt": "用 Communalists 制作的三张示例传单：免费商店、集会和 ICE 监察",
-        "metaKeywords": "免费传单制作, 传单模板, 抗议传单, 互助传单, 免费商店, 社交媒体帖子"
+        "metaKeywords": "免费传单制作, 传单模板, 抗议传单, 互助传单, 免费商店, 社交媒体帖子",
+        "showMore": {
+            "sizes": "显示更多尺寸（{count}）",
+            "layouts": "显示更多版式（{count}）",
+            "colors": "显示更多配色（{count}）"
+        },
+        "showLess": {
+            "sizes": "收起尺寸",
+            "layouts": "收起版式",
+            "colors": "收起配色"
+        }
     }
 }

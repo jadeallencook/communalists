@@ -15,7 +15,7 @@ import { routing } from '@/i18n/routing';
 export const SITE_NAME = 'Communalists';
 
 /**
- * The site's link preview (decision #77): a card with the homepage headline
+ * The site's link preview (decision #81): a card with the homepage headline
  * and subtitle in the page's language beside the homepage photo, with alt
  * text in that language. If drawing fails, the route sends the photo alone.
  */

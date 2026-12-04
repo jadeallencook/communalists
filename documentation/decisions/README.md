@@ -30,7 +30,11 @@ File names are `NNN-what-it-is-about.md`: a three-digit number (so `ls` lists th
 
 | #                                                                                       | Decision                                                                                           | Date       |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
-| [077](077-site-share-card-per-language.md)                                              | The site's link preview: a share card in each language                                             | 2026-12-02 |
+| [081](081-site-share-card-per-language.md)                                              | The site's link preview: a share card in each language                                             | 2026-12-02 |
+| [080](080-organization-dashboard-for-members.md)                                        | An organization dashboard for its members                                                          | 2026-11-29 |
+| [079](079-graphics-your-own-colours-and-shorter-pickers.md)                             | Graphics: your own colours (checked for contrast), and shorter pickers                             | 2026-11-29 |
+| [078](078-buttons-capitalize-every-word.md)                                             | Buttons: every word starts with a capital letter                                                   | 2026-11-29 |
+| [077](077-homepage-search-focus-area-and-city.md)                                       | Homepage search: a city and "Find organizations"                                                   | 2026-11-26 |
 | [076](076-graphics-steps-and-layout-specs.md)                                           | Graphics: an editor in steps, layouts as specs, pickers with pictures                              | 2026-11-28 |
 | [075](075-graphics-tool-templates-drawn-in-the-browser.md)                              | Graphics: templates drawn in the browser, at /graphics ("Make some propaganda")                    | 2026-11-28 |
 | [074](074-comrades-and-a-shared-notifications-inbox.md)                                 | Comrades, and a shared notifications inbox                                                         | 2026-11-28 |

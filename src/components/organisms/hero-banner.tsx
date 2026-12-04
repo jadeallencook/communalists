@@ -7,7 +7,10 @@ export interface HeroBannerProps {
     title: string;
     /** Text, or rich text (for example with marked words). */
     subtitle?: ReactNode;
-    /** Usually a call-to-action button. */
+    /**
+     * Shown under the subtitle, in the dark theme so form fields read on the
+     * photo. Usually the search or a call-to-action button.
+     */
     action?: ReactNode;
 }
 
@@ -43,7 +46,11 @@ export function HeroBanner({
                         {subtitle}
                     </p>
                 )}
-                {action}
+                {action && (
+                    <div className="dark mt-2 w-full text-foreground sm:w-auto">
+                        {action}
+                    </div>
+                )}
             </div>
         </section>
     );

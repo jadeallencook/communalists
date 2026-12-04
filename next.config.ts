@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
             './node_modules/@fontsource/noto-sans/files/*-600-normal.woff',
             './node_modules/@fontsource/noto-sans-sc/600.css',
             './node_modules/@fontsource/noto-sans-sc/files/*-600-normal.woff',
-            // The site card (decision #77) draws the homepage photo.
+            // The site card (decision #81) draws the homepage photo.
             './src/assets/share-image.jpg',
         ],
     },

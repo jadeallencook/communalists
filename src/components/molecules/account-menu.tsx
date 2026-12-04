@@ -100,7 +100,12 @@ export function AccountMenu({
                             </DropdownMenuLabel>
                             {organizations.map((org) => (
                                 <DropdownMenuItem key={org.handle} asChild>
-                                    <Link href={organizationPath(org.handle)}>
+                                    <Link
+                                        href={organizationPath(
+                                            org.handle,
+                                            'dashboard'
+                                        )}
+                                    >
                                         <UsersRoundIcon aria-hidden />
                                         <span className="truncate">
                                             {org.name}

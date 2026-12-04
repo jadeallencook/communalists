@@ -16,6 +16,7 @@ import {
     filterDirectory,
 } from '@/lib/organizations/directory';
 import { MAX_OWNED_ORGANIZATIONS } from '@/lib/organizations/options';
+import { organizationPath } from '@/lib/paths';
 
 import { ComradeRequestsContainer } from './comrade-requests-container';
 
@@ -78,6 +79,8 @@ async function DashboardContainer() {
                 photo: org.photo,
                 focusAreas: org.focusAreas,
                 role,
+                // Your own organizations open their dashboard (decision #80).
+                href: organizationPath(org.handle, 'dashboard'),
             }))}
             canCreate={owned < MAX_OWNED_ORGANIZATIONS}
             nearby={nearby.map(({ org, distanceMiles }) => ({

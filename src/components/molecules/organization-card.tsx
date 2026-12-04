@@ -19,6 +19,8 @@ export interface OrganizationCardProps {
     detail?: string;
     /** Added by a super user and not claimed yet: shows "Unclaimed". */
     unclaimed?: boolean;
+    /** Where the card leads, when not the public page: the organization's dashboard for your own. */
+    href?: string;
 }
 
 /** What an organization card shows: logo or initials, name, label, and what it works on. */
@@ -83,11 +85,11 @@ export function OrganizationCardSummary({
     );
 }
 
-/** A link to one organization: logo, name, what it works on, and your role. */
+/** A link to one organization (its page, or `href`): logo, name, what it works on, and your role. */
 export function OrganizationCard(props: OrganizationCardProps) {
     return (
         <Link
-            href={organizationPath(props.handle)}
+            href={props.href ?? organizationPath(props.handle)}
             {...track('org-open', { org: props.handle, from: 'card' })}
             className="flex items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >

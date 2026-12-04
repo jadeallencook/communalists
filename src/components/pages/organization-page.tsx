@@ -1,4 +1,9 @@
-import { LockIcon, PencilIcon, ShieldIcon, UsersIcon } from 'lucide-react';
+import {
+    LayoutDashboardIcon,
+    LockIcon,
+    PencilIcon,
+    ShieldIcon,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
@@ -13,16 +18,6 @@ import {
     OrganizationProfile,
     type OrganizationProfileProps,
 } from '@/components/organisms/organization-profile';
-import {
-    Dialog,
-    DialogClose,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/atoms/dialog';
 import { Skeleton } from '@/components/atoms/skeleton';
 import { UnclaimedNotice } from '@/components/organisms/unclaimed-notice';
 import { organizationPath } from '@/lib/paths';
@@ -36,18 +31,13 @@ export interface OrganizationPageProps {
     /** The Endorse card (EndorsePanel, wired by a container), for members and visitors alike. */
     endorse?: ReactNode;
     members: MemberListProps;
-    /** Owners and moderators: open requests, shown on the Manage members link. */
+    /** Owners and moderators: open requests, shown on the dashboard link. */
     pendingRequests?: number;
     /**
      * Not claimed yet: the notice with "Claim it" replaces joining and the
      * member list. `canManage` (super users) adds the edit tools.
      */
     unclaimed?: { canManage: boolean };
-    /**
-     * Super users who own it and are its only member: hand it to the team as
-     * unclaimed (for one made without ticking "unclaimed"). `formAction` is
-     * makeUnclaimedAction.
-     */
     /** Other organizations nearby (NearbyOrganizations), at the end of the page. */
     nearby?: ReactNode;
     /**
@@ -57,11 +47,6 @@ export interface OrganizationPageProps {
     discussion?: ReactNode;
     /** Super users on a claimed organization: remove the logo (moderation). */
     moderation?: ReactNode;
-    makeUnclaimed?: {
-        orgId: string;
-        locale: string;
-        formAction: (formData: FormData) => void | Promise<void>;
-    };
 }
 
 const roleKey = {
@@ -70,7 +55,10 @@ const roleKey = {
     member: 'roleMember',
 } as const;
 
-/** /organization/{handle}: the public profile, plus a members' space for members. */
+/**
+ * /organization/{handle}: the public profile, plus a members' space for
+ * members, with Leave and a link to the organization's dashboard.
+ */
 export function OrganizationPage({
     profile,
     role,
@@ -79,7 +67,6 @@ export function OrganizationPage({
     members,
     pendingRequests = 0,
     unclaimed,
-    makeUnclaimed,
     nearby,
     discussion,
     moderation,
@@ -87,7 +74,6 @@ export function OrganizationPage({
     const t = useTranslations('Organizations');
     const tm = useTranslations('Membership');
     const tu = useTranslations('Unclaimed');
-    const staff = role === 'owner' || role === 'moderator';
     if (unclaimed) {
         return (
             <section className="mx-auto w-full max-w-5xl px-4 py-12">
@@ -149,103 +135,28 @@ export function OrganizationPage({
                                 role: t(`page.${roleKey[role]}`),
                             })}
                         </p>
-                        {staff && (
-                            <div className="mt-2 flex flex-wrap gap-2">
-                                <Button asChild variant="outline">
-                                    <Link
-                                        href={organizationPath(
-                                            profile.handle,
-                                            'edit'
-                                        )}
-                                    >
-                                        <PencilIcon aria-hidden />
-                                        {tm('editOrganization')}
-                                    </Link>
-                                </Button>
-                                <Button asChild variant="outline">
-                                    <Link
-                                        href={organizationPath(
-                                            profile.handle,
-                                            'members'
-                                        )}
-                                    >
-                                        <UsersIcon aria-hidden />
-                                        {tm('manage')}
-                                        {pendingRequests > 0 && (
-                                            <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
-                                                {tm('requestCount', {
-                                                    count: pendingRequests,
-                                                })}
-                                            </span>
-                                        )}
-                                    </Link>
-                                </Button>
-                                {makeUnclaimed && (
-                                    <Dialog>
-                                        <DialogTrigger asChild>
-                                            <Button variant="outline">
-                                                <ShieldIcon aria-hidden />
-                                                {tu('makeUnclaimed')}
-                                            </Button>
-                                        </DialogTrigger>
-                                        <DialogContent>
-                                            <form
-                                                action={
-                                                    makeUnclaimed.formAction
-                                                }
-                                                className="contents"
-                                            >
-                                                <input
-                                                    type="hidden"
-                                                    name="orgId"
-                                                    value={makeUnclaimed.orgId}
-                                                />
-                                                <input
-                                                    type="hidden"
-                                                    name="handle"
-                                                    value={profile.handle}
-                                                />
-                                                <input
-                                                    type="hidden"
-                                                    name="locale"
-                                                    value={makeUnclaimed.locale}
-                                                />
-                                                <DialogHeader>
-                                                    <DialogTitle>
-                                                        {tu(
-                                                            'makeUnclaimedTitle',
-                                                            {
-                                                                name: profile.name,
-                                                            }
-                                                        )}
-                                                    </DialogTitle>
-                                                    <DialogDescription>
-                                                        {tu(
-                                                            'makeUnclaimedBody'
-                                                        )}
-                                                    </DialogDescription>
-                                                </DialogHeader>
-                                                <DialogFooter>
-                                                    <DialogClose asChild>
-                                                        <Button
-                                                            type="button"
-                                                            variant="outline"
-                                                        >
-                                                            {tu('keepOwner')}
-                                                        </Button>
-                                                    </DialogClose>
-                                                    <Button type="submit">
-                                                        {tu(
-                                                            'makeUnclaimedConfirm'
-                                                        )}
-                                                    </Button>
-                                                </DialogFooter>
-                                            </form>
-                                        </DialogContent>
-                                    </Dialog>
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="mt-2 self-start"
+                        >
+                            <Link
+                                href={organizationPath(
+                                    profile.handle,
+                                    'dashboard'
                                 )}
-                            </div>
-                        )}
+                            >
+                                <LayoutDashboardIcon aria-hidden />
+                                {t('page.dashboardLink')}
+                                {pendingRequests > 0 && (
+                                    <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
+                                        {tm('requestCount', {
+                                            count: pendingRequests,
+                                        })}
+                                    </span>
+                                )}
+                            </Link>
+                        </Button>
                         <div className="mt-2 border-t pt-3">{join}</div>
                     </section>
                 )}

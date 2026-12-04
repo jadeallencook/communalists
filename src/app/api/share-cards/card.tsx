@@ -440,7 +440,7 @@ function loadSitePhoto() {
 const SITE_PHOTO = { width: 440, height: 502 };
 
 /**
- * The site's own link preview (decision #77): the homepage headline and
+ * The site's own link preview (decision #81): the homepage headline and
  * subtitle in the page's language, the homepage photo, and the address, in
  * the dark-theme colours the other cards use.
  */

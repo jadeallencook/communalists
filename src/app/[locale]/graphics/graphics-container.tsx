@@ -66,6 +66,7 @@ export function GraphicsContainer({
                         canvasRef={editor.canvasRef}
                         aspect={editor.aspect}
                         ready={editor.ready}
+                        colorsUnreadable={editor.colorsUnreadable}
                         overflow={editor.overflow}
                         alt={editor.alt}
                         save={editor.save}

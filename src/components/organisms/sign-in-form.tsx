@@ -74,7 +74,7 @@ export function SignInForm({
                         </FieldLabel>
                         <Link
                             href="/forgot-password"
-                            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
                         >
                             {t('forgotPassword')}
                         </Link>

@@ -10,7 +10,6 @@ import type { ReactNode } from 'react';
 import foodServe from '@/assets/food-serve.jpg';
 import { Button } from '@/components/atoms/button';
 import { Definition } from '@/components/molecules/definition';
-import { HeroActions } from '@/components/molecules/hero-actions';
 import { CallToAction } from '@/components/organisms/call-to-action';
 import { FeatureGrid } from '@/components/organisms/feature-grid';
 import { HeroBanner } from '@/components/organisms/hero-banner';
@@ -24,24 +23,21 @@ const features = [
 ] as const;
 
 export interface HomePageProps {
-    /** The banner's buttons. The app streams in <HeroActions> for the visitor's session. */
-    heroActions?: ReactNode;
+    /** The banner's search (<HeroSearch>). The app streams it in, filled with the profile's city. */
+    heroSearch?: ReactNode;
     /** The closing "Ready to organize?" band; the app leaves it out for signed-in users. */
     join?: ReactNode;
 }
 
 /** The public landing page. Static, except the session-dependent slots. */
 export function HomePage({
-    heroActions = <HeroActions signedIn={false} />,
+    heroSearch,
     join = <HomeJoinBand />,
 }: HomePageProps) {
     const t = useTranslations('Home');
     // Words marked in the copy (first use on the page only). Each language
     // tags its own words in messages/*.json.
     const words = {
-        network: (text: ReactNode) => (
-            <Definition slug="mutual-aid-network">{text}</Definition>
-        ),
         mutualAid: (text: ReactNode) => (
             <Definition slug="mutual-aid">{text}</Definition>
         ),
@@ -60,7 +56,7 @@ export function HomePage({
                 imageAlt={t('banner.imageAlt')}
                 title={t('banner.title')}
                 subtitle={t.rich('banner.subtitle', words)}
-                action={heroActions}
+                action={heroSearch}
             />
             <FeatureGrid
                 title={t('about.title')}

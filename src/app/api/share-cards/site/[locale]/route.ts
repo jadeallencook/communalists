@@ -7,7 +7,7 @@ import { stripMarkup } from '@/lib/share-cards';
 import { fallbackCard, siteCard } from '../../card';
 
 // GET /api/share-cards/site/{locale} → the site's link-preview image
-// (decision #77): the homepage headline and subtitle in that language, next
+// (decision #81): the homepage headline and subtitle in that language, next
 // to the homepage photo. Nothing personal, so it has no version.
 
 export async function GET(
