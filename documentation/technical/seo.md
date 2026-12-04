@@ -22,7 +22,7 @@ All of this goes through `pageMetadata()` in `src/app/[locale]/page-metadata.ts`
 | `/comrade/{username}` (`noindex`)       | {name} (@{username})                              | Pronouns, city and bio a signed-out visitor sees, or `Profile.metaDescription` | none                                          |
 | `/dictionary/{slug}`                    | {Word}: Meaning and Definition                    | The word's short definition                                                    | `DefinedTerm`                                 |
 | `/dictionary/{letter}`                  | Mutual Aid Dictionary: M                          | `Dictionary.intro`                                                             | none                                          |
-| `/sign-up`, `/sign-in`                  | Create Account, Sign In                           | `metaDescription` in their namespace                                           | none                                          |
+| `/sign-up`, `/sign-in` (`noindex`)      | Create Account, Sign In                           | `metaDescription` in their namespace                                           | none                                          |
 | `/graphics`                             | Free Flyer Maker for Protests and Mutual Aid      | `Graphics.metaDescription` (keywords `Graphics.metaKeywords`, per language)    | `WebApplication` (free, runs in the browser)  |
 
 A search's canonical is the city's path alone: `?radius=` and other filters are the same page to a search engine, so they don't compete with it. Keyword strings use the city's name without its state (`{name}`), because a label's comma would split a keyword in two.
@@ -43,14 +43,16 @@ Built 2026-11-28 ([decision #72](../decisions/072-share-cards-for-profiles-and-o
 ## Kept out of search
 
 - **Not found** ([decision #69](../decisions/069-not-found-pages-general-and-per-kind.md)): unmatched addresses answer **404**. Missing words, organizations and profiles show their own not-found pages but answer **200 with `noindex`** (they find out inside streamed content, after the status is sent). Each has a "… not found" title.
-- **`noindex`**: profiles (`/comrade/…`, decision #31), unlisted or archived organizations, and every signed-in, admin, setup, password and organization-management page.
-- **`robots.txt`** (`src/app/robots.ts`): production allows everything except `/api/` (share cards excepted), `/*/account/`, `/*/admin`, `/*/dashboard` and `/*/auth/` (they redirect signed-out visitors anyway). **Previews and local builds disallow everything**, so a preview URL never competes with communalists.com.
+- **`noindex`**: profiles (`/comrade/…`, decision #31), unlisted or archived organizations, sign-in and sign-up (since 2026-12-04, decision #82), and every signed-in, admin, setup, password and organization-management page.
+- **`robots.txt`** (`src/app/robots.ts`, tested in `robots.test.ts`): production allows everything except `/api/` (share cards excepted), signed-in areas (`/*/account/`, `/*/admin`, `/*/dashboard`, `/*/auth/`, `/*/notifications`) and forms (`/*/sign-in`, `/*/sign-up`, `/*/forgot-password`, `/*/organization/new$`, and an organization's `claim`, `edit` and `members`). Forms were added on 2026-12-04 (decision #82): crawlers were fetching sign-in, sign-up and claim pages in all four languages, each one rendered on request. Every link carries a locale, so `/*/` covers all four; `new$` ends there so handles starting with "new" stay crawlable. **Previews and local builds disallow everything**, so a preview URL never competes with communalists.com, and so a preview's `/robots.txt` never shows the production rules.
+- **GPTBot is disallowed everywhere** (decision #82). It made about 40,000 of 45,000 CDN requests in 12 hours, and a Vercel Firewall rule denies it too. OAI-SearchBot and ChatGPT-User (ChatGPT search and links people open in ChatGPT), Googlebot and Bingbot stay allowed.
+- A path disallowed in `robots.txt` can't show its `noindex` to a crawler. Pages already indexed may stay as bare links until search engines drop them.
 
 ## Sitemap
 
 `/sitemap.xml` (`src/app/sitemap.ts`) lists each address once per language, each with its `hreflang` alternates:
 
-- the home page, `/graphics` and `/sign-up`
+- the home page and `/graphics` (forms like `/sign-up` were dropped on 2026-12-04: they're `noindex` and disallowed)
 - every dictionary word (with its `updatedAt`) and every letter that has words in any language
 - every **listed, active** organization (`getSitemapOrganizations()`, unclaimed ones included)
 - the city search for each city where a listed **local** group is based. There are about 20,000 US cities, and an empty city page is thin content that can hurt the whole site, so we list only cities with groups. Other cities are still reachable by links.

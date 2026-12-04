@@ -7,6 +7,7 @@ import {
     EditOrganizationPage,
     EditOrganizationPageLoading,
 } from '@/components/pages/edit-organization-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { requireAccount } from '@/lib/auth/require-account';
 import {
@@ -36,9 +37,18 @@ export async function generateMetadata(): Promise<Metadata> {
 // Owners and moderators. Reads the session, so it streams behind <Suspense>.
 export default function Page({ params }: Props) {
     return (
-        <Suspense fallback={<EditOrganizationPageLoading />}>
-            <EditServerContainer params={params} />
-        </Suspense>
+        <ClientMessages
+            namespaces={[
+                'LocationField',
+                'Organizations',
+                'Photo',
+                'Profile.username',
+            ]}
+        >
+            <Suspense fallback={<EditOrganizationPageLoading />}>
+                <EditServerContainer params={params} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

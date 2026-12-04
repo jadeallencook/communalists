@@ -10,6 +10,7 @@ import {
     OrganizationPage,
     OrganizationPageLoading,
 } from '@/components/pages/organization-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { getSessionUser } from '@/lib/auth/session';
 import { canBeEndorsed, endorseState } from '@/lib/endorsements';
@@ -140,9 +141,20 @@ function organizationJsonLd(org: Organization, url: string) {
 // The handle and membership are per request, so they stream behind <Suspense>.
 export default function Page({ params }: Props) {
     return (
-        <Suspense fallback={<OrganizationPageLoading />}>
-            <OrganizationContainer params={params} />
-        </Suspense>
+        <ClientMessages
+            namespaces={[
+                'Discussion',
+                'Endorsements',
+                'Membership',
+                'Organizations.page',
+                'Photo.errors',
+                'Photo.moderation',
+            ]}
+        >
+            <Suspense fallback={<OrganizationPageLoading />}>
+                <OrganizationContainer params={params} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

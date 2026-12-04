@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { AdminDefinitionsPageLoading } from '@/components/pages/admin-definitions-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requirePlatformAdmin } from '@/lib/auth/platform-admin';
 import { definitionsTemplateCsv } from '@/lib/definitions/import';
 
@@ -16,9 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // Super users only; everyone else gets the not-found page (features/19).
 export default function Page() {
     return (
-        <Suspense fallback={<AdminDefinitionsPageLoading />}>
-            <ImportServerContainer />
-        </Suspense>
+        <ClientMessages namespaces={['AdminDefinitions']}>
+            <Suspense fallback={<AdminDefinitionsPageLoading />}>
+                <ImportServerContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 
 import { AdminDefinitionEditPage } from '@/components/pages/admin-definition-edit-page';
 import { AdminDefinitionsPageLoading } from '@/components/pages/admin-definitions-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requirePlatformAdmin } from '@/lib/auth/platform-admin';
 import { localize, sortByWord } from '@/lib/definitions';
 import { getDefinitions } from '@/lib/definitions/store';
@@ -17,9 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Page() {
     return (
-        <Suspense fallback={<AdminDefinitionsPageLoading />}>
-            <NewDefinitionContainer />
-        </Suspense>
+        <ClientMessages namespaces={['AdminDefinitions']}>
+            <Suspense fallback={<AdminDefinitionsPageLoading />}>
+                <NewDefinitionContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

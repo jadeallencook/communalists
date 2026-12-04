@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { FindOrganizationsPageLoading } from '@/components/pages/find-organizations-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { redirect } from '@/i18n/navigation';
 import { getSessionUser } from '@/lib/auth/session';
 import {
@@ -110,9 +111,14 @@ export async function generateMetadata({
 // "Finding organizations".
 export default function Page({ params, searchParams }: Props) {
     return (
-        <Suspense fallback={<FindOrganizationsPageLoading />}>
-            <FindServerContainer params={params} searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages namespaces={['Find', 'LocationField', 'Organizations']}>
+            <Suspense fallback={<FindOrganizationsPageLoading />}>
+                <FindServerContainer
+                    params={params}
+                    searchParams={searchParams}
+                />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

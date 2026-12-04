@@ -6,6 +6,7 @@ import {
     DashboardPage,
     DashboardPageLoading,
 } from '@/components/pages/dashboard-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { requireAccount } from '@/lib/auth/require-account';
 import { getReceivedRequests } from '@/lib/comrades/requests';
@@ -31,9 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // to setup. It reads cookies, so it streams behind <Suspense>.
 export default function Page() {
     return (
-        <Suspense fallback={<DashboardPageLoading />}>
-            <DashboardContainer />
-        </Suspense>
+        <ClientMessages namespaces={['Comrades']}>
+            <Suspense fallback={<DashboardPageLoading />}>
+                <DashboardContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 
