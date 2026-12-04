@@ -30,6 +30,7 @@ File names are `NNN-what-it-is-about.md`: a three-digit number (so `ls` lists th
 
 | #                                                                                       | Decision                                                                                           | Date       |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
+| [081](081-site-share-card-per-language.md)                                              | The site's link preview: a share card in each language                                             | 2026-12-02 |
 | [080](080-organization-dashboard-for-members.md)                                        | An organization dashboard for its members                                                          | 2026-11-29 |
 | [079](079-graphics-your-own-colours-and-shorter-pickers.md)                             | Graphics: your own colours (checked for contrast), and shorter pickers                             | 2026-11-29 |
 | [078](078-buttons-capitalize-every-word.md)                                             | Buttons: every word starts with a capital letter                                                   | 2026-11-29 |
