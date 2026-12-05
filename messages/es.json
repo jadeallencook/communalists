@@ -44,7 +44,7 @@
     "Home": {
         "banner": {
             "title": "Así se ve la comunidad",
-            "subtitle": "Encuentra tu comunidad y descubre causas significativas. Conecta con las personas y organizaciones que trabajan para marcar la diferencia. Comparte recursos, participa y crea juntos un cambio duradero.",
+            "subtitle": "Encuentra tu <community>comunidad</community> y descubre causas significativas. Conecta con las personas y <org>organizaciones</org> que trabajan para marcar la diferencia. Comparte recursos, participa y crea juntos un cambio duradero.",
             "imageAlt": "Una voluntaria entrega un plato de comida caliente a un vecino en una comida comunitaria"
         },
         "whatIs": {
@@ -69,8 +69,15 @@
         "cta": "Crear cuenta",
         "about": {
             "title": "Hecho para la ayuda mutua",
-            "body": "Communalists es una plataforma gratuita donde los vecinos se organizan. Crea una <org>organización</org> para tu grupo de ayuda mutua, <toolLibrary>biblioteca de herramientas</toolLibrary> o club comunitario, encuentra grupos cerca de ti y gestiónalos con herramientas hechas para cómo funciona realmente la ayuda mutua.",
+            "body": "Communalists es una plataforma gratuita donde los vecinos se organizan. Crea una organización para tu grupo de ayuda mutua, <toolLibrary>biblioteca de herramientas</toolLibrary> o club comunitario, encuentra grupos cerca de ti y gestiónalos con herramientas hechas para cómo funciona realmente la ayuda mutua.",
             "languages": "Disponible en English, Español, Tiếng Việt y 中文."
+        },
+        "focusAreas": {
+            "title": "En qué trabajan los grupos",
+            "intro": "Cada grupo elige hasta tres áreas de enfoque. Esto es lo que podrías encontrar en cada una. Cada grupo decide lo que hace, así que son ejemplos.",
+            "find": "Ver organizaciones de {area}",
+            "showAll": "Mostrar las {count}",
+            "showFewer": "Mostrar menos"
         },
         "features": {
             "organizations": {
@@ -339,6 +346,27 @@
             "animals": "Animales",
             "environment": "Medio ambiente",
             "other": "Otro"
+        },
+        "focusAreaDescriptions": {
+            "food": "Comestibles gratis, refrigeradores comunitarios, comidas compartidas y huertos que regalan lo que cultivan",
+            "housing": "Sindicatos de inquilinos, apoyo con desalojos y alquiler, refugio y reparaciones del hogar",
+            "health": "Clínicas gratuitas, reducción de daños, grupos de apoyo mutuo en salud mental y suministros médicos",
+            "general": "Grupos que comparten lo que la gente cercana necesite, a menudo con un formulario de solicitudes o un chat de grupo",
+            "education": "Tutorías, clases gratuitas, útiles escolares y clases de idiomas y de computación",
+            "legal": "Clínicas legales gratuitas, talleres sobre tus derechos y abogados de inmigración y de inquilinos",
+            "clothing": "Intercambios de ropa, tiendas gratis, abrigos y zapatos, y ropa de trabajo",
+            "hygiene": "Duchas, lavandería, cortes de pelo y kits de higiene",
+            "faith": "Congregaciones y grupos de fe que organizan comidas, refugios y otros proyectos",
+            "labor": "Centros de trabajadores, sindicatos, fondos de huelga y capacitación laboral",
+            "childcare": "Cuidado de niños compartido, pañales y artículos para bebés, y grupos de madres y padres",
+            "arts": "Clases de arte gratuitas, talleres compartidos y grupos de música y teatro",
+            "transportation": "Viajes a citas, reparación de bicicletas, clubes de autos y pases de transporte público",
+            "environment": "Limpiezas, huertos compartidos, plantación de árboles y grupos por el clima",
+            "animals": "Comida para mascotas, atención veterinaria, rescates y hogares temporales",
+            "lending": "Bibliotecas de herramientas, pequeñas bibliotecas gratuitas, y equipo y materiales para pedir prestados",
+            "hobbies": "Clubes de manualidades, juegos, deportes y otros intereses",
+            "technology": "Dispositivos gratis, reparaciones, acceso a internet y clases de habilidades digitales",
+            "disasterRelief": "Suministros, refugio y limpieza después de incendios, inundaciones y otros desastres"
         },
         "roles": {
             "owner": "Propietario",

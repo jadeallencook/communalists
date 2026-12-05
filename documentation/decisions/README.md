@@ -35,6 +35,7 @@ File names are `NNN-what-it-is-about.md`: a three-digit number (so `ls` lists th
 | [080](080-organization-dashboard-for-members.md)                                        | An organization dashboard for its members                                                          | 2026-11-29 |
 | [079](079-graphics-your-own-colours-and-shorter-pickers.md)                             | Graphics: your own colours (checked for contrast), and shorter pickers                             | 2026-11-29 |
 | [078](078-buttons-capitalize-every-word.md)                                             | Buttons: every word starts with a capital letter                                                   | 2026-11-29 |
+| [077](077-homepage-focus-area-section-with-descriptions.md)                             | Homepage section explaining each focus area, descriptions stored by key                            | 2026-11-28 |
 | [077](077-homepage-what-is-mutual-aid-section.md)                                       | Homepage: a "What is mutual aid?" section under the banner                                         | 2026-11-29 |
 | [077](077-homepage-search-focus-area-and-city.md)                                       | Homepage search: a city and "Find organizations"                                                   | 2026-11-26 |
 | [076](076-graphics-steps-and-layout-specs.md)                                           | Graphics: an editor in steps, layouts as specs, pickers with pictures                              | 2026-11-28 |

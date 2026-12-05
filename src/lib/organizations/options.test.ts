@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    describedFocusAreas,
     FOCUS_AREAS,
     FOCUS_AREAS_BY_USE,
     focusAreasByUse,
@@ -10,6 +11,7 @@ import {
     normalizeWebUrl,
     OFFERED_FOCUS_AREAS,
     REACH_SCOPES,
+    UNDESCRIBED_FOCUS_AREAS,
     MEMBER_LIST_VISIBILITIES,
     VISIBILITIES,
 } from './options';
@@ -101,5 +103,36 @@ describe('focusAreasByUse', () => {
             'housing',
             'health',
         ]);
+    });
+});
+
+describe('describedFocusAreas', () => {
+    it('keeps the /find order and leaves out Other', () => {
+        expect(describedFocusAreas()).not.toContain('other');
+        expect(describedFocusAreas()).toEqual(
+            focusAreasByUse().filter(
+                (area) =>
+                    !(UNDESCRIBED_FOCUS_AREAS as readonly string[]).includes(
+                        area
+                    )
+            )
+        );
+    });
+
+    // Every described area needs a sentence in every language.
+    it('has a description in every language', async () => {
+        for (const locale of ['en', 'es', 'vi', 'zh']) {
+            const messages = (await import(`../../../messages/${locale}.json`))
+                .default as {
+                Organizations: {
+                    focusAreaDescriptions: Record<string, string>;
+                };
+            };
+            for (const area of describedFocusAreas())
+                expect(
+                    messages.Organizations.focusAreaDescriptions[area],
+                    `${locale}: ${area}`
+                ).toBeTruthy();
+        }
     });
 });

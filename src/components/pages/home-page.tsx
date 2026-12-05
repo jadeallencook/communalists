@@ -11,11 +11,18 @@ import type { ReactNode } from 'react';
 import foodServe from '@/assets/food-serve.jpg';
 import { Button } from '@/components/atoms/button';
 import { Definition } from '@/components/molecules/definition';
+import { FOCUS_AREA_ICONS } from '@/components/molecules/focus-area-icons';
 import { CallToAction } from '@/components/organisms/call-to-action';
 import { ExplainerSection } from '@/components/organisms/explainer-section';
 import { FeatureGrid } from '@/components/organisms/feature-grid';
+import { FocusAreaGuide } from '@/components/organisms/focus-area-guide';
 import { HeroBanner } from '@/components/organisms/hero-banner';
 import { Link } from '@/i18n/navigation';
+import { focusAreaHref } from '@/lib/organizations/directory';
+import {
+    describedFocusAreas,
+    FEATURED_FOCUS_AREAS,
+} from '@/lib/organizations/options';
 import { definitionPath } from '@/lib/paths';
 
 const features = [
@@ -41,12 +48,17 @@ export function HomePage({
     join = <HomeJoinBand />,
 }: HomePageProps) {
     const t = useTranslations('Home');
+    const tOrg = useTranslations('Organizations');
     // Words marked in the copy (first use on the page only). Each language
     // tags its own words in messages/*.json. "Mutual aid" isn't marked: the
     // section right under the banner explains it and links to its page.
+    const focusAreas = describedFocusAreas();
     const words = {
         toolLibrary: (text: ReactNode) => (
             <Definition slug="tool-library">{text}</Definition>
+        ),
+        community: (text: ReactNode) => (
+            <Definition slug="community">{text}</Definition>
         ),
         org: (text: ReactNode) => (
             <Definition slug="organization">{text}</Definition>
@@ -79,6 +91,29 @@ export function HomePage({
                         <ArrowRightIcon aria-hidden className="size-4" />
                     </Link>
                 }
+            />
+            {/* Links have no city: /find/organizations sends visitors to their
+                starting city with the filter kept, so this page stays static. */}
+            <FocusAreaGuide
+                title={t('focusAreas.title')}
+                intro={t('focusAreas.intro')}
+                shown={FEATURED_FOCUS_AREAS}
+                showAllLabel={t('focusAreas.showAll', {
+                    count: focusAreas.length,
+                })}
+                showFewerLabel={t('focusAreas.showFewer')}
+                areas={focusAreas.map((area) => {
+                    const label = tOrg(`focusAreas.${area}`);
+                    const Icon = FOCUS_AREA_ICONS[area];
+                    return {
+                        area,
+                        label,
+                        description: tOrg(`focusAreaDescriptions.${area}`),
+                        href: focusAreaHref(area),
+                        linkLabel: t('focusAreas.find', { area: label }),
+                        icon: Icon && <Icon />,
+                    };
+                })}
             />
             <FeatureGrid
                 title={t('about.title')}

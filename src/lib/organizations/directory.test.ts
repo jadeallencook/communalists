@@ -5,6 +5,7 @@ import {
     directoryFilterParams,
     directoryHref,
     filterDirectory,
+    focusAreaHref,
     homeSearchHref,
     nearbyOrganizations,
     parseDirectorySearch,
@@ -258,6 +259,25 @@ describe('directoryHref', () => {
         expect(directoryHref(parseDirectorySearch({ radius: '50' }))).toBe(
             '/find/organizations?radius=50'
         );
+    });
+});
+
+describe('focusAreaHref', () => {
+    it('searches one focus area, from the starting city unless one is given', () => {
+        expect(focusAreaHref('clothing')).toBe(
+            '/find/organizations?focusAreas=clothing'
+        );
+        expect(focusAreaHref('disasterRelief', 'us/ca/oakland')).toBe(
+            '/find/organizations/us/ca/oakland?focusAreas=disasterRelief'
+        );
+    });
+
+    it('round-trips through the search parser', () => {
+        const query = focusAreaHref('food').split('?')[1];
+        expect(
+            parseDirectorySearch(Object.fromEntries(new URLSearchParams(query)))
+                .focusAreas
+        ).toEqual(['food']);
     });
 });
 

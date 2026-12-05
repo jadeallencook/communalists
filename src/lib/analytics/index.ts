@@ -6,6 +6,7 @@
 import type { CommentTargetKind } from '../comments';
 import type { FormatKey, LayoutKey, TemplateKey } from '../graphics';
 import type { NavKey } from '../navigation';
+import type { FocusArea } from '../organizations/options';
 import type { PhotoKind } from '../photos';
 
 /** Umami Cloud website id for communalists.com. Public: it's in the page source. */
@@ -67,6 +68,8 @@ export interface AnalyticsEvents {
         reach: string;
     };
     'browse-organizations': { from: 'hero' | 'dashboard' | 'nearby' };
+    /** A focus area's link in the homepage section: /find/organizations filtered by it. */
+    'browse-focus-area': { area: FocusArea };
     'create-organization': { from: 'dashboard' | 'find' };
     'create-organization-submit': Record<string, never>;
     'sign-up': { from: 'header' | 'hero' };

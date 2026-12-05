@@ -44,7 +44,7 @@
     "Home": {
         "banner": {
             "title": "This is what community looks like",
-            "subtitle": "Find your community and discover meaningful causes. Connect with the people and organizations working to make a difference. Share resources, get involved, and create lasting change together.",
+            "subtitle": "Find your <community>community</community> and discover meaningful causes. Connect with the people and <org>organizations</org> working to make a difference. Share resources, get involved, and create lasting change together.",
             "imageAlt": "A volunteer hands a plate of hot food to a neighbor at a community meal"
         },
         "whatIs": {
@@ -69,8 +69,15 @@
         "cta": "Create account",
         "about": {
             "title": "Built for mutual aid",
-            "body": "Communalists is a free platform where neighbors organize. Start an <org>organization</org> for your mutual aid group, <toolLibrary>tool library</toolLibrary> or community club, find groups near you, and run them with tools made for how mutual aid actually works.",
+            "body": "Communalists is a free platform where neighbors organize. Start an organization for your mutual aid group, <toolLibrary>tool library</toolLibrary> or community club, find groups near you, and run them with tools made for how mutual aid actually works.",
             "languages": "Available in English, Español, Tiếng Việt and 中文."
+        },
+        "focusAreas": {
+            "title": "What groups work on",
+            "intro": "Every group picks up to three focus areas. Here is what you might find under each one. Each group decides what it does, so these are examples.",
+            "find": "Find {area} organizations",
+            "showAll": "Show all {count}",
+            "showFewer": "Show fewer"
         },
         "features": {
             "organizations": {
@@ -339,6 +346,27 @@
             "animals": "Animals",
             "environment": "Environment",
             "other": "Other"
+        },
+        "focusAreaDescriptions": {
+            "food": "Free groceries, free fridges, shared meals, and gardens that give away what they grow",
+            "housing": "Tenant unions, eviction and rent support, shelter, and home repairs",
+            "health": "Free clinics, harm reduction, peer mental health groups, and medical supplies",
+            "general": "Groups that share whatever people nearby need, often through a request form or group chat",
+            "education": "Tutoring, free classes, school supplies, and language and computer lessons",
+            "legal": "Free legal clinics, know-your-rights trainings, and immigration and tenant lawyers",
+            "clothing": "Clothing swaps, free stores, coats and shoes, and workwear",
+            "hygiene": "Showers, laundry, haircuts and hygiene kits",
+            "faith": "Congregations and faith groups that run meals, shelters and other projects",
+            "labor": "Worker centers, unions, strike funds and job training",
+            "childcare": "Shared babysitting, diapers and baby supplies, and parent groups",
+            "arts": "Free art classes, shared studios, and music and theater groups",
+            "transportation": "Rides to appointments, bike repair, car clubs, and transit passes",
+            "environment": "Cleanups, shared gardens, tree planting and climate groups",
+            "animals": "Pet food, vet care, rescues and foster homes",
+            "lending": "Tool libraries, little free libraries, and gear and equipment to borrow",
+            "hobbies": "Clubs for crafts, games, sports and other interests",
+            "technology": "Free devices, repairs, internet access, and digital skills classes",
+            "disasterRelief": "Supplies, shelter and cleanup after fires, floods and other disasters"
         },
         "roles": {
             "owner": "Owner",
