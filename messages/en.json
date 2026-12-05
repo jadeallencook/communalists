@@ -44,13 +44,13 @@
     "Home": {
         "banner": {
             "title": "This is what community looks like",
-            "subtitle": "Find your community and discover meaningful causes. Connect with the people and organizations working to make a difference. Share resources, get involved, and create lasting change together.",
+            "subtitle": "Find your <community>community</community> and discover meaningful causes. Connect with the people and <org>organizations</org> working to make a difference. Share resources, get involved, and create lasting change together.",
             "imageAlt": "A volunteer hands a plate of hot food to a neighbor at a community meal"
         },
         "cta": "Create account",
         "about": {
             "title": "Built for mutual aid",
-            "body": "Communalists is a free platform where neighbors organize. Start an <org>organization</org> for your <mutualAid>mutual aid</mutualAid> group, <toolLibrary>tool library</toolLibrary> or community club, find groups near you, and run them with tools made for how mutual aid actually works.",
+            "body": "Communalists is a free platform where neighbors organize. Start an organization for your <mutualAid>mutual aid</mutualAid> group, <toolLibrary>tool library</toolLibrary> or community club, find groups near you, and run them with tools made for how mutual aid actually works.",
             "languages": "Available in English, Español, Tiếng Việt and 中文."
         },
         "focusAreas": {

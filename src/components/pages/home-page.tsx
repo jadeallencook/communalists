@@ -53,6 +53,9 @@ export function HomePage({
         toolLibrary: (text: ReactNode) => (
             <Definition slug="tool-library">{text}</Definition>
         ),
+        community: (text: ReactNode) => (
+            <Definition slug="community">{text}</Definition>
+        ),
         org: (text: ReactNode) => (
             <Definition slug="organization">{text}</Definition>
         ),

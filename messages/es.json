@@ -44,13 +44,13 @@
     "Home": {
         "banner": {
             "title": "Así se ve la comunidad",
-            "subtitle": "Encuentra tu comunidad y descubre causas significativas. Conecta con las personas y organizaciones que trabajan para marcar la diferencia. Comparte recursos, participa y crea juntos un cambio duradero.",
+            "subtitle": "Encuentra tu <community>comunidad</community> y descubre causas significativas. Conecta con las personas y <org>organizaciones</org> que trabajan para marcar la diferencia. Comparte recursos, participa y crea juntos un cambio duradero.",
             "imageAlt": "Una voluntaria entrega un plato de comida caliente a un vecino en una comida comunitaria"
         },
         "cta": "Crear cuenta",
         "about": {
             "title": "Hecho para la ayuda mutua",
-            "body": "Communalists es una plataforma gratuita donde los vecinos se organizan. Crea una <org>organización</org> para tu grupo de <mutualAid>ayuda mutua</mutualAid>, <toolLibrary>biblioteca de herramientas</toolLibrary> o club comunitario, encuentra grupos cerca de ti y gestiónalos con herramientas hechas para cómo funciona realmente la ayuda mutua.",
+            "body": "Communalists es una plataforma gratuita donde los vecinos se organizan. Crea una organización para tu grupo de <mutualAid>ayuda mutua</mutualAid>, <toolLibrary>biblioteca de herramientas</toolLibrary> o club comunitario, encuentra grupos cerca de ti y gestiónalos con herramientas hechas para cómo funciona realmente la ayuda mutua.",
             "languages": "Disponible en English, Español, Tiếng Việt y 中文."
         },
         "focusAreas": {

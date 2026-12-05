@@ -44,13 +44,13 @@
     "Home": {
         "banner": {
             "title": "这就是社区的样子",
-            "subtitle": "找到你的社区，发现有意义的事业。与致力于带来改变的人们和组织建立联系。分享资源，积极参与，共同创造持久的改变。",
+            "subtitle": "找到你的<community>社区</community>，发现有意义的事业。与致力于带来改变的人们和<org>组织</org>建立联系。分享资源，积极参与，共同创造持久的改变。",
             "imageAlt": "一位志愿者在社区聚餐中将一盘热饭递给邻居"
         },
         "cta": "创建账户",
         "about": {
             "title": "为互助而建",
-            "body": "Communalists 是一个免费平台，让邻里组织起来。为你的<mutualAid>互助</mutualAid>小组、<toolLibrary>工具图书馆</toolLibrary>或社区俱乐部创建<org>组织</org>，寻找附近的团体，并用专为互助实际运作方式打造的工具来管理它们。",
+            "body": "Communalists 是一个免费平台，让邻里组织起来。为你的<mutualAid>互助</mutualAid>小组、<toolLibrary>工具图书馆</toolLibrary>或社区俱乐部创建组织，寻找附近的团体，并用专为互助实际运作方式打造的工具来管理它们。",
             "languages": "提供 English、Español、Tiếng Việt 和中文版本。"
         },
         "focusAreas": {
