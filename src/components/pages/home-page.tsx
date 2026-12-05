@@ -1,4 +1,5 @@
 import {
+    ArrowRightIcon,
     BookOpenIcon,
     CalendarDaysIcon,
     ClipboardListIcon,
@@ -12,6 +13,7 @@ import { Button } from '@/components/atoms/button';
 import { Definition } from '@/components/molecules/definition';
 import { FOCUS_AREA_ICONS } from '@/components/molecules/focus-area-icons';
 import { CallToAction } from '@/components/organisms/call-to-action';
+import { ExplainerSection } from '@/components/organisms/explainer-section';
 import { FeatureGrid } from '@/components/organisms/feature-grid';
 import { FocusAreaGuide } from '@/components/organisms/focus-area-guide';
 import { HeroBanner } from '@/components/organisms/hero-banner';
@@ -21,6 +23,7 @@ import {
     describedFocusAreas,
     FEATURED_FOCUS_AREAS,
 } from '@/lib/organizations/options';
+import { definitionPath } from '@/lib/paths';
 
 const features = [
     { id: 'organizations', icon: UsersIcon },
@@ -28,6 +31,9 @@ const features = [
     { id: 'library', icon: BookOpenIcon },
     { id: 'planning', icon: CalendarDaysIcon },
 ] as const;
+
+/** The "What is mutual aid?" points, in order. */
+const mutualAidPoints = ['everyone', 'members', 'local'] as const;
 
 export interface HomePageProps {
     /** The banner's search (<HeroSearch>). The app streams it in, filled with the profile's city. */
@@ -44,12 +50,10 @@ export function HomePage({
     const t = useTranslations('Home');
     const tOrg = useTranslations('Organizations');
     // Words marked in the copy (first use on the page only). Each language
-    // tags its own words in messages/*.json.
+    // tags its own words in messages/*.json. "Mutual aid" isn't marked: the
+    // section right under the banner explains it and links to its page.
     const focusAreas = describedFocusAreas();
     const words = {
-        mutualAid: (text: ReactNode) => (
-            <Definition slug="mutual-aid">{text}</Definition>
-        ),
         toolLibrary: (text: ReactNode) => (
             <Definition slug="tool-library">{text}</Definition>
         ),
@@ -69,6 +73,24 @@ export function HomePage({
                 title={t('banner.title')}
                 subtitle={t.rich('banner.subtitle', words)}
                 action={heroSearch}
+            />
+            <ExplainerSection
+                title={t('whatIs.title')}
+                intro={t('whatIs.body')}
+                points={mutualAidPoints.map((id) => ({
+                    id,
+                    title: t(`whatIs.points.${id}.title`),
+                    body: t(`whatIs.points.${id}.body`),
+                }))}
+                action={
+                    <Link
+                        href={definitionPath('mutual-aid')}
+                        className="inline-flex w-fit items-center gap-2 rounded-sm font-medium underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    >
+                        {t('whatIs.readMore')}
+                        <ArrowRightIcon aria-hidden className="size-4" />
+                    </Link>
+                }
             />
             {/* Links have no city: /find/organizations sends visitors to their
                 starting city with the filter kept, so this page stays static. */}

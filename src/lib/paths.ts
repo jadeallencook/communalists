@@ -13,8 +13,12 @@
 //   /comrade/{username}/comrades            their comrades
 //   /notifications                          the signed-in person's inbox
 //   /graphics                               making a flyer or social post
+//   /dictionary/{slug}                      one dictionary word
 //
 // Old addresses (/org/…, /find/us/…) redirect here (next.config.ts).
+
+/** One dictionary word's page: /dictionary/mutual-aid. */
+export const definitionPath = (slug: string) => `/dictionary/${slug}`;
 
 /** Making graphics ("Make some propaganda", decision #75). */
 export const GRAPHICS_PATH = '/graphics';
