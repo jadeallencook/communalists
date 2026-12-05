@@ -15,7 +15,7 @@ On macOS, Java is `brew install openjdk@21`; follow the `sudo ln -sfn …` line 
 ## 2. Set up the project
 
 ```sh
-git clone https://github.com/jadeallencook/communalists.git
+git clone https://github.com/techletariats/communalists.git
 cd communalists
 nvm install        # Node from .nvmrc (24.x)
 corepack enable    # once per machine; provides the pnpm version pinned in package.json

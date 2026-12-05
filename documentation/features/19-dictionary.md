@@ -1,6 +1,6 @@
 # 19 · Dictionary
 
-Many visitors don't know words like "mutual aid", "solidarity" or "tenant union". The dictionary explains each word once, in plain language, on a page anyone can open and share. Organizers can send the link when someone asks "what does that mean?", and our own pages can point to it. Planned in [issue #140](https://github.com/jadeallencook/communalists/issues/140) and agreed with the user on 2026-11-26 ([decision #53](../decisions/053-dictionary-shareable-definitions-super-users-manage.md)).
+Many visitors don't know words like "mutual aid", "solidarity" or "tenant union". The dictionary explains each word once, in plain language, on a page anyone can open and share. Organizers can send the link when someone asks "what does that mean?", and our own pages can point to it. Planned in [issue #140](https://github.com/techletariats/communalists/issues/140) and agreed with the user on 2026-11-26 ([decision #53](../decisions/053-dictionary-shareable-definitions-super-users-manage.md)).
 
 **Status:** phases 1 and 2 built 2026-11-26; phase 3 (the discussion) built 2026-11-27. **Next:** resources.
 
