@@ -53,7 +53,10 @@ export function FindOrganizationsPage({
             </header>
 
             <div className="grid gap-10 lg:grid-cols-[18rem_1fr]">
-                <aside className="lg:sticky lg:top-20 lg:self-start">
+                {/* Sticky on large screens, so it can't be taller than the
+                window: once the chips open, it scrolls on its own (the
+                padding keeps focus rings from being cut off at its edges). */}
+                <aside className="lg:sticky lg:top-20 lg:-m-1 lg:max-h-[calc(100dvh-6.5rem)] lg:self-start lg:overflow-y-auto lg:p-1">
                     {filters}
                 </aside>
 
