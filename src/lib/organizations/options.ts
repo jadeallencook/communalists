@@ -88,6 +88,24 @@ export const focusAreasByUse = (): FocusArea[] => {
     return [...OFFERED_FOCUS_AREAS].sort((a, b) => rank(a) - rank(b));
 };
 
+/**
+ * Focus areas without a description (Organizations.focusAreaDescriptions.*):
+ * "Other" says nothing a sentence could explain. Left out of the homepage's
+ * focus area section.
+ */
+export const UNDESCRIBED_FOCUS_AREAS = ['other'] as const;
+export type DescribedFocusArea = Exclude<
+    FocusArea,
+    (typeof UNDESCRIBED_FOCUS_AREAS)[number]
+>;
+
+const isDescribed = (area: FocusArea): area is DescribedFocusArea =>
+    !(UNDESCRIBED_FOCUS_AREAS as readonly FocusArea[]).includes(area);
+
+/** Offered focus areas that have a description, most common first. */
+export const describedFocusAreas = (): DescribedFocusArea[] =>
+    focusAreasByUse().filter(isDescribed);
+
 /** Enough to say what a group does without ticking every box to show up everywhere. */
 export const MAX_FOCUS_AREAS = 3;
 
