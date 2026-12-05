@@ -2,7 +2,7 @@
 // can't go stale; decision #46 dropped the hand-bumped version number).
 // next.config.ts puts it in an env var at build time.
 
-export const REPOSITORY_URL = 'https://github.com/jadeallencook/communalists';
+export const REPOSITORY_URL = 'https://github.com/techletariats/communalists';
 
 export interface BuildInfo {
     /** Short commit hash, or null outside Vercel (local dev and builds). */
