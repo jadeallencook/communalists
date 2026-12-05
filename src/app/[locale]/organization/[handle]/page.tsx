@@ -10,6 +10,7 @@ import {
     OrganizationPage,
     OrganizationPageLoading,
 } from '@/components/pages/organization-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { getSessionUser } from '@/lib/auth/session';
 import { canBeEndorsed, endorseState } from '@/lib/endorsements';
@@ -37,7 +38,6 @@ import {
 import { handleProblem } from '@/lib/organizations/handle';
 import { getPlace } from '@/lib/places';
 import { isSupportedCountry } from '@/lib/places/types';
-import { makeUnclaimedProblem } from '@/lib/organizations/lifecycle';
 import { phoneForDisplay } from '@/lib/phone';
 import { getComradeUids } from '@/lib/comrades/store';
 import { profileViewer, visiblePhoto } from '@/lib/profiles';
@@ -48,7 +48,6 @@ import { shareCardPath, shareCardVersion } from '@/lib/share-cards';
 import { getSiteUrl } from '@/lib/site';
 import { socialUrl } from '@/lib/socials';
 
-import { makeUnclaimedAction } from './actions';
 import { JsonLd } from '../../json-ld';
 import type { Locale } from '@/i18n/routing';
 
@@ -142,9 +141,20 @@ function organizationJsonLd(org: Organization, url: string) {
 // The handle and membership are per request, so they stream behind <Suspense>.
 export default function Page({ params }: Props) {
     return (
-        <Suspense fallback={<OrganizationPageLoading />}>
-            <OrganizationContainer params={params} />
-        </Suspense>
+        <ClientMessages
+            namespaces={[
+                'Discussion',
+                'Endorsements',
+                'Membership',
+                'Organizations.page',
+                'Photo.errors',
+                'Photo.moderation',
+            ]}
+        >
+            <Suspense fallback={<OrganizationPageLoading />}>
+                <OrganizationContainer params={params} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 
@@ -344,21 +354,6 @@ async function OrganizationContainer({ params }: Pick<Props, 'params'>) {
                             hasPhoto={!!org.photo}
                         />
                     ) : undefined
-                }
-                makeUnclaimed={
-                    // Shown only when it would work; the action checks again.
-                    makeUnclaimedProblem({
-                        platformAdmin: isPlatformAdmin(user?.uid),
-                        role,
-                        unclaimed: false,
-                        activeMembers: active.length,
-                    }) === null
-                        ? {
-                              orgId: org.id,
-                              locale,
-                              formAction: makeUnclaimedAction,
-                          }
-                        : undefined
                 }
                 pendingRequests={
                     isStaff(role)

@@ -9,7 +9,11 @@ export interface SiteFooterProps {
     build?: BuildInfo;
 }
 
-const linkClass = 'underline-offset-4 hover:text-foreground hover:underline';
+/** The collective that builds Communalists. */
+const TECHLETARIATS_URL = 'https://techletariats.com';
+
+// Underlined at rest: clickable text must look clickable (accessibility.md).
+const linkClass = 'underline underline-offset-4 hover:text-foreground';
 
 /** Bottom of every page: who built it, the dictionary, the open-source link, and the running commit. */
 export function SiteFooter({ build }: SiteFooterProps) {
@@ -19,7 +23,14 @@ export function SiteFooter({ build }: SiteFooterProps) {
         <footer className="border-t">
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
                 <p>
-                    {t('developedBy')} · {t('region')} · {t('established')}
+                    {t.rich('developedBy', {
+                        link: (chunks) => (
+                            <a href={TECHLETARIATS_URL} className={linkClass}>
+                                {chunks}
+                            </a>
+                        ),
+                    })}{' '}
+                    · {t('region')} · {t('established')}
                 </p>
                 <p>
                     <Link href="/dictionary" className={linkClass}>

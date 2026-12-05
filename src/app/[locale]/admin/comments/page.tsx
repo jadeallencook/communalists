@@ -3,6 +3,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { AdminCommentsPageLoading } from '@/components/pages/admin-comments-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requirePlatformAdmin } from '@/lib/auth/platform-admin';
 import {
     definitionHref,
@@ -28,9 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
 // (documentation/features/20-comments.md → Moderation).
 export default function Page() {
     return (
-        <Suspense fallback={<AdminCommentsPageLoading />}>
-            <ReportsContainer />
-        </Suspense>
+        <ClientMessages
+            namespaces={['AdminComments', 'Discussion.errors', 'Membership']}
+        >
+            <Suspense fallback={<AdminCommentsPageLoading />}>
+                <ReportsContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

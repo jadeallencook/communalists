@@ -6,6 +6,7 @@
 //                                           comrades and events later). What
 //                                           follows the kind is up to the kind.
 //   /organization/{handle}                  one organization
+//   /organization/{handle}/dashboard        its members' home (decision #80)
 //   /organization/{handle}/{page}           its pages and, later, its tools
 //                                           (/organization/{handle}/events/{slug})
 //   /comrade/{username}                     one person
@@ -43,7 +44,7 @@ export const comradesPath = (username: string) =>
 export const NOTIFICATIONS_PATH = '/notifications';
 
 /** An organization's pages that live under its address. */
-export type OrganizationPage = 'edit' | 'members' | 'claim';
+export type OrganizationPage = 'dashboard' | 'edit' | 'members' | 'claim';
 
 /** An organization's page: /organization/{handle}, or one of its own pages under it. */
 export const organizationPath = (handle: string, page?: OrganizationPage) =>

@@ -7,6 +7,7 @@ import {
     ClaimOrganizationPage,
     ClaimOrganizationPageLoading,
 } from '@/components/pages/claim-organization-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requireAccount } from '@/lib/auth/require-account';
 import { getOrganizationByHandleFresh } from '@/lib/organizations';
 import { getClaimRequestFresh } from '@/lib/organizations/claim-store';
@@ -28,9 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // Signed in, for unclaimed organizations only. Streams behind <Suspense>.
 export default function Page({ params }: Props) {
     return (
-        <Suspense fallback={<ClaimOrganizationPageLoading />}>
-            <ClaimContainer params={params} />
-        </Suspense>
+        <ClientMessages namespaces={['Claim']}>
+            <Suspense fallback={<ClaimOrganizationPageLoading />}>
+                <ClaimContainer params={params} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

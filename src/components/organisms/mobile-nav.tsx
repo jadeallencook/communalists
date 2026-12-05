@@ -205,7 +205,10 @@ export function MobileNav({
                                 <li key={org.handle}>
                                     <SheetClose asChild>
                                         <Link
-                                            href={organizationPath(org.handle)}
+                                            href={organizationPath(
+                                                org.handle,
+                                                'dashboard'
+                                            )}
                                             className={rowClass}
                                         >
                                             <UsersRoundIcon aria-hidden />

@@ -6,6 +6,7 @@ import {
     ResetPasswordPage,
     ResetPasswordPageLoading,
 } from '@/components/pages/reset-password-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { IdentityToolkitError } from '@/lib/auth/identity-toolkit';
 import { verifyPasswordResetCode } from '@/lib/auth/password-reset';
 import { linkProblemFor } from '@/lib/validation/reset-password';
@@ -31,9 +32,11 @@ export default function Page({
     searchParams,
 }: PageProps<'/[locale]/auth/action'>) {
     return (
-        <Suspense fallback={<ResetPasswordPageLoading />}>
-            <AuthActionContainer searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages namespaces={['LinkProblem', 'ResetPassword']}>
+            <Suspense fallback={<ResetPasswordPageLoading />}>
+                <AuthActionContainer searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

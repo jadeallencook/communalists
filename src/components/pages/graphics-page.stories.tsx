@@ -37,6 +37,14 @@ const meta = {
                 setLayout={fn()}
                 palette="rose"
                 setPalette={fn()}
+                customColors={{
+                    background: '#FFE4EA',
+                    text: '#3B0A1A',
+                    accent: '#A3123A',
+                }}
+                setCustomColor={fn()}
+                fixColor={fn()}
+                colorProblems={[]}
                 graphicLocale="en"
                 setGraphicLocale={fn()}
                 content={SAMPLE_CONTENT}

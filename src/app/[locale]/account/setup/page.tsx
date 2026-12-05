@@ -6,6 +6,7 @@ import {
     AccountSetupPage,
     AccountSetupPageLoading,
 } from '@/components/pages/account-setup-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isSetupComplete, safeNextPath } from '@/lib/account-setup';
 import { getSessionUser } from '@/lib/auth/session';
 import { isSupportedCountry } from '@/lib/places/types';
@@ -25,9 +26,18 @@ export default function Page({
     searchParams,
 }: PageProps<'/[locale]/account/setup'>) {
     return (
-        <Suspense fallback={<AccountSetupPageLoading />}>
-            <AccountSetupContainer searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages
+            namespaces={[
+                'AccountSetup',
+                'LocationField',
+                'Organizations',
+                'Profile.username',
+            ]}
+        >
+            <Suspense fallback={<AccountSetupPageLoading />}>
+                <AccountSetupContainer searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

@@ -7,6 +7,7 @@ import {
     ProfilePage,
     ProfilePageLoading,
 } from '@/components/pages/profile-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { getSessionUser } from '@/lib/auth/session';
 import { acceptsRequestsFrom, comradeStateWith } from '@/lib/comrades';
@@ -76,9 +77,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // only receives what this viewer may see. Design: features/17-profiles.md.
 export default function Page({ params }: Props) {
     return (
-        <Suspense fallback={<ProfilePageLoading />}>
-            <ProfileServerContainer params={params} />
-        </Suspense>
+        <ClientMessages
+            namespaces={[
+                'Comrades',
+                'Membership',
+                'Photo.errors',
+                'Photo.moderation',
+            ]}
+        >
+            <Suspense fallback={<ProfilePageLoading />}>
+                <ProfileServerContainer params={params} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

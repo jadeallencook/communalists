@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-26
 **Status:** Accepted
-**Context:** [Issue #140](https://github.com/jadeallencook/communalists/issues/140). Many visitors don't know words like "mutual aid" or "tenant union". Explaining them once, on a page anyone can share, helps every page and gives organizers a link to send. The issue settled most of the design (super users write, all four languages, no history, comments later, room for resources); the user chose the rest when phase 1 was built.
+**Context:** [Issue #140](https://github.com/techletariats/communalists/issues/140). Many visitors don't know words like "mutual aid" or "tenant union". Explaining them once, on a page anyone can share, helps every page and gives organizers a link to send. The issue settled most of the design (super users write, all four languages, no history, comments later, room for resources); the user chose the rest when phase 1 was built.
 **Decision:**
 
 - Words live in `definitions/{slug}` with text in all four languages, `related` slugs and typed `resources`, read through one schema that fills in defaults, so new sections never need a migration. Comments will be a subcollection.
