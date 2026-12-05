@@ -1,6 +1,6 @@
 # 19 · Dictionary
 
-Many visitors don't know words like "mutual aid", "solidarity" or "tenant union". The dictionary explains each word once, in plain language, on a page anyone can open and share. Organizers can send the link when someone asks "what does that mean?", and our own pages can point to it. Planned in [issue #140](https://github.com/jadeallencook/communalists/issues/140) and agreed with the user on 2026-11-26 ([decision #53](../decisions/053-dictionary-shareable-definitions-super-users-manage.md)).
+Many visitors don't know words like "mutual aid", "solidarity" or "tenant union". The dictionary explains each word once, in plain language, on a page anyone can open and share. Organizers can send the link when someone asks "what does that mean?", and our own pages can point to it. Planned in [issue #140](https://github.com/techletariats/communalists/issues/140) and agreed with the user on 2026-11-26 ([decision #53](../decisions/053-dictionary-shareable-definitions-super-users-manage.md)).
 
 **Status:** phases 1 and 2 built 2026-11-26; phase 3 (the discussion) built 2026-11-27. **Next:** resources.
 
@@ -124,7 +124,7 @@ All writes go through the Admin SDK (`saveDefinition` in `src/lib/definitions/st
 
 ## Marked words (`<Definition>`)
 
-Words in our own copy can point to the dictionary. Built 2026-11-26: the homepage marks **mutual aid networks**, **organization**, **mutual aid** and **tool library**. The user chose hover for the definition and a click for the page, over the issue's plan of a popover that opens on click ([decision #55](../decisions/055-marked-words-hover-tooltip-click-opens-page.md)).
+Words in our own copy can point to the dictionary. Built 2026-11-26: the homepage marks **organization**, **mutual aid** and **tool library**. (It also marked **mutual aid networks** in the hero subtitle until the 2026-11-28 rewrite dropped that phrase.) The user chose hover for the definition and a click for the page, over the issue's plan of a popover that opens on click ([decision #55](../decisions/055-marked-words-hover-tooltip-click-opens-page.md)).
 
 - **What people see:** the word has a dotted underline (an ordinary link's is solid; it turns solid on hover or focus). **Hovering or keyboard focus** shows a tooltip with the word, its short definition and "Select to read more". **Choosing it** (click, tap or Enter) opens `/dictionary/{slug}`. On phones there's no hover, so a tap goes straight to the page, which has the same text.
 - **Accessibility:** it's a real link, so it's in the Tab order and named by its own text. The tooltip opens on focus as well as hover, is read as the link's description (`aria-describedby`), stays open while the pointer moves onto it, and closes with Escape without moving focus (WCAG 1.4.13). It has `lang` for its text and no animation under reduced motion. Mark only a word's first use on a page, and never inside headings or buttons.

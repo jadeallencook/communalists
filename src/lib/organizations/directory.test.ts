@@ -6,6 +6,7 @@ import {
     directoryHref,
     filterDirectory,
     focusAreaHref,
+    homeSearchHref,
     nearbyOrganizations,
     parseDirectorySearch,
     type DirectoryFilters,
@@ -277,6 +278,34 @@ describe('focusAreaHref', () => {
             parseDirectorySearch(Object.fromEntries(new URLSearchParams(query)))
                 .focusAreas
         ).toEqual(['food']);
+    });
+});
+
+describe('homeSearchHref', () => {
+    const startingSlug = 'us/ca/san-francisco';
+
+    it('starts from the starting city when nothing is chosen', () => {
+        expect(homeSearchHref({ startingSlug })).toBe(
+            '/find/organizations/us/ca/san-francisco'
+        );
+    });
+
+    it('uses the chosen city', () => {
+        expect(
+            homeSearchHref({
+                place: { country: 'US', id: '5378538', slug: 'us/ca/oakland' },
+                startingSlug,
+            })
+        ).toBe('/find/organizations/us/ca/oakland');
+    });
+
+    it('falls back to placeId when the city has no path', () => {
+        expect(
+            homeSearchHref({
+                place: { country: 'US', id: '5378538', slug: '' },
+                startingSlug,
+            })
+        ).toBe('/find/organizations?country=US&placeId=5378538');
     });
 });
 

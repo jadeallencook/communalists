@@ -2,7 +2,7 @@
 
 The heart of the platform: people create, find and join **organizations**, and an organization's tools only work for its members. This is the rebuild's design, agreed with the user on 2026-11-22 ([decision #22](../decisions/022-organizations-design-handles-roles-limits.md)). It replaces the prototype's single hard-coded organization ([08](08-organizations-and-membership.md)). Read 08's "Gaps" for what went wrong there.
 
-**Status:** phase 1 built 2026-11-22; the logo upload 2026-11-27 ([decision #71](../decisions/071-profile-photos-and-organization-logos-cropped-in-browser-firebase-storage.md)). Phase 2 (finding, joining, moderating members) and editing built 2026-11-23. See "Built" at the end. **Unclaimed organizations** (added by super users, with no owner until a group claims them) are in [18](18-unclaimed-organizations.md).
+**Status:** phase 1 built 2026-11-22; the logo upload 2026-11-27 ([decision #71](../decisions/071-profile-photos-and-organization-logos-cropped-in-browser-firebase-storage.md)). Phase 2 (finding, joining, moderating members) and editing built 2026-11-23; the organization dashboard 2026-11-29. See "Built" at the end. **Unclaimed organizations** (added by super users, with no owner until a group claims them) are in [18](18-unclaimed-organizations.md).
 
 ## What an organization has
 
@@ -62,7 +62,7 @@ General · Food · Housing · Transportation · Technology · Health · Childcar
 
 Decided 2026-11-27 ([decision #63](../decisions/063-url-scheme-find-kinds-and-organization-addresses.md)). Every link is built with `src/lib/paths.ts`, never spelled by hand.
 
-- **One organization:** `/organization/{handle}`, with its own pages under it (`/edit`, `/members`, `/claim`). **Tools go under it too**, when they're built: `/organization/{handle}/events/{slug}`, `/organization/{handle}/requests`. Tool data belongs to one organization, so the address matches how access is checked.
+- **One organization:** `/organization/{handle}`, with its own pages under it (`/dashboard`, `/edit`, `/members`, `/claim`). **Tools go under it too**, when they're built: `/organization/{handle}/events/{slug}`, `/organization/{handle}/requests`. Tool data belongs to one organization, so the address matches how access is checked.
 - **Searching:** `/find/{kind}/…`, today only `/find/organizations/{country}/{region}/{city}`. Comrades and events will get `/find/comrades/…` and `/find/events/…`, each its own route with whatever follows the kind. Plain `/find` goes to `/find/organizations` for now.
 - **Old addresses** (`/org/…` until 2026-11-27, and `/find/{country}/…`) redirect permanently, query string kept (`next.config.ts`). Keep these redirects: printed flyers and QR codes still use them.
 
@@ -70,7 +70,7 @@ Decided 2026-11-27 ([decision #63](../decisions/063-url-scheme-find-kinds-and-or
 
 `/find/organizations` (public, in all four languages) and a preview on the dashboard. Only **listed, active** organizations appear ([decision #26](../decisions/026-find-organizations-page-distance-filters-in-url.md)).
 
-- **From a city, always in the URL** ([decision #52](../decisions/052-find-always-has-a-city-profile-or-default.md)): plain `/find/organizations` redirects to the visitor's starting city, keeping any filters. That's a signed-in visitor's profile city, otherwise **San Francisco** (`DEFAULT_PLACE` in `src/lib/organizations/directory.ts`, the one place to change it; a test checks its slug). `startingCitySlug` (`src/lib/organizations/starting-city.ts`) picks it. The homepage banner's main button, **Browse organizations**, links straight there. There's no "starting point" note any more: every search has a city in the URL, as if chosen.
+- **From a city, always in the URL** ([decision #52](../decisions/052-find-always-has-a-city-profile-or-default.md)): plain `/find/organizations` redirects to the visitor's starting city, keeping any filters. That's a signed-in visitor's profile city, otherwise **San Francisco** (`DEFAULT_PLACE` in `src/lib/organizations/directory.ts`, the one place to change it; a test checks its slug). `startingCitySlug` (`src/lib/organizations/starting-city.ts`) picks it. The homepage banner's search ([decision #77](../decisions/077-homepage-search-focus-area-and-city.md)) goes there too: **Find organizations** opens `/find/organizations` on the chosen city (the box starts on the starting city, so San Francisco when signed out), with the default filters (`homeSearchHref`); focus areas are picked on `/find`. When `/find/organizations` is reached again with a different search (the homepage, back/forward, a link), its filter form resets to match the URL, because Next keeps the page and its checkboxes alive between visits (see [architecture](../technical/architecture.md) → Cache Components). There's no "starting point" note any more: every search has a city in the URL, as if chosen.
 - **Typing in the city box doesn't search.** The filter form reports every change, typing included, so the page only navigates when the city or a filter actually changes. A newly chosen city's path comes from the place search (`slug`). The first `/find/organizations` URL release (2026-11-26) took the path from the city already on the page, so a typing event right after choosing a city sent visitors back to the old one.
 - **Distance** (5, 10, 25, 50 or 100 mi; 25 by default) applies to **local** groups: every local group **based** within that distance shows, closest first. The group's own service radius isn't checked (the user's call, 2026-11-23: more results, and people can judge for themselves). This replaces the earlier plan of checking each group's radius.
 - **Nationwide** groups show when they're based in the visitor's country, and **international** groups always. Both are sorted biggest first.
@@ -98,14 +98,14 @@ The join area on a group's page depends on the viewer (`joinState` in `src/lib/o
 | Group that takes requests | **Ask to join**, then "Request sent" with **Cancel request**                             |
 | Invite-only group         | "This group is invite only." (inviting comes later)                                      |
 | Banned                    | "You can't join this group." The policy doesn't matter                                   |
-| Member                    | **Leave group** in the members' space, after a confirmation                              |
+| Member                    | **Leave group** in the members' space, after a confirmation, and **Open dashboard**      |
 
 - Joining needs a finished account (the name is shown to the group); otherwise it goes to account setup and back.
 - **The last owner can't leave.** They make someone else an owner first (on the members page), then leave.
 
 ## Moderating members
 
-Owners and moderators get **Manage members** (with the number of open requests) in the members' space, leading to `/organization/{handle}/members`: **Requests** (oldest first), **Members** (with role changes, remove and ban), **Banned** and **Recent actions**.
+Owners and moderators get **Manage members** (with the number of open requests) on the organization's dashboard, leading to `/organization/{handle}/members`: **Requests** (oldest first), **Members** (with role changes, remove and ban), **Banned** and **Recent actions**.
 
 | Action              | On                    | Result                                                                                 | Reason   |
 | ------------------- | --------------------- | -------------------------------------------------------------------------------------- | -------- |
@@ -123,9 +123,19 @@ Owners and moderators get **Manage members** (with the number of open requests) 
 - **Who can act on whom:** owners on moderators and members, moderators on members only, nobody on owners (or on themselves). **Owners are permanent for now:** no one can demote or remove an owner; an owner steps down by leaving, as long as another owner remains. The buttons follow these rules, and the server checks them again on fresh data. Role changes are logged too.
 - **Reasons** (up to 500 characters) go in the group's **moderation log** with who did it and when, and a ban's reason is also kept on the banned record. Owners and moderators see them; the person acted on doesn't. The log is meant to back up decisions later, such as closing an account. Every action is logged, with or without a reason.
 
+## Organization dashboard
+
+Built 2026-11-29 ([decision #80](../decisions/080-organization-dashboard-for-members.md)). `/organization/{handle}/dashboard` is an organization's home for its members, and where its tools will go. Your own organizations open it from the dashboard's **Your organizations**, the account menu and the phone menu; the public page links to it with **Open dashboard**.
+
+- **Who:** active members. Everyone else goes to the public page, including super users on unclaimed organizations (they aren't members). Membership is read fresh.
+- **Everyone** gets **View organization page** (where they can also leave) and the **member list**, named as the organization's setting allows for a member (`visibleMembers`: everyone for "members" and "public", only owners and moderators for "hidden", with a count of the rest).
+- **Owners and moderators** also get **Edit organization** and **Manage members** with the open requests. Both pages lead back to the dashboard.
+- **Super users who own one alone** get **Make unclaimed** here (it used to be on the public page).
+- **If the people read fails,** the member list says it couldn't load, Manage members shows without a count, and the rest of the page works.
+
 ## Editing
 
-Owners and moderators get **Edit organization** in the members' space, leading to `/organization/{handle}/edit`: the create form, filled in, with **Save changes**. Every field can be edited, including the member list setting. The logo has its own section above the form (see "Logo").
+Owners and moderators get **Edit organization** on the organization's dashboard, leading to `/organization/{handle}/edit`: the create form, filled in, with **Save changes**. Every field can be edited, including the member list setting. The logo has its own section above the form (see "Logo").
 
 - **The handle is owners only,** at most once every 30 days ("Renaming" above). Moderators see it read-only ("Only owners can change the handle."), and so do owners within 30 days of a change ("You can change the handle again on {date}"). Keeping the current handle reads "This is your current handle", not "taken".
 - **Saving** checks the editor's role, the 30-day limit and the new handle's claim on fresh data in one transaction. The old handle becomes a **hold** (`heldUntil` 30 days out): it no longer resolves (not found, no redirect; the organization not-found page explains that addresses can change, [decision #69](../decisions/069-not-found-pages-general-and-per-kind.md)), and nobody else can take it until the hold ends. After that, anyone can claim it.
@@ -153,7 +163,8 @@ Verified 2026-11-24 against the emulators: Maya deleted South Bay Mutual Aid (8 
 | `/find/organizations`, `/find/organizations/us/ca/{city}` | Anyone            | Find organizations from a city, with distance, reach, focus area and language filters                    |
 | `/organization/new`                                       | Signed in         | Create form; the creator becomes owner                                                                   |
 | `/organization/{handle}`                                  | Anyone            | Public profile (name, focus areas, description, location and reach, languages, links, logo, join button) |
-| `/organization/{handle}` (member)                         | Members           | Plus a members-only home, where tools will appear                                                        |
+| `/organization/{handle}` (member)                         | Members           | Plus the members' space: your role, **Open dashboard** and **Leave group**                               |
+| `/organization/{handle}/dashboard`                        | Members           | See "Organization dashboard"                                                                             |
 | `/organization/{handle}/members`                          | Owners/moderators | Requests, members, bans and the moderation log                                                           |
 | `/organization/{handle}/manage`                           | Owners/moderators | Profile, handle, roles (phase 3)                                                                         |
 
@@ -270,3 +281,14 @@ Built 2026-11-27 ([decision #71](../decisions/071-profile-photos-and-organizatio
 | UI                                                                                                             | `CreateOrganizationForm` (`mode="edit"`), `HandleField` (`lockedReason`, current), `EditOrganizationPage` |
 
 **Verified 2026-11-23** in a real browser against the seeded emulators. As Maya (owner), the form opened filled in. Renaming South Bay Mutual Aid and changing its handle to `sbma-network` redirected to the new address. `/organization/sbma` then showed not found, the handle checker called `sbma` taken (held), the dashboard and `/find/organizations` showed the new name and link, and the handle became read-only with the date. Recent actions said "Maya Thompson changed the name and the handle". As Thanh (moderator), the handle was read-only ("Only owners…"), her dashboard showed the new name, and saving a description change worked and was logged.
+
+## Built (organization dashboard, 2026-11-29)
+
+| What                                                               | Where                                                                                                                |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Address (`organizationPath(handle, 'dashboard')`)                  | `src/lib/paths.ts`                                                                                                   |
+| Page and container (membership check, member list, requests count) | `src/app/[locale]/organization/[handle]/dashboard/page.tsx`                                                          |
+| UI                                                                 | `OrganizationDashboardPage`, `MakeUnclaimedDialog` (moved out of `OrganizationPage`), `OrganizationCard` (`href`)    |
+| Links to it                                                        | `/dashboard` cards, `AccountMenu`, `MobileNav`, the public page's **Open dashboard**, back links on edit and members |
+
+**Verified 2026-11-29** in a real browser against the seeded emulators, as Luis. Clicking Oakland Auto Club (owner) under Your organizations opened its dashboard with View organization page, Edit organization and Manage members. South Bay Mutual Aid (member) showed only View organization page, plus all 8 members (its list is members-only). The public page's members' space showed Open dashboard and Leave group. Fremont Childcare Co-op's dashboard address (not a member) went to its public page, and an unknown handle showed the organization not-found page.

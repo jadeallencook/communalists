@@ -6,6 +6,7 @@ import {
     AccountSettingsPage,
     AccountSettingsPageLoading,
 } from '@/components/pages/account-settings-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requireAccount } from '@/lib/auth/require-account';
 import { nextHandleChangeAt } from '@/lib/organizations/handle';
 import { isSupportedCountry } from '@/lib/places/types';
@@ -19,9 +20,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Page() {
     return (
-        <Suspense fallback={<AccountSettingsPageLoading />}>
-            <AccountSettingsContainer />
-        </Suspense>
+        <ClientMessages
+            namespaces={[
+                'AccountSetup',
+                'LocationField',
+                'Organizations',
+                'Profile.username',
+            ]}
+        >
+            <Suspense fallback={<AccountSettingsPageLoading />}>
+                <AccountSettingsContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

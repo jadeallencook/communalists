@@ -18,7 +18,7 @@ Layouts are **data, not drawing code**. A layout is a `LayoutSpec` (`src/lib/gra
    - `withoutPhoto`: required when a region has a photo. That's the layout without a photo (usually a colour block in its place).
    - `decorations`: `rect`, `circle` (positions as shares of width and height) or `frame` (a border). Keep them out from under the words.
    - `footer: { fill?, color? }`, `background`, `margin`.
-   - **Colours are roles, never hex:** `background`, `text`, `accent`, `onAccent`. Pairs that are always readable are `text` on `background` (or the reverse), `accent` on `background` (or the reverse), and `onAccent` on `accent`. Never put words on a photo.
+   - **Colours are roles, never hex:** `background`, `text`, `accent`, `onAccent`. Pairs that are always readable are `text` on `background` (or the reverse), `accent` on `background` (or the reverse), and `onAccent` on `accent`. Never put words on a photo. Only use these pairs: people's own colours are checked for these and nothing else, and a test fails on any other pair.
 3. **Register it** in `src/lib/graphics/layouts/index.ts`. The key is permanent (analytics and file names use it), kebab-case.
 4. **Name it** under `Graphics.layout.options.{key}` in `messages/en.json`, `es.json`, `vi.json` and `zh.json`. Short and plain ("Picture below"), translated, not left in English.
 5. **Suggest it** from the templates it suits (`TEMPLATES[...].layouts` in `src/lib/graphics/templates.ts`). The first suggestion is where a template starts, so only put it first on purpose.

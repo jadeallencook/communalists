@@ -44,11 +44,10 @@
     "Home": {
         "banner": {
             "title": "This is what community looks like",
-            "subtitle": "Communalists gives <network>mutual aid networks</network> the tools to organize, share and take care of each other.",
+            "subtitle": "Find your community and discover meaningful causes. Connect with the people and organizations working to make a difference. Share resources, get involved, and create lasting change together.",
             "imageAlt": "A volunteer hands a plate of hot food to a neighbor at a community meal"
         },
         "cta": "Create account",
-        "dashboard": "Go to your dashboard",
         "about": {
             "title": "Built for mutual aid",
             "body": "Communalists is a free platform where neighbors organize. Start an <org>organization</org> for your <mutualAid>mutual aid</mutualAid> group, <toolLibrary>tool library</toolLibrary> or community club, find groups near you, and run them with tools made for how mutual aid actually works.",
@@ -84,10 +83,13 @@
             "title": "Ready to organize?",
             "body": "It's free, and it only takes a minute."
         },
-        "browse": "Browse organizations"
+        "search": {
+            "label": "Find organizations",
+            "submit": "Find organizations"
+        }
     },
     "Footer": {
-        "developedBy": "Developed by volunteers",
+        "developedBy": "Developed by <link>Techletariats</link>",
         "region": "San Francisco Bay Area",
         "established": "Established 2022",
         "openSource": "Open source",
@@ -252,6 +254,19 @@
         "adminTitle": "Super user",
         "adminBody": "{count, plural, =0 {No claim requests waiting.} one {# claim request waiting.} other {# claim requests waiting.}}",
         "adminLink": "Open super user tools"
+    },
+    "OrganizationDashboard": {
+        "metaTitle": "Organization dashboard",
+        "loading": "Loading the organization's dashboard…",
+        "back": "Your dashboard",
+        "eyebrow": "Organization dashboard",
+        "linksLabel": "Organization dashboard",
+        "viewPage": "View organization page",
+        "viewPageBody": "See the page the way everyone else does. Leave the organization from there.",
+        "editBody": "Change the name, address, details and logo.",
+        "manageBody": "Answer requests to join, change roles, and remove or ban people.",
+        "toolsSoon": "Your organization's tools will appear here.",
+        "membersFailed": "The member list couldn't load right now. Try again in a few minutes."
     },
     "Find": {
         "metaTitle": "Find Organizations",
@@ -471,7 +486,7 @@
             "languages": "Languages",
             "links": "Links",
             "membersTitle": "Members' space",
-            "membersBody": "You're {role}. Your organization's tools will appear here.",
+            "membersBody": "You're {role}. Your organization's tools and settings are on its dashboard.",
             "roleOwner": "an owner",
             "roleModerator": "a moderator",
             "roleMember": "a member",
@@ -489,7 +504,8 @@
             "details": "Details",
             "directionsFor": ", to {address}",
             "directionsWith": "Open directions in",
-            "newTab": "(opens in a new tab)"
+            "newTab": "(opens in a new tab)",
+            "dashboardLink": "Open dashboard"
         },
         "memberLists": {
             "public": {
@@ -1919,7 +1935,27 @@
             },
             "groups": {
                 "suggested": "Suggested for {template}",
-                "more": "More colors"
+                "more": "More colors",
+                "custom": "Your own"
+            },
+            "custom": {
+                "option": "Your own colors",
+                "legend": "Your colors",
+                "hint": "We check that every word stays easy to read. Text on the accent color is picked for you.",
+                "roles": {
+                    "background": "Background",
+                    "text": "Text",
+                    "accent": "Accent (headlines and bands)"
+                },
+                "problems": {
+                    "text": "The text color is hard to read on this background.",
+                    "accent": "The accent color is hard to read on this background."
+                },
+                "fix": {
+                    "text": "Fix text color",
+                    "accent": "Fix accent color"
+                },
+                "blocked": "Some colors are hard to read. Fix them under Look to save."
             }
         },
         "language": {
@@ -2000,6 +2036,16 @@
         "altSummary": "Alt text for your post",
         "shareSubtitle": "Free flyers and social posts for your next event",
         "shareImageAlt": "Three sample flyers made with Communalists: a free store, a rally and an ICE watch",
-        "metaKeywords": "free flyer maker, flyer template, protest flyer, mutual aid flyer, free store flyer, social media post maker"
+        "metaKeywords": "free flyer maker, flyer template, protest flyer, mutual aid flyer, free store flyer, social media post maker",
+        "showMore": {
+            "sizes": "Show more sizes ({count})",
+            "layouts": "Show more layouts ({count})",
+            "colors": "Show more colors ({count})"
+        },
+        "showLess": {
+            "sizes": "Show fewer sizes",
+            "layouts": "Show fewer layouts",
+            "colors": "Show fewer colors"
+        }
     }
 }

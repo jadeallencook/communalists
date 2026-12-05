@@ -11,6 +11,7 @@ import {
     DictionaryPage,
     DictionaryPageLoading,
 } from '@/components/pages/dictionary-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { getSessionUser } from '@/lib/auth/session';
 import { definitionHref } from '@/lib/comments';
@@ -88,9 +89,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function Page({ params, searchParams }: Props) {
     return (
-        <Suspense fallback={<DictionaryPageLoading />}>
-            <EntryContainer params={params} searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages namespaces={['Dictionary.share', 'Discussion']}>
+            <Suspense fallback={<DictionaryPageLoading />}>
+                <EntryContainer params={params} searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 
@@ -250,5 +253,10 @@ async function EditContainer({
 }) {
     const user = await getSessionUser();
     if (!isPlatformAdmin(user?.uid)) return null;
-    return <DefinitionEditBar slug={slug} word={word} saved={saved} />;
+    // Its admin wording ships to super users only, not on every word page.
+    return (
+        <ClientMessages namespaces={['AdminDefinitions']}>
+            <DefinitionEditBar slug={slug} word={word} saved={saved} />
+        </ClientMessages>
+    );
 }

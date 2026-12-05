@@ -42,6 +42,10 @@ export const Ready: Story = {};
 export const CanShare: Story = { args: { share: fn() } };
 /** While the full-size file is made, Save is dimmed and says why. */
 export const Loading: Story = { args: { ready: false } };
+/** Your own colours are hard to read: Save waits and says where to fix them. */
+export const ColorsHardToRead: Story = {
+    args: { ready: false, colorsUnreadable: true },
+};
 export const Saved: Story = {
     args: { notice: { kind: 'saved', file: 'free-store-square.png' } },
 };

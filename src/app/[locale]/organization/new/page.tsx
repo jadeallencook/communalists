@@ -6,6 +6,7 @@ import {
     CreateOrganizationPage,
     CreateOrganizationPageLoading,
 } from '@/components/pages/create-organization-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { requireAccount } from '@/lib/auth/require-account';
 import { isSupportedCountry } from '@/lib/places/types';
@@ -22,9 +23,13 @@ type Props = PageProps<'/[locale]/organization/new'>;
 
 export default function Page({ searchParams }: Props) {
     return (
-        <Suspense fallback={<CreateOrganizationPageLoading />}>
-            <CreateOrganizationContainer searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages
+            namespaces={['LocationField', 'Organizations', 'Profile.username']}
+        >
+            <Suspense fallback={<CreateOrganizationPageLoading />}>
+                <CreateOrganizationContainer searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

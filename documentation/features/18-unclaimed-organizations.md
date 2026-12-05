@@ -76,7 +76,7 @@ Limits: 200 rows, 500 KB, and 5,000 characters per cell. **Finding organizations
 
 ## Making an organization unclaimed
 
-For a super user who added an organization the normal way by mistake, and so is listed as its owner ([decision #37](../decisions/037-deleting-organizations-restore-and-make-unclaimed.md)). **Make unclaimed** appears in the members' space when they're a super user, an owner, and its only active member. After a confirmation, their membership and any join requests are removed, and it becomes unclaimed with the same handle and details. It's refused when anyone else is a member, because they'd silently lose their group. Logged in the admin log.
+For a super user who added an organization the normal way by mistake, and so is listed as its owner ([decision #37](../decisions/037-deleting-organizations-restore-and-make-unclaimed.md)). **Make unclaimed** appears on the organization's dashboard (in the members' space on its page until 2026-11-29, [decision #80](../decisions/080-organization-dashboard-for-members.md)) when they're a super user, an owner, and its only active member. After a confirmation, their membership and any join requests are removed, and it becomes unclaimed with the same handle and details. It's refused when anyone else is a member, because they'd silently lose their group. Logged in the admin log.
 
 Verified 2026-11-24: as Jordan, created Mistake Pantry without ticking unclaimed, so he was listed as Owner. **Make unclaimed** turned it into an unclaimed page, with its phone, year and address unchanged.
 

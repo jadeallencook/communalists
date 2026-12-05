@@ -18,11 +18,15 @@ import type { Locale } from '@/i18n/routing';
 import { trackEvent } from '@/lib/analytics/browser';
 import {
     altText,
+    colorProblems,
+    CUSTOM_PALETTE,
+    customPalette,
     EMPTY_CONTENT,
     fileName,
     FORMATS,
     graphicText,
     interpolate,
+    isHexColor,
     layoutGraphic,
     linkLabel,
     normalizeLink,
@@ -30,18 +34,23 @@ import {
     LAYOUTS,
     PALETTE_KEYS,
     PALETTES,
+    readableShade,
     suggestedFirst,
     TEMPLATE_KEYS,
     TEMPLATE_TEXT_FIELDS,
     TEMPLATES,
     usesPhoto,
+    type ColorProblem,
     type ContentField,
+    type CustomColorRole,
+    type CustomColors,
     type FormatKey,
     type GraphicStep,
     type GraphicContent,
     type GraphicCopy,
     type LayoutKey,
-    type PaletteKey,
+    type Palette,
+    type PaletteChoice,
     type PhotoFocus,
     type TemplateKey,
     type TemplateTextField,
@@ -63,7 +72,7 @@ const THUMBNAIL_SIDE = 280;
 /** Draws one graphic small and returns it as an image link. */
 function thumbnail(
     input: Parameters<typeof layoutGraphic>[0],
-    palette: PaletteKey,
+    palette: Palette,
     photo: Picture | null,
     logo: Picture | null
 ): string {
@@ -74,12 +83,7 @@ function thumbnail(
     const scale = THUMBNAIL_SIDE / Math.max(result.width, result.height);
     canvas.width = Math.round(result.width * scale);
     canvas.height = Math.round(result.height * scale);
-    drawGraphic(ctx, result, {
-        palette: PALETTES[palette],
-        photo,
-        logo,
-        scale,
-    });
+    drawGraphic(ctx, result, { palette, photo, logo, scale });
     return canvas.toDataURL('image/jpeg', 0.85);
 }
 
@@ -135,9 +139,11 @@ export function useGraphicEditor({
     const [layout, setLayoutKey] = useState<LayoutKey>(
         TEMPLATES['free-store'].layouts[0]
     );
-    const [palette, setPaletteKey] = useState<PaletteKey>(
+    const [palette, setPaletteKey] = useState<PaletteChoice>(
         TEMPLATES['free-store'].palettes[0]
     );
+    // "Your own colours": starts from the set showing when first picked.
+    const [custom, setCustom] = useState<CustomColors | null>(null);
     const [graphicLocale, setGraphicLocaleKey] = useState<Locale>(locale);
     const [content, setContent] = useState<GraphicContent>(() => ({
         ...EMPTY_CONTENT,
@@ -159,6 +165,28 @@ export function useGraphicEditor({
     const [step, setStep] = useState<GraphicStep>('template');
 
     const copy = copies[graphicLocale];
+    // The set "Your own colours" starts from (or the custom colours themselves).
+    const base = PALETTES[palette === CUSTOM_PALETTE ? 'paper' : palette];
+    const customColors: CustomColors = custom ?? {
+        background: base.background,
+        text: base.text,
+        accent: base.accent,
+    };
+    const colors = useMemo(
+        () =>
+            palette === CUSTOM_PALETTE
+                ? customPalette(
+                      custom ?? {
+                          background: base.background,
+                          text: base.text,
+                          accent: base.accent,
+                      }
+                  )
+                : PALETTES[palette],
+        [palette, custom, base]
+    );
+    // Built-in sets always pass (tested); only your own colours can fail.
+    const problems = useMemo(() => colorProblems(colors), [colors]);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
     const say = (next: GraphicNotice) => {
@@ -198,9 +226,29 @@ export function useGraphicEditor({
         setStyled(true);
     };
 
-    const setPalette = (next: PaletteKey) => {
+    const setPalette = (next: PaletteChoice) => {
+        if (next === CUSTOM_PALETTE && !custom) setCustom(customColors);
         setPaletteKey(next);
         setStyled(true);
+    };
+
+    const setCustomColor = (role: CustomColorRole, value: string) => {
+        if (!isHexColor(value)) return;
+        setCustom((current) => ({
+            ...(current ?? customColors),
+            [role]: value.toUpperCase(),
+        }));
+    };
+
+    /** Moves a hard-to-read colour to the closest shade that reads on the background. */
+    const fixColor = (problem: ColorProblem) => {
+        setCustom((current) => {
+            const colors = current ?? customColors;
+            return {
+                ...colors,
+                [problem]: readableShade(colors[problem], colors.background),
+            };
+        });
     };
 
     /** Switches to a layout that shows the photo (the template's suggestion, if it has one). */
@@ -343,7 +391,7 @@ export function useGraphicEditor({
             text,
             format,
             layout,
-            palette,
+            colors,
             photo,
             photoFocus,
             logo,
@@ -355,7 +403,7 @@ export function useGraphicEditor({
             text,
             format,
             layout,
-            palette,
+            colors,
             photo,
             photoFocus,
             logo,
@@ -394,7 +442,7 @@ export function useGraphicEditor({
             );
             setOverflow(result.overflow);
             const options = {
-                palette: PALETTES[request.palette],
+                palette: request.colors,
                 photo: request.photo,
                 logo: request.logo,
             };
@@ -487,7 +535,7 @@ export function useGraphicEditor({
                             layout: TEMPLATES[key].layouts[0],
                             text: words[i],
                         },
-                        TEMPLATES[key].palettes[0],
+                        PALETTES[TEMPLATES[key].palettes[0]],
                         request.photo,
                         request.logo
                     );
@@ -498,7 +546,7 @@ export function useGraphicEditor({
                 for (const key of LAYOUT_KEYS)
                     layouts[key] = thumbnail(
                         { ...shared, layout: key, text: request.text },
-                        request.palette,
+                        request.colors,
                         request.photo,
                         request.logo
                     );
@@ -564,6 +612,10 @@ export function useGraphicEditor({
         setLayout,
         palette,
         setPalette,
+        customColors,
+        setCustomColor,
+        fixColor,
+        colorProblems: problems,
         graphicLocale,
         setGraphicLocale,
         content,
@@ -581,7 +633,9 @@ export function useGraphicEditor({
         filling,
         canvasRef,
         aspect: size.width / size.height,
-        ready: !!file,
+        // Hard-to-read colours block saving until they're fixed.
+        ready: !!file && problems.length === 0,
+        colorsUnreadable: problems.length > 0,
         overflow,
         alt,
         save,

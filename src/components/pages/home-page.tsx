@@ -11,7 +11,6 @@ import foodServe from '@/assets/food-serve.jpg';
 import { Button } from '@/components/atoms/button';
 import { Definition } from '@/components/molecules/definition';
 import { FOCUS_AREA_ICONS } from '@/components/molecules/focus-area-icons';
-import { HeroActions } from '@/components/molecules/hero-actions';
 import { CallToAction } from '@/components/organisms/call-to-action';
 import { FeatureGrid } from '@/components/organisms/feature-grid';
 import { FocusAreaGuide } from '@/components/organisms/focus-area-guide';
@@ -31,15 +30,15 @@ const features = [
 ] as const;
 
 export interface HomePageProps {
-    /** The banner's buttons. The app streams in <HeroActions> for the visitor's session. */
-    heroActions?: ReactNode;
+    /** The banner's search (<HeroSearch>). The app streams it in, filled with the profile's city. */
+    heroSearch?: ReactNode;
     /** The closing "Ready to organize?" band; the app leaves it out for signed-in users. */
     join?: ReactNode;
 }
 
 /** The public landing page. Static, except the session-dependent slots. */
 export function HomePage({
-    heroActions = <HeroActions signedIn={false} />,
+    heroSearch,
     join = <HomeJoinBand />,
 }: HomePageProps) {
     const t = useTranslations('Home');
@@ -48,9 +47,6 @@ export function HomePage({
     // tags its own words in messages/*.json.
     const focusAreas = describedFocusAreas();
     const words = {
-        network: (text: ReactNode) => (
-            <Definition slug="mutual-aid-network">{text}</Definition>
-        ),
         mutualAid: (text: ReactNode) => (
             <Definition slug="mutual-aid">{text}</Definition>
         ),
@@ -69,7 +65,7 @@ export function HomePage({
                 imageAlt={t('banner.imageAlt')}
                 title={t('banner.title')}
                 subtitle={t.rich('banner.subtitle', words)}
-                action={heroActions}
+                action={heroSearch}
             />
             {/* Links have no city: /find/organizations sends visitors to their
                 starting city with the filter kept, so this page stays static. */}

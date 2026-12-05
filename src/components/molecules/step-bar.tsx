@@ -35,9 +35,10 @@ export function StepBar<S extends string>({
                                 aria-current={isCurrent ? 'step' : undefined}
                                 onClick={() => onChange(step.value)}
                                 className={cn(
-                                    'flex min-h-11 w-full items-center gap-2 rounded-md border border-control px-3 py-2 text-left text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                                    'flex min-h-11 w-full items-center gap-2 rounded-md border border-control px-2.5 py-2 text-left text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                                    // The thicker border takes 1px less padding, so the label keeps the same room.
                                     isCurrent &&
-                                        'border-2 border-foreground font-semibold'
+                                        'border-2 border-foreground px-[9px] py-[7px] font-semibold'
                                 )}
                             >
                                 <span
@@ -54,7 +55,19 @@ export function StepBar<S extends string>({
                                         index + 1
                                     )}
                                 </span>
-                                {step.label}
+                                {/* A hidden bold copy reserves the bold width,
+                                    so the label doesn't rewrap when it becomes current. */}
+                                <span className="grid">
+                                    <span className="col-start-1 row-start-1">
+                                        {step.label}
+                                    </span>
+                                    <span
+                                        aria-hidden
+                                        className="invisible col-start-1 row-start-1 font-semibold"
+                                    >
+                                        {step.label}
+                                    </span>
+                                </span>
                             </button>
                         </li>
                     );

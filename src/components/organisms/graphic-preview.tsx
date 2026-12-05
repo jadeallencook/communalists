@@ -1,6 +1,12 @@
 'use client';
 
-import { CheckIcon, CopyIcon, DownloadIcon, Share2Icon } from 'lucide-react';
+import {
+    CheckIcon,
+    ChevronDownIcon,
+    CopyIcon,
+    DownloadIcon,
+    Share2Icon,
+} from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useId, type Ref } from 'react';
 
@@ -18,6 +24,8 @@ export interface GraphicPreviewProps {
     aspect: number;
     /** The full-size file is made: Save and Share work. */
     ready: boolean;
+    /** Your own colours are hard to read: saving waits for a fix. */
+    colorsUnreadable?: boolean;
     /** Text that was cut short. */
     overflow: TextRole[];
     alt: string;
@@ -35,6 +43,7 @@ export function GraphicPreview({
     canvasRef,
     aspect,
     ready,
+    colorsUnreadable = false,
     overflow,
     alt,
     save,
@@ -128,16 +137,24 @@ export function GraphicPreview({
                 )}
             </div>
             <p role="status" className="text-sm empty:hidden">
-                {ready ? noticeText : t('loading')}
+                {ready
+                    ? noticeText
+                    : colorsUnreadable
+                      ? t('palette.custom.blocked')
+                      : t('loading')}
             </p>
             {error === 'save' && (
                 <p role="alert" className="text-sm text-destructive">
                     {t('saveError')}
                 </p>
             )}
-            <details className="rounded-lg border border-control">
-                <summary className="flex min-h-11 cursor-pointer items-center px-4 py-2 font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <details className="group rounded-lg border border-control">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-2 font-medium outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                     {t('altSummary')}
+                    <ChevronDownIcon
+                        aria-hidden
+                        className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                    />
                 </summary>
                 <div className="flex flex-col gap-2 px-4 pb-4">
                     <label

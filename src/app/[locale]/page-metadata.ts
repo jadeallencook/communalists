@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import shareImage from '@/assets/share-image.jpg';
 import type { Locale } from '@/i18n/routing';
 import { keywordList, localizedAlternates, OG_LOCALES } from '@/lib/seo';
 import { SHARE_CARD_SIZE } from '@/lib/share-cards';
@@ -15,22 +14,25 @@ import { routing } from '@/i18n/routing';
 
 export const SITE_NAME = 'Communalists';
 
-/** The link-preview photo (1200×630) with alt text in the page's language. */
-export async function shareImages() {
-    const t = await getTranslations('Home.banner');
+/**
+ * The site's link preview (decision #81): a card with the homepage headline
+ * and subtitle in the page's language beside the homepage photo, with alt
+ * text in that language. If drawing fails, the route sends the photo alone.
+ */
+export async function shareImages(locale: Locale) {
+    const t = await getTranslations({ locale, namespace: 'Home.banner' });
     return [
         {
-            url: shareImage.src,
-            width: shareImage.width,
-            height: shareImage.height,
-            alt: t('imageAlt'),
+            url: `/api/share-cards/site/${locale}`,
+            ...SHARE_CARD_SIZE,
+            alt: `${t('title')}. ${t('imageAlt')}`,
         },
     ];
 }
 
 /** Open Graph and Twitter fields every page shares. */
 export async function socialDefaults(locale: Locale) {
-    const images = await shareImages();
+    const images = await shareImages(locale);
     return {
         openGraph: {
             siteName: SITE_NAME,

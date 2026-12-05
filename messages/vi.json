@@ -44,11 +44,10 @@
     "Home": {
         "banner": {
             "title": "Đây là hình ảnh của cộng đồng",
-            "subtitle": "Communalists mang đến cho các <network>mạng lưới tương trợ</network> những công cụ để tổ chức, chia sẻ và chăm sóc lẫn nhau.",
+            "subtitle": "Tìm cộng đồng của bạn và khám phá những mục tiêu ý nghĩa. Kết nối với những người và tổ chức đang nỗ lực tạo nên sự khác biệt. Chia sẻ nguồn lực, tham gia và cùng nhau tạo nên thay đổi lâu dài.",
             "imageAlt": "Một tình nguyện viên trao đĩa thức ăn nóng cho người hàng xóm tại bữa ăn cộng đồng"
         },
         "cta": "Tạo tài khoản",
-        "dashboard": "Đến bảng điều khiển",
         "about": {
             "title": "Được xây dựng cho tương trợ",
             "body": "Communalists là nền tảng miễn phí để hàng xóm cùng nhau tổ chức. Hãy lập một <org>tổ chức</org> cho nhóm <mutualAid>tương trợ</mutualAid>, <toolLibrary>thư viện dụng cụ</toolLibrary> hay câu lạc bộ cộng đồng của bạn, tìm các nhóm gần bạn và vận hành chúng bằng những công cụ được tạo ra cho cách tương trợ thực sự diễn ra.",
@@ -84,10 +83,13 @@
             "title": "Sẵn sàng tổ chức chưa?",
             "body": "Miễn phí và chỉ mất một phút."
         },
-        "browse": "Xem các tổ chức"
+        "search": {
+            "label": "Tìm tổ chức",
+            "submit": "Tìm tổ chức"
+        }
     },
     "Footer": {
-        "developedBy": "Được phát triển bởi tình nguyện viên",
+        "developedBy": "Được phát triển bởi <link>Techletariats</link>",
         "region": "Khu vực Vịnh San Francisco",
         "established": "Thành lập năm 2022",
         "openSource": "Mã nguồn mở",
@@ -252,6 +254,19 @@
         "adminTitle": "Siêu người dùng",
         "adminBody": "{count, plural, =0 {Không có yêu cầu nhận trang nào đang chờ.} other {# yêu cầu nhận trang đang chờ.}}",
         "adminLink": "Mở công cụ siêu người dùng"
+    },
+    "OrganizationDashboard": {
+        "metaTitle": "Bảng điều khiển tổ chức",
+        "loading": "Đang tải bảng điều khiển của tổ chức…",
+        "back": "Bảng điều khiển của bạn",
+        "eyebrow": "Bảng điều khiển tổ chức",
+        "linksLabel": "Bảng điều khiển tổ chức",
+        "viewPage": "Xem trang tổ chức",
+        "viewPageBody": "Xem trang như mọi người khác thấy. Bạn có thể rời tổ chức từ đó.",
+        "editBody": "Đổi tên, địa chỉ, thông tin và logo.",
+        "manageBody": "Trả lời yêu cầu tham gia, đổi vai trò, và xóa hoặc chặn người.",
+        "toolsSoon": "Các công cụ của tổ chức sẽ hiện ở đây.",
+        "membersFailed": "Không tải được danh sách thành viên. Hãy thử lại sau giây lát."
     },
     "Find": {
         "metaTitle": "Tìm tổ chức",
@@ -471,7 +486,7 @@
             "languages": "Ngôn ngữ",
             "links": "Liên kết",
             "membersTitle": "Không gian thành viên",
-            "membersBody": "Bạn là {role}. Các công cụ của tổ chức sẽ hiện ở đây.",
+            "membersBody": "Bạn là {role}. Các công cụ và cài đặt của tổ chức nằm trong bảng điều khiển của tổ chức.",
             "roleOwner": "chủ sở hữu",
             "roleModerator": "người điều hành",
             "roleMember": "thành viên",
@@ -489,7 +504,8 @@
             "details": "Thông tin",
             "directionsFor": " đến {address}",
             "directionsWith": "Mở chỉ đường bằng",
-            "newTab": "(mở trong thẻ mới)"
+            "newTab": "(mở trong thẻ mới)",
+            "dashboardLink": "Mở bảng điều khiển"
         },
         "memberLists": {
             "public": {
@@ -1919,7 +1935,27 @@
             },
             "groups": {
                 "suggested": "Gợi ý cho {template}",
-                "more": "Thêm màu"
+                "more": "Thêm màu",
+                "custom": "Màu của bạn"
+            },
+            "custom": {
+                "option": "Màu tự chọn",
+                "legend": "Màu của bạn",
+                "hint": "Chúng tôi kiểm tra để mọi chữ đều dễ đọc. Màu chữ trên màu nhấn được chọn sẵn cho bạn.",
+                "roles": {
+                    "background": "Nền",
+                    "text": "Chữ",
+                    "accent": "Màu nhấn (tiêu đề và dải màu)"
+                },
+                "problems": {
+                    "text": "Màu chữ khó đọc trên nền này.",
+                    "accent": "Màu nhấn khó đọc trên nền này."
+                },
+                "fix": {
+                    "text": "Sửa màu chữ",
+                    "accent": "Sửa màu nhấn"
+                },
+                "blocked": "Một số màu khó đọc. Hãy sửa ở bước Kiểu dáng để lưu."
             }
         },
         "language": {
@@ -2000,6 +2036,16 @@
         "altSummary": "Văn bản thay thế cho bài đăng",
         "shareSubtitle": "Tờ rơi và bài đăng miễn phí cho sự kiện sắp tới",
         "shareImageAlt": "Ba tờ rơi mẫu làm bằng Communalists: cửa hàng miễn phí, tuần hành và theo dõi ICE",
-        "metaKeywords": "tạo tờ rơi miễn phí, mẫu tờ rơi, tờ rơi biểu tình, tờ rơi tương trợ, cửa hàng miễn phí"
+        "metaKeywords": "tạo tờ rơi miễn phí, mẫu tờ rơi, tờ rơi biểu tình, tờ rơi tương trợ, cửa hàng miễn phí",
+        "showMore": {
+            "sizes": "Xem thêm kích thước ({count})",
+            "layouts": "Xem thêm bố cục ({count})",
+            "colors": "Xem thêm màu ({count})"
+        },
+        "showLess": {
+            "sizes": "Ẩn bớt kích thước",
+            "layouts": "Ẩn bớt bố cục",
+            "colors": "Ẩn bớt màu"
+        }
     }
 }

@@ -45,8 +45,10 @@ export interface LocationFieldProps {
     defaultOpen?: boolean;
     /** Minimum characters before searching; shown as a hint until reached. */
     minQueryLength?: number;
-    /** Replaces the default hint (which talks about the user's own city). */
-    hint?: string;
+    /** Replaces the default hint (which talks about the user's own city); null shows only the GeoNames credit. */
+    hint?: string | null;
+    /** Shows the up/down chevron on the city button (default). */
+    chevron?: boolean;
 }
 
 /**
@@ -68,6 +70,7 @@ export function LocationField({
     defaultOpen = false,
     minQueryLength = 2,
     hint,
+    chevron = true,
 }: LocationFieldProps) {
     const t = useTranslations('LocationField');
     const [open, setOpen] = useState(defaultOpen);
@@ -124,10 +127,12 @@ export function LocationField({
                             )}
                         >
                             {selected?.label ?? t('choose')}
-                            <ChevronsUpDownIcon
-                                aria-hidden
-                                className="opacity-50"
-                            />
+                            {chevron && (
+                                <ChevronsUpDownIcon
+                                    aria-hidden
+                                    className="opacity-50"
+                                />
+                            )}
                         </Button>
                     </PopoverTrigger>
                     <PopoverContent
@@ -179,7 +184,7 @@ export function LocationField({
                     <FieldError id="placeId-error">{error}</FieldError>
                 ) : (
                     <FieldDescription>
-                        {hint ?? t('hint')}{' '}
+                        {hint !== null && <>{hint ?? t('hint')} </>}
                         <a
                             href="https://www.geonames.org/"
                             target="_blank"

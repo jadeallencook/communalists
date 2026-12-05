@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { SignUpPage } from '@/components/pages/sign-up-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { safeNextPath } from '@/lib/account-setup';
 import { routing } from '@/i18n/routing';
 
@@ -11,11 +12,14 @@ import { SignUpFormContainer } from './sign-up-form-container';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('SignUp');
-    return pageMetadata({
+    const metadata = await pageMetadata({
         path: '/sign-up',
         title: t('metaTitle'),
         description: t('metaDescription'),
     });
+    // A form, not content: kept out of search results and robots.txt
+    // (documentation/technical/seo.md). Its preview still works when shared.
+    return { ...metadata, robots: { index: false } };
 }
 
 type Props = PageProps<'/[locale]/sign-up'>;
@@ -24,9 +28,11 @@ type Props = PageProps<'/[locale]/sign-up'>;
 // discussion. Reading it streams the form in; the card shows meanwhile.
 export default function Page({ searchParams }: Props) {
     return (
-        <Suspense fallback={<SignUpPage form={null} />}>
-            <WithNext searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages namespaces={['SignUp']}>
+            <Suspense fallback={<SignUpPage form={null} />}>
+                <WithNext searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

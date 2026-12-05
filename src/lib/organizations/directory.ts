@@ -72,7 +72,7 @@ export const DEFAULT_FILTERS: DirectoryFilters = {
 /**
  * Where /find/organizations starts for visitors who are signed out or have no city on
  * their profile: San Francisco (GeoNames 5391959). Plain /find/organizations redirects to
- * its path, and so does the homepage's Browse button. Change it here only
+ * its path, and so does the homepage search when no city is chosen. Change it here only
  * (a test checks the slug matches the place). Decision #52.
  */
 export const DEFAULT_PLACE = {
@@ -154,6 +154,31 @@ export function directoryHref(
  */
 export const focusAreaHref = (area: FocusArea, placeSlug?: string) =>
     directoryHref({ ...DEFAULT_FILTERS, focusAreas: [area] }, placeSlug);
+
+/**
+ * The homepage search's link: /find/organizations from the chosen city, or from
+ * `startingSlug` (the profile's city or DEFAULT_PLACE) when none is chosen,
+ * with the default filters. A city without a known path uses
+ * ?country=&placeId=, which /find/organizations redirects to the path.
+ */
+export function homeSearchHref({
+    place,
+    startingSlug,
+}: {
+    place?: { country: CountryCode; id: string; slug?: string } | null;
+    startingSlug: string;
+}): string {
+    const filters = DEFAULT_FILTERS;
+    if (!place) return directoryHref(filters, startingSlug);
+    if (place.slug) return directoryHref(filters, place.slug);
+    const query = new URLSearchParams({
+        country: place.country,
+        placeId: place.id,
+    });
+    for (const [key, value] of directoryFilterParams(filters))
+        query.append(key, value);
+    return `${findPath('organizations')}?${query}`;
+}
 
 /**
  * How many filters narrow the search, beyond the city: a non-default

@@ -94,7 +94,7 @@ type Story = StoryObj<typeof meta>;
 
 /** A signed-in visitor: Ask to join, and only owners and moderators named. */
 export const Public: Story = {};
-/** The owner: members' space, Manage members with 2 requests, everyone named. */
+/** The owner: members' space with Open dashboard (2 requests), everyone named. */
 export const AsOwner: Story = {
     args: {
         role: 'owner',
@@ -147,19 +147,5 @@ export const UnclaimedAsSuperUser: Story = {
         profile: unclaimedProfile,
         join: null,
         unclaimed: { canManage: true },
-    },
-};
-/** A super user who made it without ticking "unclaimed": Make unclaimed. */
-export const SuperUserOwner: Story = {
-    args: {
-        role: 'owner',
-        join: memberJoin,
-        members: {
-            people: [leaders[0]],
-            total: 1,
-            setting: 'members',
-            viewerIsMember: true,
-        },
-        makeUnclaimed: { orgId: 'org1', locale: 'en', formAction: fn() },
     },
 };

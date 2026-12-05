@@ -6,6 +6,7 @@ import {
     DashboardPage,
     DashboardPageLoading,
 } from '@/components/pages/dashboard-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { isPlatformAdmin } from '@/lib/auth/platform-admin';
 import { requireAccount } from '@/lib/auth/require-account';
 import { getReceivedRequests } from '@/lib/comrades/requests';
@@ -16,6 +17,7 @@ import {
     filterDirectory,
 } from '@/lib/organizations/directory';
 import { MAX_OWNED_ORGANIZATIONS } from '@/lib/organizations/options';
+import { organizationPath } from '@/lib/paths';
 
 import { ComradeRequestsContainer } from './comrade-requests-container';
 
@@ -30,9 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // to setup. It reads cookies, so it streams behind <Suspense>.
 export default function Page() {
     return (
-        <Suspense fallback={<DashboardPageLoading />}>
-            <DashboardContainer />
-        </Suspense>
+        <ClientMessages namespaces={['Comrades']}>
+            <Suspense fallback={<DashboardPageLoading />}>
+                <DashboardContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 
@@ -78,6 +82,8 @@ async function DashboardContainer() {
                 photo: org.photo,
                 focusAreas: org.focusAreas,
                 role,
+                // Your own organizations open their dashboard (decision #80).
+                href: organizationPath(org.handle, 'dashboard'),
             }))}
             canCreate={owned < MAX_OWNED_ORGANIZATIONS}
             nearby={nearby.map(({ org, distanceMiles }) => ({

@@ -1,4 +1,5 @@
 import { CheckIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { Skeleton } from '@/components/atoms/skeleton';
 import { cn } from '@/lib/utils';
@@ -18,8 +19,11 @@ export interface ThumbnailChoiceProps {
     name: string;
     legend: string;
     hint?: string;
-    /** Groups of options, each with its own heading (leave `label` out for none). */
-    groups: { label?: string; options: ThumbnailOption[] }[];
+    /**
+     * Groups of options, each with its own heading (leave `label` out for
+     * none). `after` goes under a group's options, like a "Show more" button.
+     */
+    groups: { label?: string; options: ThumbnailOption[]; after?: ReactNode }[];
     value: string;
     onChange: (value: string) => void;
     /** Width ÷ height of the pictures. */
@@ -155,9 +159,13 @@ export function ThumbnailChoice({
                             {group.label}
                         </legend>
                         {options}
+                        {group.after}
                     </fieldset>
                 ) : (
-                    <div key={index}>{options}</div>
+                    <div key={index} className="flex flex-col gap-2">
+                        {options}
+                        {group.after}
+                    </div>
                 );
             })}
         </fieldset>
