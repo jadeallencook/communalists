@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
+import { ClientMessages } from '@/i18n/client-messages';
 import type { Locale } from '@/i18n/routing';
 import { getSessionUser } from '@/lib/auth/session';
 import type { GraphicCopy } from '@/lib/graphics';
@@ -50,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Page() {
     return (
-        <>
+        <ClientMessages namespaces={['Graphics']}>
             <Suspense fallback={null}>
                 <GraphicsStructuredData />
             </Suspense>
@@ -62,7 +63,7 @@ export default function Page() {
                     </Suspense>
                 }
             />
-        </>
+        </ClientMessages>
     );
 }
 

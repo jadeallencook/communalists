@@ -82,7 +82,7 @@
         }
     },
     "Footer": {
-        "developedBy": "Developed by volunteers",
+        "developedBy": "Developed by <link>Techletariats</link>",
         "region": "San Francisco Bay Area",
         "established": "Established 2022",
         "openSource": "Open source",
@@ -247,6 +247,19 @@
         "adminTitle": "Super user",
         "adminBody": "{count, plural, =0 {No claim requests waiting.} one {# claim request waiting.} other {# claim requests waiting.}}",
         "adminLink": "Open super user tools"
+    },
+    "OrganizationDashboard": {
+        "metaTitle": "Organization dashboard",
+        "loading": "Loading the organization's dashboard…",
+        "back": "Your dashboard",
+        "eyebrow": "Organization dashboard",
+        "linksLabel": "Organization dashboard",
+        "viewPage": "View organization page",
+        "viewPageBody": "See the page the way everyone else does. Leave the organization from there.",
+        "editBody": "Change the name, address, details and logo.",
+        "manageBody": "Answer requests to join, change roles, and remove or ban people.",
+        "toolsSoon": "Your organization's tools will appear here.",
+        "membersFailed": "The member list couldn't load right now. Try again in a few minutes."
     },
     "Find": {
         "metaTitle": "Find Organizations",
@@ -445,7 +458,7 @@
             "languages": "Languages",
             "links": "Links",
             "membersTitle": "Members' space",
-            "membersBody": "You're {role}. Your organization's tools will appear here.",
+            "membersBody": "You're {role}. Your organization's tools and settings are on its dashboard.",
             "roleOwner": "an owner",
             "roleModerator": "a moderator",
             "roleMember": "a member",
@@ -463,7 +476,8 @@
             "details": "Details",
             "directionsFor": ", to {address}",
             "directionsWith": "Open directions in",
-            "newTab": "(opens in a new tab)"
+            "newTab": "(opens in a new tab)",
+            "dashboardLink": "Open dashboard"
         },
         "memberLists": {
             "public": {

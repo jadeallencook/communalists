@@ -82,7 +82,7 @@
         }
     },
     "Footer": {
-        "developedBy": "Được phát triển bởi tình nguyện viên",
+        "developedBy": "Được phát triển bởi <link>Techletariats</link>",
         "region": "Khu vực Vịnh San Francisco",
         "established": "Thành lập năm 2022",
         "openSource": "Mã nguồn mở",
@@ -247,6 +247,19 @@
         "adminTitle": "Siêu người dùng",
         "adminBody": "{count, plural, =0 {Không có yêu cầu nhận trang nào đang chờ.} other {# yêu cầu nhận trang đang chờ.}}",
         "adminLink": "Mở công cụ siêu người dùng"
+    },
+    "OrganizationDashboard": {
+        "metaTitle": "Bảng điều khiển tổ chức",
+        "loading": "Đang tải bảng điều khiển của tổ chức…",
+        "back": "Bảng điều khiển của bạn",
+        "eyebrow": "Bảng điều khiển tổ chức",
+        "linksLabel": "Bảng điều khiển tổ chức",
+        "viewPage": "Xem trang tổ chức",
+        "viewPageBody": "Xem trang như mọi người khác thấy. Bạn có thể rời tổ chức từ đó.",
+        "editBody": "Đổi tên, địa chỉ, thông tin và logo.",
+        "manageBody": "Trả lời yêu cầu tham gia, đổi vai trò, và xóa hoặc chặn người.",
+        "toolsSoon": "Các công cụ của tổ chức sẽ hiện ở đây.",
+        "membersFailed": "Không tải được danh sách thành viên. Hãy thử lại sau giây lát."
     },
     "Find": {
         "metaTitle": "Tìm tổ chức",
@@ -445,7 +458,7 @@
             "languages": "Ngôn ngữ",
             "links": "Liên kết",
             "membersTitle": "Không gian thành viên",
-            "membersBody": "Bạn là {role}. Các công cụ của tổ chức sẽ hiện ở đây.",
+            "membersBody": "Bạn là {role}. Các công cụ và cài đặt của tổ chức nằm trong bảng điều khiển của tổ chức.",
             "roleOwner": "chủ sở hữu",
             "roleModerator": "người điều hành",
             "roleMember": "thành viên",
@@ -463,7 +476,8 @@
             "details": "Thông tin",
             "directionsFor": " đến {address}",
             "directionsWith": "Mở chỉ đường bằng",
-            "newTab": "(mở trong thẻ mới)"
+            "newTab": "(mở trong thẻ mới)",
+            "dashboardLink": "Mở bảng điều khiển"
         },
         "memberLists": {
             "public": {

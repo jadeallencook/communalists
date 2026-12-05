@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { locale as rootLocale } from 'next/root-params';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 
 import {
     HeaderLinksPlaceholder,
@@ -13,6 +13,7 @@ import {
 import { SiteFooter } from '@/components/organisms/site-footer';
 import { SiteHeader } from '@/components/organisms/site-header';
 import { ThemeProvider } from '@/components/providers/theme-provider';
+import { pickMessages, SHELL_NAMESPACES } from '@/i18n/pick-messages';
 import { routing, type Locale } from '@/i18n/routing';
 import { currentBuild } from '@/lib/build-info';
 import { isLocalDev, TEST_ACCOUNTS } from '@/lib/dev';
@@ -76,6 +77,9 @@ export default async function LocaleLayout({
     if (!hasLocale(routing.locales, locale)) notFound();
 
     const t = await getTranslations('Header');
+    // Only the shell's translations go to the browser here; each page adds
+    // its own with <ClientMessages> (documentation/technical/client-messages.md).
+    const messages = pickMessages(await getMessages(), SHELL_NAMESPACES);
 
     return (
         <html
@@ -84,7 +88,7 @@ export default async function LocaleLayout({
             suppressHydrationWarning
         >
             <body className="flex min-h-full flex-col">
-                <NextIntlClientProvider>
+                <NextIntlClientProvider messages={messages}>
                     <ThemeProvider
                         attribute="class"
                         defaultTheme="system"

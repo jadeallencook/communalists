@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { NotificationsPageLoading } from '@/components/pages/notifications-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requireAccount } from '@/lib/auth/require-account';
 import { relationsTo } from '@/lib/comrades/relations';
 import { getComradeships } from '@/lib/comrades/store';
@@ -26,9 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // documentation/features/22-notifications.md.
 export default function Page() {
     return (
-        <Suspense fallback={<NotificationsPageLoading />}>
-            <NotificationsServerContainer />
-        </Suspense>
+        <ClientMessages namespaces={['Comrades', 'Notifications']}>
+            <Suspense fallback={<NotificationsPageLoading />}>
+                <NotificationsServerContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

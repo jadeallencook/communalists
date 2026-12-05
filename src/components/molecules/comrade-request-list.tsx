@@ -162,7 +162,7 @@ export function ComradeRequestList({
                                         <div className="flex min-w-0 flex-col text-sm">
                                             <Link
                                                 href={profilePath(r.username)}
-                                                className="font-medium break-words underline-offset-4 hover:underline"
+                                                className="font-medium break-words underline underline-offset-4"
                                             >
                                                 {r.name}
                                             </Link>

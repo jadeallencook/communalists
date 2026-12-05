@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { ProfileSettingsPageLoading } from '@/components/pages/profile-settings-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requireAccount } from '@/lib/auth/require-account';
 import { getProfileComrades } from '@/lib/comrades/store';
 import { getProfileEndorsements } from '@/lib/endorsements/store';
@@ -18,9 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // Reads the session, so it streams behind <Suspense>.
 export default function Page() {
     return (
-        <Suspense fallback={<ProfileSettingsPageLoading />}>
-            <ProfileSettingsServerContainer />
-        </Suspense>
+        <ClientMessages namespaces={['Organizations', 'Photo', 'Profile']}>
+            <Suspense fallback={<ProfileSettingsPageLoading />}>
+                <ProfileSettingsServerContainer />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

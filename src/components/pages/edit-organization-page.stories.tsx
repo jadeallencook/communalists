@@ -98,6 +98,8 @@ export const AsOwner: Story = {
         ),
     },
 };
+/** A super user on an unclaimed organization isn't a member: back goes to its page. */
+export const SuperUserOnUnclaimed: Story = { args: { backTo: 'page' } };
 export const Loading: Story = {
     render: () => <EditOrganizationPageLoading />,
 };

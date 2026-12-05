@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 
 import { HeroSearchPlaceholder } from '@/components/organisms/hero-search';
 import { HomeJoinBand, HomePage } from '@/components/pages/home-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { getSessionUser } from '@/lib/auth/session';
 import { startingCity } from '@/lib/organizations/starting-city';
 import { getSiteUrl } from '@/lib/site';
@@ -28,7 +29,7 @@ import { HomeSearchContainer } from './home-search-container';
 // stream in behind <Suspense>.
 export default function Page() {
     return (
-        <>
+        <ClientMessages namespaces={['Home.search', 'LocationField']}>
             <Suspense fallback={null}>
                 <HomeStructuredData />
             </Suspense>
@@ -44,7 +45,7 @@ export default function Page() {
                     </Suspense>
                 }
             />
-        </>
+        </ClientMessages>
     );
 }
 

@@ -49,7 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     add(GRAPHICS_PATH);
-    add('/sign-up');
+    // Forms (sign-up, sign-in, claim…) aren't listed: they're noindex and
+    // disallowed in robots.txt.
 
     return [...paths].flatMap(([path, lastModified]) =>
         localizedSitemapEntries(site, path, lastModified)

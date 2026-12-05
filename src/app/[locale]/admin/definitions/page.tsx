@@ -6,6 +6,7 @@ import {
     AdminDefinitionsPage,
     AdminDefinitionsPageLoading,
 } from '@/components/pages/admin-definitions-page';
+import { ClientMessages } from '@/i18n/client-messages';
 import { requirePlatformAdmin } from '@/lib/auth/platform-admin';
 import { localize, slugProblem, sortByWord } from '@/lib/definitions';
 import { getDefinitions } from '@/lib/definitions/store';
@@ -26,9 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // Super users only; everyone else gets the not-found page (features/19).
 export default function Page({ searchParams }: Props) {
     return (
-        <Suspense fallback={<AdminDefinitionsPageLoading />}>
-            <AdminDefinitionsContainer searchParams={searchParams} />
-        </Suspense>
+        <ClientMessages namespaces={['AdminDefinitions']}>
+            <Suspense fallback={<AdminDefinitionsPageLoading />}>
+                <AdminDefinitionsContainer searchParams={searchParams} />
+            </Suspense>
+        </ClientMessages>
     );
 }
 

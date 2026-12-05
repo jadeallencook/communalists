@@ -19,7 +19,7 @@ The shared shell around every page: top nav, mobile menu, footer, loading states
 
 ## Footer
 
-Translated, four lines: "Developed by Volunteers / **San Francisco Bay Area** / Established 2022 / Open Source" (links to the GitHub repo).
+Translated, four lines: "Developed by [Techletariats](https://techletariats.com) / **San Francisco Bay Area** / Established 2022 / Open Source" (links to the GitHub repo).
 
 ## Feedback patterns
 
@@ -40,14 +40,14 @@ Translated, four lines: "Developed by Volunteers / **San Francisco Bay Area** / 
 - **Two levels.** The site header lists **platform sections**. Tools that belong to one organization (requests, lending library, calendars…) don't go in it: they'll get that organization's own navigation on its pages. This keeps the header small as tools are added.
 - **One list.** The sections live in `src/lib/navigation.ts` (`NAV_ITEMS`: key, link, who sees it, which paths belong to it). Wide screens and the phone menu both draw from it. Adding a section is one entry plus a `Nav.<key>` label in all four messages files. Past about five, group the extras under "More" instead of widening the bar.
 - **Sections today:** **Organizations** (`/find/organizations`; also marked on organization pages), **Dictionary** and **Graphics** (`/graphics`, [features/23](23-graphics.md)) for everyone, plus **Dashboard** at the end when signed in (last, so it only adds to the row when the session arrives). The exact page gets `aria-current="page"`, a page inside the section gets `aria-current="true"`. `/organization/new` marks nothing.
-- **Wide screens (`lg` and up):** wordmark, sections, then language, theme and account. Signed out: Sign in (outlined) and Create account. Signed in: the account menu (initials → name and email, **your organizations** (up to 5, then "See all your organizations" to the dashboard), Your profile, Account settings, **Admin** for super users, Sign out).
+- **Wide screens (`lg` and up):** wordmark, sections, then language, theme and account. Signed out: Sign in (outlined) and Create account. Signed in: the account menu (initials → name and email, **your organizations** (up to 5, each opening its organization dashboard, then "See all your organizations" to the dashboard), Your profile, Account settings, **Admin** for super users, Sign out).
 - **Phones and narrow windows (below `lg`, including 200% zoom):** wordmark, language switcher, and a **Menu** button (icon and word) that opens a drawer from the right with everything else: Create account and Sign in when signed out; sections; your organizations; account links; a Light/Dark/System choice; Sign out. Links close the drawer. The language switcher stays outside the drawer on purpose: someone who can't read the current language has to be able to find it.
-- **Your organizations** come from `getMemberships` (cached per user, cleared when they join, leave or an organization changes), so a signed-in page costs no extra read once it's cached. If the read fails, the menu goes without the list rather than breaking the page.
+- **Your organizations** open each organization's dashboard (`/organization/{handle}/dashboard`, [decision #80](../decisions/080-organization-dashboard-for-members.md)), not its public page. They come from `getMemberships` (cached per user, cleared when they join, leave or an organization changes), so a signed-in page costs no extra read once it's cached. If the read fails, the menu goes without the list rather than breaking the page.
 - **Homepage banner:** a search instead of buttons (2026-11-26, [decision #77](../decisions/077-homepage-search-focus-area-and-city.md)), in a frosted panel right under the banner's paragraph: a **City** picker and **Find organizations**, opening `/find/organizations` on that city. Focus areas are picked there, not on the homepage (2026-11-29). There's no second button: **Go to your dashboard** repeated the header's Dashboard link, and Create account lives in the header and the closing band. Before that (2026-11-23): **Browse organizations** (to `/find/organizations`), then **Create account** or **Go to your dashboard**. Sign in lives in the header, as an outlined button. Signed in, the closing sign-up band is hidden.
 - **Not found and errors** (2026-11-27, decisions [#68](../decisions/068-firebase-failures-show-an-error-never-break-the-app.md) and [#69](../decisions/069-not-found-pages-general-and-per-kind.md)). Both keep the header and footer, in the visitor's language:
   - **Not found:** an unknown address gets the general 404, with the address tried and links to Home, Organizations and the Dictionary. Words, organizations and profiles have their own, saying why it can happen and what to do next. A missing word suggests close words ("Did you mean: Mutual Aid").
   - **Errors:** a page that fails gets "Something went wrong" with Try again. If the layout itself fails, `global-error.tsx` says it in all four languages.
-- **Not built:** an organization's own navigation (comes with its first tool); dashboard sub-navigation.
+- **Not built:** an organization's own navigation (comes with its first tool, on its organization dashboard); dashboard sub-navigation. Organization pages, the dashboard included, mark **Organizations** in the header.
 
 The rest of this section is the original advice, kept for reference:
 
